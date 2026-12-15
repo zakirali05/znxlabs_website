@@ -129,7 +129,7 @@ export async function POST(request: NextRequest) {
         success: true,
         referenceId,
         message:
-          "Thank you for contacting ZNX Labs. Your enquiry has been received, and an engineer will review your project requirements within 1 business day.",
+          "Thank you for contacting ZNX Labs. Your D2C brand enquiry has been received, and a growth specialist will review your details within 1 business day.",
         data: {
           referenceId,
           timestamp,

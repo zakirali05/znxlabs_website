@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact ZNX Labs — Discuss Your AI & Custom Software Project",
+  title: "Contact ZNX Labs — Your D2C Growth Partner.",
   description:
-    "Schedule a technical consultation with ZNX Labs engineers. Discuss custom software development, AI workflow automation, RAG knowledge assistants, and enterprise agentic systems.",
+    "Connect with ZNX Labs to scale your D2C brand. Discuss Branding & Packaging Design, Custom & Shopify E-Commerce Websites, AI Customer Care Chatbots, Meta & Google Ads, and AI UGC Creatives.",
   alternates: {
     canonical: "https://znxlabs.com/contact",
   },
   openGraph: {
-    title: "Contact ZNX Labs — Engineering Consultation",
+    title: "Contact ZNX Labs — Your D2C Growth Partner.",
     description:
-      "Connect directly with ZNX Labs technical engineers to review your operational bottlenecks, software architecture, and AI automation requirements.",
+      "Speak with ZNX Labs about scaling your D2C brand across branding, Shopify/custom storefronts, AI customer care, UGC creatives, and paid acquisition.",
     url: "https://znxlabs.com/contact",
     type: "website",
     siteName: "ZNX Labs",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact ZNX Labs — Engineering Consultation",
+    title: "Contact ZNX Labs — Your D2C Growth Partner.",
     description:
-      "Connect directly with ZNX Labs technical engineers to review your operational bottlenecks and custom software requirements.",
+      "Discuss your D2C brand's design, storefront, AI customer care, creatives, or Meta & Google ads with our team.",
   },
 };
 
@@ -33,17 +33,17 @@ export default function ContactLayout({
     "@type": "ContactPage",
     name: "Contact ZNX Labs",
     description:
-      "Direct technical consultation and project inquiry intake for ZNX Labs custom software and AI engineering services.",
+      "Brand enquiry and D2C growth consultation intake for ZNX Labs.",
     url: "https://znxlabs.com/contact",
     mainEntity: {
       "@type": "Organization",
       name: "ZNX Labs",
       url: "https://znxlabs.com",
-      email: "hello@znxlabs.com",
+      email: "enquiries@znxlabs.com",
       contactPoint: {
         "@type": "ContactPoint",
-        contactType: "technical consulting and project intake",
-        email: "hello@znxlabs.com",
+        contactType: "D2C growth consulting and project intake",
+        email: "enquiries@znxlabs.com",
         availableLanguage: ["English"],
       },
     },

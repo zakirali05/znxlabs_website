@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Lock, ShieldCheck, X } from "lucide-react";
+import { ShieldCheck, X } from "lucide-react";
 
 interface PrivacyPolicyModalProps {
   isOpen: boolean;
@@ -43,7 +43,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
         {/* Content */}
         <div className="mt-6 space-y-5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
           <p>
-            At <strong>ZNX Labs</strong>, we prioritize the confidentiality and security of commercial data. As an engineering firm designing custom business systems, revenue workflows, and enterprise automation, we understand that operational data is among your most valuable corporate assets.
+            At <strong>ZNX Labs</strong> (&ldquo;Your D2C Growth Partner.&rdquo;), we safeguard your consumer brand assets, product packaging files, Shopify &amp; custom storefront data, Meta/Google ad accounts, and AI customer care integrations.
           </p>
 
           <div>
@@ -51,7 +51,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
               1. Information We Collect
             </h4>
             <p className="text-neutral-400">
-              When you submit a project enquiry through our website, we collect your full name, work email address, company name, project category, estimated budget, and the high-level business problem description you provide.
+              When you submit a brand enquiry through our website, we collect your name, work email address, brand or store name, service category, estimated budget, and the growth goals you share.
             </p>
           </div>
 
@@ -60,16 +60,16 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
               2. How We Use Submitted Information
             </h4>
             <p className="text-neutral-400">
-              Submitted information is strictly utilized to evaluate technical feasibility, estimate project architecture, and communicate directly with you regarding your commercial enquiry. We do not sell, rent, or lease your business details or contact info to any third party.
+              Submitted information is strictly utilized to evaluate your D2C brand roadmap, review storefront or ad account opportunities, and communicate directly regarding your enquiry. We never sell or rent brand information to third parties.
             </p>
           </div>
 
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-white font-semibold mb-1">
-              3. Data Security & Storage
+              3. Storefront, Ad Account &amp; AI Data Safety
             </h4>
             <p className="text-neutral-400">
-              We employ encryption in transit (HTTPS / TLS 1.3) and secure data isolation practices. Access to project enquiry data is restricted to authorized engineering personnel evaluating system specifications.
+              We enforce encryption in transit (TLS 1.3), strict role-based collaborator access for Shopify, Meta Business Manager, and Google Ads, and zero-data-retention policies for AI creative or chatbot pipelines.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
               4. Commercial Confidentiality
             </h4>
             <p className="text-neutral-400">
-              All proprietary business logic, internal metrics, and workflows shared during discovery discussions are treated under strict confidentiality standards. Standard mutual Non-Disclosure Agreements (NDAs) are executed prior to accessing live client data or repositories.
+              All unpublished SKUs, packaging dielines, unit economics, ad performance benchmarks, and customer data shared during strategy discussions are protected under strict NDA standards.
             </p>
           </div>
 

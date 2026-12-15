@@ -1,7 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SOFTWARE_DEV_DATA } from "@/data/site-content";
+import { D2C_SERVICES_DATA, getD2CServiceBySlug } from "@/data/site-content";
 import { ServiceDetailTemplate } from "@/components/templates/ServiceDetailTemplate";
 
 interface PageProps {
@@ -9,37 +9,39 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return SOFTWARE_DEV_DATA.map((srv) => ({
+  return D2C_SERVICES_DATA.map((srv) => ({
     slug: srv.slug,
   }));
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = SOFTWARE_DEV_DATA.find((s) => s.slug === slug);
+  const service = getD2CServiceBySlug(slug);
 
   if (!service) {
     return { title: "Service Not Found | ZNX Labs" };
   }
 
   return {
-    title: `${service.title} | Software Development | ZNX Labs`,
+    title: `${service.title} | ZNX Labs`,
     description: service.heroDescription,
     openGraph: {
       title: `${service.title} — ZNX Labs`,
       description: service.heroDescription,
-      url: `https://znxlabs.com/software-development/${service.slug}`,
+      url: `https://znxlabs.com/services/${service.slug}`,
       siteName: "ZNX Labs",
     },
     alternates: {
-      canonical: `https://znxlabs.com/software-development/${service.slug}`,
+      canonical: `https://znxlabs.com/services/${service.slug}`,
     },
   };
 }
 
-async function SoftwareDevContent({ params }: PageProps) {
+async function ServiceDetailContent({ params }: PageProps) {
   const { slug } = await params;
-  const service = SOFTWARE_DEV_DATA.find((s) => s.slug === slug);
+  const service = getD2CServiceBySlug(slug);
 
   if (!service) {
     notFound();
@@ -48,16 +50,16 @@ async function SoftwareDevContent({ params }: PageProps) {
   return (
     <ServiceDetailTemplate
       service={service}
-      categoryLabel="Software Development"
-      categoryHref="/software-development"
+      categoryLabel="Services"
+      categoryHref="/services"
     />
   );
 }
 
-export default function SoftwareDevDetailPage({ params }: PageProps) {
+export default function ServiceDetailPage({ params }: PageProps) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-[#090708]" />}>
-      <SoftwareDevContent params={params} />
+      <ServiceDetailContent params={params} />
     </Suspense>
   );
 }

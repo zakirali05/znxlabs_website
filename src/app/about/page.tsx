@@ -5,18 +5,25 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
-import { ArrowRight, CheckCircle2, ChevronRight, Cpu, Layers, Lock, ShieldCheck, Sparkles, Users } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronRight,
+  Lock,
+  Palette,
+  TrendingUp,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About ZNX Labs — Automate Your Business",
+  title: "About ZNX Labs — Your D2C Growth Partner.",
   description:
-    "Learn about ZNX Labs, an AI-first digital engineering company building custom software, AI solutions, and intelligent business workflows for growing enterprises globally.",
+    "Learn about ZNX Labs—your D2C growth partner unifying packaging & brand design, Custom & Shopify stores, AI customer care chatbots, AI UGC creatives, and Meta & Google ads.",
   alternates: {
     canonical: "https://znxlabs.com/about",
   },
   openGraph: {
-    title: "About ZNX Labs — Automate Your Business",
-    description: "An AI-first digital engineering company built for technical competence and business clarity.",
+    title: "About ZNX Labs — Your D2C Growth Partner.",
+    description:
+      "A focused partner built exclusively for D2C brands, connecting design, storefronts, AI customer care, UGC creatives, and paid acquisition.",
     url: "https://znxlabs.com/about",
   },
 };
@@ -24,24 +31,24 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const values = [
     {
-      title: "Outcomes Over Hype",
-      desc: "We explain technical capabilities through business outcomes. We don't sell AI for the sake of novelty; we implement systems that solve concrete operational bottlenecks.",
+      title: "100% D2C Focused",
+      desc: "We don't dilute our team across enterprise ERPs or unrelated SaaS niches. Every process is tailored to consumer shopping psychology.",
       icon: CheckCircle2,
     },
     {
-      title: "Precision Engineering",
-      desc: "Clean architecture, strict type safety, verified schemas, and modular design. We build durable digital products that companies can rely on for years.",
-      icon: Cpu,
+      title: "Brand + Performance Sync",
+      desc: "Elevated packaging and crisp visual design shouldn't compromise conversion speed—and performance creatives shouldn't cheapen your brand.",
+      icon: Palette,
     },
     {
-      title: "Complete Client IP Ownership",
-      desc: "When you build software with ZNX Labs, you own 100% of the code, intellectual property, and infrastructure. Zero vendor lock-in.",
+      title: "Full Asset Ownership",
+      desc: "You keep 100% of your packaging dielines, brand kits, storefront codebases, ad creatives, and Meta/Google historical data.",
       icon: Lock,
     },
     {
-      title: "Commercial Confidentiality",
-      desc: "We treat your business processes, proprietary data, and customer lists under strict enterprise non-disclosure standards.",
-      icon: ShieldCheck,
+      title: "Revenue-First Accountability",
+      desc: "We optimize around real unit economics: storefront conversion rate, AOV, support deflection, CPA, and blended store MER.",
+      icon: TrendingUp,
     },
   ];
 
@@ -54,7 +61,10 @@ export default function AboutPage() {
         <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
           <BrandHeroBackground />
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]"
+            >
               <Link href="/" className="hover:text-[#F6F0EB] transition-colors">
                 Home
               </Link>
@@ -68,19 +78,19 @@ export default function AboutPage() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
                 <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-                  Company & Philosophy
+                  Your D2C Growth Partner
                 </span>
               </div>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F6F0EB] leading-[1.08]">
-                Building What&apos;s Next for{" "}
+                Built exclusively to launch and scale{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F6F0EB] to-[#d6acc1]">
-                  modern enterprises.
+                  ambitious D2C brands.
                 </span>
               </h1>
 
               <p className="text-lg sm:text-xl text-[#B8ADB2] font-normal leading-relaxed">
-                ZNX Labs builds AI solutions, custom software, and intelligent business workflows that help companies reduce repetitive work, improve productivity, connect their systems, and develop better digital products.
+                ZNX Labs unites Branding &amp; Packaging Design, Custom &amp; Shopify E-Commerce Storefronts, AI Customer Care Chatbots, AI Image &amp; Video UGC Ad Creatives, and Meta &amp; Google Performance Marketing under one accountable roof.
               </p>
             </div>
           </div>
@@ -91,44 +101,58 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-7 space-y-6 text-sm text-[#B8ADB2] leading-relaxed">
               <h2 className="text-2xl font-bold text-[#F6F0EB] tracking-tight">
-                An engineering partner, not a generic agency.
+                Why D2C founders get stuck managing four disconnected vendors.
               </h2>
               <p>
-                The digital landscape is flooded with superficial AI concepts, cookie-cutter SaaS templates, and inexperienced agencies capitalizing on technology hype.
+                Most consumer brands hire one agency for packaging and branding, a separate freelancer for their Shopify theme, another contractor for UGC video ads, and a standalone media buyer for Meta and Google campaigns.
               </p>
               <p>
-                ZNX Labs was founded on the belief that software should be serious, dependable, and directly accountable to business performance. We work with business founders, operations leaders, managing directors, and CTOs who need software and AI that actually delivers in production.
+                When ROAS drops, the media buyer blames the product page, the web developer blames low-converting ad angles, and the packaging fails to photograph well on social feeds. The founder ends up spending half their week coordinating handoffs between vendors who don&apos;t share ownership of the outcome.
               </p>
               <p>
-                Whether you need to eliminate 40 hours of manual data entry per week, modernize an older operational system, or embed senior AI engineers into your development sprints, we build solutions designed around your exact commercial reality.
+                We built ZNX Labs as a cohesive D2C Growth Partner. Our design, storefront, AI automation, creative production, and paid acquisition teams collaborate directly—meaning winning ad hooks show up cleanly on your product pages, your AI chatbot lowers checkout drop-off, and your packaging stands out both in scroll and at unboxing.
               </p>
             </div>
 
             {/* Brand Positioning Box */}
             <div className="lg:col-span-5 rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.1)] p-8 space-y-5">
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#71334B] font-bold block">
-                Brand Positioning
+                Five Focused Pillars
               </span>
               <h3 className="text-xl font-bold text-[#F6F0EB]">
-                What Defines ZNX Labs
+                What We Execute In-House
               </h3>
 
               <ul className="space-y-3 text-xs text-[#B8ADB2]">
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span><strong>Technical Competence:</strong> Senior engineering talent fluent in modern distributed architectures.</span>
+                  <span>
+                    <strong>Branding &amp; Graphic Design:</strong> Packaging dielines, product renders, brand identity &amp; PDP graphics.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span><strong>Business Understanding:</strong> We evaluate solutions by ROI, time saved, and throughput.</span>
+                  <span>
+                    <strong>Custom &amp; Shopify Storefronts:</strong> Mobile-fast e-commerce builds engineered for bundles and AOV.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span><strong>International Ambition:</strong> Supporting businesses across North America, Europe, the Middle East, and Asia.</span>
+                  <span>
+                    <strong>AI Customer Care Chatbot:</strong> 24/7 product Q&amp;A and live order status lookup integrated with your store.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span><strong>Engineering Calm:</strong> No buzzwords, no rushed code, no broken promises.</span>
+                  <span>
+                    <strong>AI Image &amp; Video UGC Creatives:</strong> Scroll-stopping visual scenes, UGC ads, and direct-response video editing.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
+                  <span>
+                    <strong>Performance Marketing:</strong> Meta Ads &amp; Google Ads managed around net contribution margin.
+                  </span>
                 </li>
               </ul>
             </div>
@@ -139,10 +163,10 @@ export default function AboutPage() {
         <section className="mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-              Our Principles
+              Operating Principles
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#F6F0EB] mt-2">
-              The standards we uphold on every engagement.
+              The standards we bring to every consumer brand.
             </h2>
           </div>
 
@@ -171,10 +195,10 @@ export default function AboutPage() {
 
         {/* Interactive Conversion CTA */}
         <FinalCTA
-          title="Ready to collaborate with a"
-          highlightedText="serious engineering team?"
-          subtitle="Tell us about what you want to build or what is slowing your team down. We will help you evaluate feasibility and map out a practical next step."
-          defaultService="Custom Software & Digital Engineering"
+          title="Ready to partner with a team focused on"
+          highlightedText="D2C growth bottlenecks?"
+          subtitle="Tell us what stage your brand is in and what you need built or scaled first."
+          defaultService="Full D2C Growth Partnership"
         />
       </main>
 

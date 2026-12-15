@@ -6,23 +6,23 @@ import { ResponsiveHeroBanner } from "@/components/ui/responsive-hero-banner";
 export function Hero() {
   return (
     <ResponsiveHeroBanner
-      badgeLabel="Automate Your Business"
-      badgeText="Run Operations On Autopilot"
-      title="We build custom AI solutions & softwares that"
-      titleHighlight="automate your business."
-      description="Stop losing hours to manual spreadsheets, repetitive paperwork, and disconnected software. We build dependable software tailored to your company so your team can focus on growth."
-      primaryButtonText="Discuss a Project"
+      badgeLabel="D2C Only"
+      badgeText="Your D2C Growth Partner."
+      title="We design, build & scale high-converting D2C"
+      titleHighlight="brands."
+      styledWord="brands"
+      description="From product & packaging design and custom or Shopify storefronts to 24/7 AI customer care chatbots, AI UGC ad creatives, and profitable Meta & Google ads — engineered under one roof for consumer brands."
+      primaryButtonText="Scale Your Brand"
       primaryButtonHref="/contact"
-      secondaryButtonText="Explore What We Do"
+      secondaryButtonText="Explore Our Services"
       secondaryButtonHref="#services"
       trustPoints={[
-        "Increase Profit Margins",
-        "Scale Team Productivity",
-        "Eliminate Repetitive Work",
+        "Branding, Packaging & Storefronts",
+        "AI Customer Care & UGC Video",
+        "Meta Ads & Google Ads Scaling",
       ]}
       showHeader={false}
       partners={[]}
     />
   );
 }
-

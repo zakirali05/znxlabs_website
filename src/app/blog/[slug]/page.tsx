@@ -17,18 +17,12 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Calendar,
   CheckCircle2,
   ChevronRight,
   Clock,
   Compass,
-  Cpu,
-  Database,
-  ExternalLink,
   Info,
-  Lightbulb,
-  ShieldCheck,
   Sparkles,
   Workflow,
 } from "lucide-react";
@@ -551,14 +545,14 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
                     </span>
                   </div>
                   <p className="text-sm text-[#B8ADB2] leading-relaxed">
-                    Engineering leads at ZNX Labs build real-world AI automation pipelines, agentic orchestration layers, and custom software architectures for growing organizations.
+                    Our D2C growth team pairs brand &amp; packaging craft, Shopify and custom storefront engineering, grounded AI customer care, AI UGC creatives, and Meta &amp; Google paid media under one roof.
                   </p>
                   <div className="pt-2">
                     <Link
                       href="/about"
                       className="inline-flex items-center gap-1 text-xs font-mono text-[#d6acc1] hover:underline"
                     >
-                      <span>About the ZNX Labs engineering philosophy</span>
+                      <span>Learn about ZNX Labs — Your D2C Growth Partner</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -662,17 +656,17 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
               {/* Global Navigation Assist */}
               <div className="rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-7 space-y-3">
                 <h4 className="text-sm font-bold text-white">
-                  Engineering Consultations
+                  D2C Brand Consultations
                 </h4>
                 <p className="text-xs text-[#B8ADB2] leading-relaxed">
-                  Discuss workflow automation, autonomous agents, or enterprise RAG with our engineering team directly.
+                  Discuss packaging &amp; brand design, your Shopify or custom store, AI customer care chatbots, or AI UGC &amp; Meta/Google ad scaling directly with our team.
                 </p>
                 <div className="pt-2 flex flex-col gap-2">
                   <Link
                     href="/contact"
                     className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono text-white bg-[#492332] border border-[#71334B] hover:bg-[#5b2c3f] transition-colors"
                   >
-                    <span>Contact Engineers</span>
+                    <span>Book a Strategy Call</span>
                     <ArrowRight className="w-3 h-3" />
                   </Link>
                   <Link

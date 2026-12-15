@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cookie, X, ShieldCheck } from "lucide-react";
+import { Cookie, X } from "lucide-react";
 
 export function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
@@ -59,7 +59,7 @@ export function CookieConsent() {
                     Cookie & Privacy Preferences
                   </h4>
                   <span className="text-[10px] font-mono text-[#d6acc1]">
-                    ZNX Labs Enterprise Compliance
+                    ZNX Labs • Your D2C Growth Partner
                   </span>
                 </div>
               </div>

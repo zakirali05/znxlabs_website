@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CheckCircle2, Clock, Phone, Mail, User, Loader2, Send, Sparkles } from "lucide-react";
+import { X, CheckCircle2, Clock, Phone, Mail, User, Loader2, Send } from "lucide-react";
 
 export function TimedLeadModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,8 +81,8 @@ export function TimedLeadModal() {
           fullName: formData.fullName,
           email: formData.email,
           phone: formData.phone,
-          company: "2-Minute Visitor Callback Request",
-          projectType: "Priority Callback Request",
+          company: "D2C Brand Callback Request",
+          projectType: "D2C Growth Callback Request",
           description: `Callback requested via 2-minute browsing popup. Phone: ${formData.phone}`,
         }),
       });
@@ -161,7 +161,7 @@ export function TimedLeadModal() {
                     Thank you, {formData.fullName.split(" ")[0]}!
                   </h3>
                   <p className="text-sm text-[#B8ADB2] max-w-sm mx-auto leading-relaxed">
-                    Our team will reach out to you at <strong className="text-[#F6F0EB]">{formData.phone}</strong> or <strong className="text-[#F6F0EB]">{formData.email}</strong> within <strong>24 hours</strong>. Stay tuned.
+                    Our D2C growth team will reach out to you at <strong className="text-[#F6F0EB]">{formData.phone}</strong> or <strong className="text-[#F6F0EB]">{formData.email}</strong> within <strong>24 hours</strong>. Stay tuned.
                   </p>
                 </div>
 
@@ -182,16 +182,16 @@ export function TimedLeadModal() {
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)]">
                     <Clock className="w-3.5 h-3.5 text-[#71334B]" />
                     <span className="text-[10px] font-mono uppercase tracking-widest text-[#d6acc1] font-semibold">
-                      Priority Consultation
+                      D2C Growth Audit
                     </span>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight">
-                    Have a project or question in mind?
+                    Scaling a D2C brand or launching soon?
                   </h3>
 
                   <p className="text-xs sm:text-sm text-[#B8ADB2] leading-relaxed">
-                    Leave your details below. Our team will reach out within <span className="text-[#F6F0EB] font-semibold">24 hours</span>, stay tuned.
+                    Leave your details below. Our D2C specialists will reach out within <span className="text-[#F6F0EB] font-semibold">24 hours</span> to review your store, creatives, or ads.
                   </p>
                 </div>
 

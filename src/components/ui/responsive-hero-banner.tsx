@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronRight, CheckCircle2, ShieldCheck, Star } from "lucide-react";
+import { ArrowRight, ChevronRight, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -124,43 +124,35 @@ function renderTextWithStyledWord(
 
 export function ResponsiveHeroBanner({
   logoUrl = "/brand/logo.svg",
-  backgroundImageUrl,
   navLinks = [
-    { label: "AI Solutions", href: "/ai-solutions" },
-    { label: "Software Development", href: "/software-development" },
-    { label: "Hire Engineers", href: "/hire-engineers" },
-    { label: "Industries", href: "/industries" },
+    { label: "Services", href: "/services" },
+    { label: "D2C Niches", href: "/#niches" },
     { label: "How We Work", href: "/how-we-work" },
+    { label: "Blog", href: "/blog" },
+    { label: "About", href: "/about" },
   ],
-  ctaButtonText = "Discuss a Project",
+  ctaButtonText = "Grow Your Brand",
   ctaButtonHref = "/contact",
-  badgeLabel = "Automate Your Business",
-  badgeText = "Run Operations On Autopilot",
-  title = "We build custom software & AI tools that",
-  titleHighlight = "automate your business.",
+  badgeLabel = "D2C Only",
+  badgeText = "Your D2C Growth Partner.",
+  title = "We design, build & scale high-converting D2C",
+  titleHighlight = "brands.",
   titleLine2,
-  styledWord = "business",
+  styledWord = "brands",
   styledWordFont = "lobster",
   styledWordColor = "#d6acc1",
-  description = "Stop losing hours to manual spreadsheets, repetitive paperwork, and disconnected software. We build dependable software tailored to your company so your team can focus on growth.",
-  primaryButtonText = "Discuss a Project",
+  description = "From product & packaging design and custom or Shopify storefronts to 24/7 AI customer care chatbots, AI UGC ad creatives, and profitable Meta & Google ads — engineered under one roof for consumer brands.",
+  primaryButtonText = "Scale Your Brand",
   primaryButtonHref = "/contact",
-  secondaryButtonText = "Explore What We Do",
+  secondaryButtonText = "Explore Our Services",
   secondaryButtonHref = "#services",
   trustPoints = [
-    "Increase Profit Margins",
-    "Scale Team Productivity",
-    "Eliminate Repetitive Work",
+    "Branding, Packaging & Storefronts",
+    "AI Customer Care & UGC Video",
+    "Meta Ads & Google Ads Scaling",
   ],
-  partnersTitle = "Trusted by growing businesses across the US, UK, and Europe",
-  partners = [
-    { name: "APEX INDUSTRIAL", type: "Manufacturing" },
-    { name: "HORIZON FREIGHT", type: "Logistics" },
-    { name: "CRESTLINE HEALTH", type: "Healthcare" },
-    { name: "STERLING ADVISORY", type: "Professional Services" },
-    { name: "NEXAFLOW SYSTEMS", type: "Enterprise SaaS" },
-    { name: "VANGUARD PROPERTY", type: "Real Estate" },
-  ],
+  partnersTitle = "Trusted by ambitious consumer & D2C brands",
+  partners = [],
   showHeader = false,
 }: ResponsiveHeroBannerProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

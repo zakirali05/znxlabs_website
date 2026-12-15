@@ -85,7 +85,7 @@ export function ClientLogos() {
             </div>
 
             <p className="text-xs font-mono text-[#B8ADB2] text-center md:text-right uppercase tracking-wider">
-              Trusted by our growing business partners
+              Trusted by ambitious consumer &amp; D2C brands
             </p>
           </div>
 
@@ -148,15 +148,15 @@ export function ClientLogos() {
           <div className="mt-10 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs text-[#B8ADB2]">
             <div className="flex items-center gap-2 italic">
               <CheckCircle2 className="w-4 h-4 text-[#d6acc1] shrink-0" />
-              <span className="text-[#F6F0EB]/95 font-medium">Let&apos;s grow your business too</span>
+              <span className="text-[#F6F0EB]/95 font-medium">Built exclusively for D2C brands</span>
             </div>
             <div className="flex items-center gap-2 italic">
               <CheckCircle2 className="w-4 h-4 text-[#d6acc1] shrink-0" />
-              <span className="text-[#F6F0EB]/95 font-medium">Become our long-term partner</span>
+              <span className="text-[#F6F0EB]/95 font-medium">One integrated creative &amp; growth team</span>
             </div>
             <div className="flex items-center gap-2 italic">
               <CheckCircle2 className="w-4 h-4 text-[#d6acc1] shrink-0" />
-              <span className="text-[#F6F0EB]/95 font-medium">Join us on the journey to scale</span>
+              <span className="text-[#F6F0EB]/95 font-medium">Scale retention &amp; acquisition together</span>
             </div>
           </div>
         </MotionReveal>

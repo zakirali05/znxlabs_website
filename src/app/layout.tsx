@@ -34,23 +34,23 @@ const lobster = Lobster({
 });
 
 export const metadata: Metadata = {
-  title: "ZNX Labs | Intelligent AI Workflows & Custom Software Engineering",
+  title: "ZNX Labs | Your D2C Growth Partner.",
   description:
-    "We build intelligent systems that help growing B2B businesses capture opportunities, eliminate manual bottlenecks, and scale operations through AI, automation, and custom software.",
+    "Full-stack growth partner exclusively for D2C brands: Branding & packaging design, Custom & Shopify e-commerce stores, AI customer care chatbots, AI UGC ad creatives, and Meta & Google performance marketing.",
   metadataBase: new URL("https://znxlabs.com"),
   keywords: [
-    "AI workflow automation",
-    "custom software engineering",
-    "B2B revenue systems",
-    "business process automation",
-    "connected business software",
-    "enterprise AI systems",
+    "D2C growth partner",
+    "D2C branding and packaging design",
+    "Shopify and custom ecommerce development",
+    "AI customer care chatbot for ecommerce",
+    "D2C performance marketing Meta Google ads",
+    "AI UGC ad creatives and video editing",
   ],
   authors: [{ name: "ZNX Labs" }],
   openGraph: {
-    title: "ZNX Labs — Automate Your Business.",
+    title: "ZNX Labs — Your D2C Growth Partner.",
     description:
-      "Intelligent AI workflows, revenue systems, and custom software engineering for growing businesses.",
+      "Branding, Shopify & custom e-commerce websites, AI customer care chatbots, AI UGC creatives, and Meta & Google ads built exclusively for D2C brands.",
     url: "https://znxlabs.com",
     siteName: "ZNX Labs",
     images: [
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
         url: "/brand/poster.jpeg",
         width: 1536,
         height: 1024,
-        alt: "ZNX Labs — Automate Your Business",
+        alt: "ZNX Labs — Your D2C Growth Partner",
       },
     ],
     locale: "en_US",
@@ -66,9 +66,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZNX Labs | Automate Your Business.",
+    title: "ZNX Labs | Your D2C Growth Partner.",
     description:
-      "We build intelligent systems that help businesses grow. AI workflows, revenue systems, and connected software.",
+      "Branding, Shopify & custom stores, AI customer care, AI UGC creatives, and Meta & Google Ads for ambitious D2C brands.",
     images: ["/brand/poster.jpeg"],
   },
   robots: {
@@ -92,7 +92,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${lobster.variable} scroll-smooth antialiased`}
     >
-      <body 
+      <body
         suppressHydrationWarning
         className="min-h-screen bg-[#000000] text-[#f4f4f6] font-sans selection:bg-[#492332] selection:text-white flex flex-col"
       >
@@ -105,4 +105,3 @@ export default function RootLayout({
     </html>
   );
 }
-

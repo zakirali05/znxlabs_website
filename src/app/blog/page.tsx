@@ -6,38 +6,36 @@ import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
 import { BLOG_POSTS } from "@/data/blog-posts";
-import { 
-  ArrowRight, 
-  BookOpen, 
-  Calendar, 
-  Clock, 
-  Cpu, 
-  Database, 
-  Sparkles, 
-  Tag, 
-  Workflow 
+import {
+  ArrowRight,
+  Bot,
+  Clock,
+  ShoppingBag,
+  Sparkles,
+  TrendingUp,
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Engineering & AI Blog — Workflow Automation, AI Agents & RAG | ZNX Labs",
+  title:
+    "D2C Growth Blog — Shopify, AI Customer Care, UGC Creatives & Paid Ads | ZNX Labs",
   description:
-    "Explore in-depth technical guides, architectural comparisons, and practical frameworks on AI workflow automation, enterprise AI agents, and RAG knowledge systems.",
+    "Explore practical D2C growth guides on Shopify vs custom e-commerce architecture, AI customer care chatbots for stores, and AI UGC ad creatives paired with Meta & Google Ads.",
   alternates: {
     canonical: "https://znxlabs.com/blog",
   },
   openGraph: {
-    title: "Engineering & AI Blog — ZNX Labs",
+    title: "D2C Growth Blog — ZNX Labs | Your D2C Growth Partner.",
     description:
-      "Practical engineering insights on AI workflow automation, enterprise agents, and retrieval-augmented generation for business leaders.",
+      "Actionable playbooks on high-converting storefronts, AI customer care chatbots, AI UGC creatives, and Meta & Google Ads for consumer brands.",
     url: "https://znxlabs.com/blog",
     type: "website",
     siteName: "ZNX Labs",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Engineering & AI Blog — ZNX Labs",
+    title: "D2C Growth Blog — ZNX Labs",
     description:
-      "Practical engineering insights on AI workflow automation, enterprise agents, and RAG systems.",
+      "Actionable playbooks on storefronts, AI customer care, AI UGC creatives, and Meta & Google Ads for D2C brands.",
   },
 };
 
@@ -45,9 +43,9 @@ export default function BlogLandingPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "ZNX Labs Engineering & AI Publications",
+    name: "ZNX Labs D2C Growth Playbooks",
     description:
-      "Strategic insights, architectural guides, and technical deep-dives into AI workflow automation, agentic systems, and enterprise RAG pipelines.",
+      "Practical playbooks covering D2C storefront architecture, AI customer care automation, AI UGC ad creative systems, and Meta & Google Ads scaling.",
     url: "https://znxlabs.com/blog",
     publisher: {
       "@type": "Organization",
@@ -91,11 +89,11 @@ export default function BlogLandingPage() {
   const getCardIcon = (index: number) => {
     switch (index) {
       case 0:
-        return <Workflow className="w-5 h-5 text-[#d6acc1]" />;
+        return <ShoppingBag className="w-5 h-5 text-[#d6acc1]" />;
       case 1:
-        return <Cpu className="w-5 h-5 text-[#d6acc1]" />;
+        return <Bot className="w-5 h-5 text-[#d6acc1]" />;
       case 2:
-        return <Database className="w-5 h-5 text-[#d6acc1]" />;
+        return <TrendingUp className="w-5 h-5 text-[#d6acc1]" />;
       default:
         return <Sparkles className="w-5 h-5 text-[#d6acc1]" />;
     }
@@ -123,19 +121,19 @@ export default function BlogLandingPage() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[rgba(246,240,235,0.12)] bg-[rgba(246,240,235,0.03)] backdrop-blur-md mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
               <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d6acc1]">
-                Engineering & Strategy Publications
+                D2C Growth Playbooks
               </span>
             </div>
 
             <h1 className="max-w-4xl mx-auto text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F6F0EB] leading-[1.1]">
-              Practical engineering analysis for{" "}
+              Practical playbooks for{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F6F0EB] via-neutral-100 to-[#d6acc1]">
-                real business operations.
+                scaling D2C brands.
               </span>
             </h1>
 
             <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-[#B8ADB2] font-normal leading-relaxed">
-              No hype, empty buzzwords, or unrealistic promises. In-depth technical guides on AI workflow automation, autonomous agent architectures, and enterprise RAG systems built to solve commercial bottlenecks.
+              No vague marketing fluff. In-depth guides covering Shopify vs custom storefronts, AI customer care chatbots, AI UGC creative velocity, and profitable Meta &amp; Google acquisition.
             </p>
           </div>
         </section>
@@ -145,14 +143,14 @@ export default function BlogLandingPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 mb-10 border-b border-[rgba(246,240,235,0.08)] gap-4">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#d6acc1] mb-2">
-                Curated Deep Dives
+                D2C Strategy Guides
               </p>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Latest Technical Articles
+                Latest Articles for Founders
               </h2>
             </div>
             <p className="text-sm text-[#B8ADB2] max-w-md">
-              Comprehensive blueprints, operational trade-offs, and failure-mode analysis written by our engineering team.
+              Deep dives across e-commerce conversion, AI support guardrails, and creative testing systems.
             </p>
           </div>
 
@@ -162,7 +160,6 @@ export default function BlogLandingPage() {
                 key={post.slug}
                 className="group relative flex flex-col justify-between rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-7 sm:p-8 transition-all duration-300 hover:border-[rgba(246,240,235,0.24)] hover:shadow-[0_20px_40px_-15px_rgba(73,35,50,0.3)] hover:-translate-y-1"
               >
-                {/* Visual Header / Badge */}
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-6">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono text-[#d6acc1] bg-[#492332]/30 border border-[#71334B]/40">
@@ -176,7 +173,10 @@ export default function BlogLandingPage() {
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug group-hover:text-[#d6acc1] transition-colors">
-                    <Link href={`/blog/${post.slug}`} className="focus:outline-none focus:underline">
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="focus:outline-none focus:underline"
+                    >
                       <span className="absolute inset-0" aria-hidden="true" />
                       {post.title}
                     </Link>
@@ -187,7 +187,6 @@ export default function BlogLandingPage() {
                   </p>
                 </div>
 
-                {/* Footer Metadata */}
                 <div className="mt-8 pt-6 border-t border-[rgba(246,240,235,0.08)] flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <div className="w-7 h-7 rounded-full bg-[#492332] border border-[#71334B] flex items-center justify-center text-xs font-bold text-[#F6F0EB]">
@@ -221,13 +220,13 @@ export default function BlogLandingPage() {
             <div className="space-y-2 max-w-2xl">
               <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.15em] text-[#d6acc1]">
                 <Sparkles className="w-3.5 h-3.5 text-[#71334B]" />
-                Custom Engineering Services
+                Your D2C Growth Partner
               </span>
               <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Evaluating an AI automation or custom software build?
+                Want help executing branding, store CRO, AI chat, or UGC ads?
               </h3>
               <p className="text-sm text-[#B8ADB2] leading-relaxed">
-                We design, build, and deploy production-grade AI pipelines, internal workflow automation, and custom business software tailored to your specific infrastructure.
+                Explore our five focused D2C services engineered to work together seamlessly from first click to repeat purchase.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -235,13 +234,13 @@ export default function BlogLandingPage() {
                 href="/services"
                 className="px-5 py-2.5 rounded-full text-xs font-medium font-mono text-[#F6F0EB] bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
               >
-                View Services
+                Explore Services
               </Link>
               <Link
                 href="/contact"
                 className="px-5 py-2.5 rounded-full text-xs font-medium font-mono text-[#F6F0EB] bg-[#492332] border border-[#71334B] hover:bg-[#5b2c3f] transition-colors flex items-center gap-1.5"
               >
-                <span>Discuss Your Project</span>
+                <span>Grow Your Brand</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

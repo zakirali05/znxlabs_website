@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Clock, Lock, ShieldCheck, CheckCircle2, Loader2, Sparkles, Send } from "lucide-react";
+import { Clock, Lock, ShieldCheck, CheckCircle2, Loader2, Send } from "lucide-react";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 
 interface FinalCTAProps {
@@ -14,10 +13,10 @@ interface FinalCTAProps {
 }
 
 export function FinalCTA({
-  title = "Ready to eliminate your team’s",
-  highlightedText = "operational bottlenecks?",
-  subtitle = "Tell us what is slowing your team down or what digital product you need engineered. Our team will evaluate technical feasibility and propose a practical milestone roadmap.",
-  defaultService = "Custom Software & Mobile App",
+  title = "Ready to eliminate your D2C brand’s",
+  highlightedText = "growth bottlenecks?",
+  subtitle = "Tell us what stage your brand is at—whether you need packaging & brand design, a Custom or Shopify store, an AI customer care bot, AI UGC creatives, or profitable Meta & Google Ads.",
+  defaultService = "Full D2C Growth Partnership",
 }: FinalCTAProps = {}) {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -56,7 +55,9 @@ export function FinalCTA({
           email: formData.email,
           phone: formData.phone,
           projectType: formData.projectType,
-          description: formData.description || `Fast enquiry from footer CTA for ${formData.projectType}. Phone: ${formData.phone}`,
+          description:
+            formData.description ||
+            `Fast D2C enquiry from footer CTA for ${formData.projectType}. Phone: ${formData.phone}`,
         }),
       });
 
@@ -65,10 +66,14 @@ export function FinalCTA({
       if (res.ok && data.success) {
         setIsSuccess(true);
       } else {
-        setErrorMessage(data.error || "Unable to submit enquiry. Please try again.");
+        setErrorMessage(
+          data.error || "Unable to submit enquiry. Please try again."
+        );
       }
     } catch {
-      setErrorMessage("Connection error. Please try again or reach out at contact@znxlabs.com");
+      setErrorMessage(
+        "Connection error. Please try again or reach out at contact@znxlabs.com"
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -77,27 +82,24 @@ export function FinalCTA({
   return (
     <section className="relative py-24 lg:py-36 bg-[#090708] overflow-hidden border-t border-[rgba(246,240,235,0.06)]">
       {/* Immersive Deep Vine & Burgundy Radial Atmosphere */}
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-[#492332]/30 blur-[180px] pointer-events-none rounded-full" 
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-[#492332]/30 blur-[180px] pointer-events-none rounded-full"
         aria-hidden="true"
       />
-      <div 
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[350px] bg-[#71334B]/20 blur-[140px] pointer-events-none rounded-full" 
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[450px] h-[350px] bg-[#71334B]/20 blur-[140px] pointer-events-none rounded-full"
         aria-hidden="true"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <MotionReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            
             {/* Left Column: Heading & Value Proposition */}
             <div className="lg:col-span-6 space-y-6 text-left">
-              
-              {/* Availability Status Pill */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[rgba(246,240,235,0.12)] bg-[rgba(246,240,235,0.03)] backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-[#71334B] animate-pulse" />
                 <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d6acc1]">
-                  Accepting Projects
+                  Your D2C Growth Partner
                 </span>
               </div>
 
@@ -107,7 +109,9 @@ export function FinalCTA({
                 {(() => {
                   const match = highlightedText.match(/(bottlenecks?)/i);
                   if (match) {
-                    const parts = highlightedText.split(new RegExp(`(${match[0]})`, "i"));
+                    const parts = highlightedText.split(
+                      new RegExp(`(${match[0]})`, "i")
+                    );
                     return (
                       <>
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F6F0EB] via-neutral-100 to-[#d6acc1]">
@@ -134,7 +138,11 @@ export function FinalCTA({
                               initial={{ pathLength: 0, opacity: 0 }}
                               whileInView={{ pathLength: 1, opacity: 1 }}
                               viewport={{ once: true }}
-                              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                              transition={{
+                                duration: 1.1,
+                                ease: [0.16, 1, 0.3, 1],
+                                delay: 0.2,
+                              }}
                             />
                           </svg>
                         </span>
@@ -153,7 +161,6 @@ export function FinalCTA({
                 })()}
               </h2>
 
-              {/* Supporting Copy */}
               <p className="text-base sm:text-lg text-[#B8ADB2] font-normal leading-relaxed">
                 {subtitle}
               </p>
@@ -164,29 +171,39 @@ export function FinalCTA({
                   <div className="w-6 h-6 rounded-md bg-[#492332]/40 border border-[#71334B]/40 flex items-center justify-center text-[#d6acc1] shrink-0">
                     <Clock className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-[#F6F0EB] font-medium">Engineer follow-up within 24 hours</span>
+                  <span className="text-[#F6F0EB] font-medium">
+                    D2C specialist response within 24 hours
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-md bg-[#492332]/40 border border-[#71334B]/40 flex items-center justify-center text-[#d6acc1] shrink-0">
                     <Lock className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-[#F6F0EB] font-medium">Strict commercial confidentiality (NDA standard)</span>
+                  <span className="text-[#F6F0EB] font-medium">
+                    Strict brand confidentiality &amp; NDA protection
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <div className="w-6 h-6 rounded-md bg-[#492332]/40 border border-[#71334B]/40 flex items-center justify-center text-[#d6acc1] shrink-0">
                     <ShieldCheck className="w-3.5 h-3.5" />
                   </div>
-                  <span className="text-[#F6F0EB] font-medium">No-obligation technical evaluation & architecture review</span>
+                  <span className="text-[#F6F0EB] font-medium">
+                    Honest audit of your store, creative hooks &amp; ad funnel
+                  </span>
                 </div>
               </div>
 
-              {/* Alternative route */}
               <div className="pt-4 text-xs text-[#B8ADB2]">
                 Prefer a direct conversation?{" "}
-                <a href="https://cal.com/znx-labs-qupdl5/15min" target="_blank" className="text-[#F6F0EB] underline hover:text-[#d6acc1] transition-colors font-semibold">
-                  Schedule a call →
+                <a
+                  href="https://cal.com/znx-labs-qupdl5/15min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#F6F0EB] underline hover:text-[#d6acc1] transition-colors font-semibold"
+                >
+                  Schedule a 15-min call →
                 </a>
               </div>
             </div>
@@ -194,9 +211,7 @@ export function FinalCTA({
             {/* Right Column: Embedded Quick-Enquiry Form */}
             <div className="lg:col-span-6">
               <div className="rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-6 sm:p-8 shadow-2xl shadow-black/80 relative">
-                
                 {isSuccess ? (
-                  /* Success Confirmation */
                   <div className="py-8 text-center space-y-5">
                     <div className="w-16 h-16 rounded-full bg-[#492332]/40 border border-[#71334B]/60 text-[#d6acc1] mx-auto flex items-center justify-center">
                       <CheckCircle2 className="w-8 h-8" />
@@ -210,7 +225,7 @@ export function FinalCTA({
                         Thank you, {formData.fullName.split(" ")[0]}!
                       </h3>
                       <p className="text-xs sm:text-sm text-[#B8ADB2] max-w-sm mx-auto leading-relaxed">
-                        Our engineering team will review your requirements and reach out within <strong>24 hours</strong>. Stay tuned.
+                        Our D2C growth team will review your brand goals and reach out within <strong>24 hours</strong>. Stay tuned.
                       </p>
                     </div>
 
@@ -222,7 +237,7 @@ export function FinalCTA({
                           fullName: "",
                           email: "",
                           phone: "",
-                          projectType: "Custom Software & Mobile App",
+                          projectType: defaultService,
                           description: "",
                         });
                       }}
@@ -232,14 +247,13 @@ export function FinalCTA({
                     </button>
                   </div>
                 ) : (
-                  /* Inline Form */
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                       <span className="text-[11px] font-mono uppercase tracking-widest text-[#d6acc1] font-semibold block mb-1">
-                        Fast Project Inquiry
+                        D2C Growth Assessment
                       </span>
                       <h3 className="text-lg sm:text-xl font-bold text-[#F6F0EB]">
-                        Get an Architecture & Cost Estimate
+                        Request a Brand &amp; Funnel Plan
                       </h3>
                     </div>
 
@@ -258,7 +272,12 @@ export function FinalCTA({
                           type="text"
                           required
                           value={formData.fullName}
-                          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              fullName: e.target.value,
+                            })
+                          }
                           placeholder="Alex Mercer"
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B]"
                         />
@@ -272,8 +291,10 @@ export function FinalCTA({
                           type="email"
                           required
                           value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="alex@company.com"
+                          onChange={(e) =>
+                            setFormData({ ...formData, email: e.target.value })
+                          }
+                          placeholder="founder@yourbrand.com"
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B]"
                         />
                       </div>
@@ -282,12 +303,14 @@ export function FinalCTA({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
                         <label className="block text-xs font-medium text-[#B8ADB2] mb-1">
-                          Phone Number (Optional)
+                          Phone / WhatsApp (Optional)
                         </label>
                         <input
                           type="tel"
                           value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          onChange={(e) =>
+                            setFormData({ ...formData, phone: e.target.value })
+                          }
                           placeholder="+1 (555) 000-0000"
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B]"
                         />
@@ -295,31 +318,54 @@ export function FinalCTA({
 
                       <div>
                         <label className="block text-xs font-medium text-[#B8ADB2] mb-1">
-                          Service of Interest
+                          Primary Focus
                         </label>
                         <select
                           value={formData.projectType}
-                          onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
+                          onChange={(e) =>
+                            setFormData({
+                              ...formData,
+                              projectType: e.target.value,
+                            })
+                          }
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[#191316] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] focus:outline-none focus:border-[#71334B]"
                         >
-                          <option value="Custom Software & Mobile App">Custom Software & Mobile App</option>
-                          <option value="Mobile App Development">Mobile App Development (iOS/Android)</option>
-                          <option value="AI Solutions & Automation">AI Solutions & Automation</option>
-                          <option value="Dedicated Developers">Dedicated Engineering Team</option>
-                          <option value="General Architecture Consultation">General Architecture Consultation</option>
+                          <option value="Full D2C Growth Partnership">
+                            Full D2C Growth Partnership
+                          </option>
+                          <option value="Branding & Graphic Designing">
+                            Branding &amp; Graphic Designing
+                          </option>
+                          <option value="E-Commerce Website (Custom & Shopify)">
+                            E-Commerce Website (Custom &amp; Shopify)
+                          </option>
+                          <option value="AI Customer Care Chatbot Service">
+                            AI Customer Care Chatbot Service
+                          </option>
+                          <option value="Performance Marketing (Meta & Google Ads)">
+                            Performance Marketing (Meta &amp; Google Ads)
+                          </option>
+                          <option value="AI Image & Video UGC Ad Creatives">
+                            AI Image &amp; Video UGC Ad Creatives
+                          </option>
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-xs font-medium text-[#B8ADB2] mb-1">
-                        Brief Project Details (Optional)
+                        Store URL &amp; Current Goals (Optional)
                       </label>
                       <textarea
                         rows={2}
                         value={formData.description}
-                        onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                        placeholder="Tell us what workflow or application you want to build..."
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            description: e.target.value,
+                          })
+                        }
+                        placeholder="Share your brand name, product category, or what you want to launch or scale..."
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B] resize-none"
                       />
                     </div>
@@ -336,20 +382,19 @@ export function FinalCTA({
                         </>
                       ) : (
                         <>
-                          <span>Request 24-Hour Engineer Response</span>
+                          <span>Get a Response Within 24 Hours</span>
                           <Send className="w-3.5 h-3.5" />
                         </>
                       )}
                     </button>
 
                     <p className="text-center text-[10px] text-neutral-500">
-                      Your details are protected under NDA. No unsolicited spam.
+                      Protected under NDA. Only for D2C consumer brands.
                     </p>
                   </form>
                 )}
               </div>
             </div>
-
           </div>
         </MotionReveal>
       </div>

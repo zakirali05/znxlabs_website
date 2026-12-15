@@ -7,15 +7,16 @@ import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
 import { ChevronRight, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | ZNX Labs",
+  title: "Terms of Service | ZNX Labs — Your D2C Growth Partner.",
   description:
-    "Standard terms of service, engagement agreements, and delivery conditions for ZNX Labs engineering projects and digital solutions.",
+    "Standard terms of service and engagement conditions for ZNX Labs D2C branding, e-commerce development, AI chatbots, UGC creative production, and performance marketing.",
   alternates: {
     canonical: "https://znxlabs.com/terms-of-service",
   },
   openGraph: {
     title: "Terms of Service — ZNX Labs",
-    description: "Standard terms of service and engineering engagement agreements.",
+    description:
+      "Standard terms of service and D2C growth engagement agreements.",
     url: "https://znxlabs.com/terms-of-service",
   },
 };
@@ -30,7 +31,10 @@ export default function TermsOfServicePage() {
         <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
           <BrandHeroBackground />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]"
+            >
               <Link href="/" className="hover:text-[#F6F0EB] transition-colors">
                 Home
               </Link>
@@ -53,7 +57,7 @@ export default function TermsOfServicePage() {
               </h1>
 
               <p className="text-xs font-mono text-[#B8ADB2]">
-                Effective Date: January 1, 2026 • Version 2.1
+                Effective Date: December 15, 2026 • Version 3.0
               </p>
             </div>
           </div>
@@ -67,34 +71,34 @@ export default function TermsOfServicePage() {
                 1. Engagement Overview
               </h2>
               <p>
-                These Terms of Service govern the access and use of the ZNX Labs website, demonstration portals, and digital engineering services. By accessing our services or submitting a project enquiry, you agree to these terms.
+                These Terms of Service govern access to and use of the ZNX Labs website and our D2C growth services—including Branding &amp; Graphic Designing, Custom &amp; Shopify E-Commerce Websites, AI Customer Care Chatbots, Performance Marketing (Meta &amp; Google Ads), and AI Image &amp; Video UGC Ad Creatives.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-[#F6F0EB]">
-                2. Professional Services Agreements
+                2. Scope &amp; Retainer Agreements
               </h2>
               <p>
-                Specific engineering engagements, bespoke software developments, and talent staffing contracts are governed by individual Statements of Work (SOW) executed between ZNX Labs and the client organization. In the event of a conflict between these general terms and an executed SOW, the specific terms of the SOW shall prevail.
+                Project deliverables, creative turnaround cadences, storefront milestones, and performance marketing retainers are governed by individual Statements of Work (SOW) or Master Services Agreements executed with each client brand. Where terms conflict, the executed SOW prevails.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-[#F6F0EB]">
-                3. Intellectual Property Rights
+                3. Brand &amp; Creative IP Rights
               </h2>
               <p>
-                All proprietary methodologies, website assets, brand marks, and foundational libraries created by ZNX Labs prior to an engagement remain the property of ZNX Labs. Custom deliverables, bespoke code, and specific product logic engineered specifically for a client under an active SOW are transferred completely to the client upon receipt of milestone payments.
+                Upon receipt of milestone or retainer payments, final approved branding designs, packaging artwork, custom storefront codebases, and exported ad creative assets created specifically for your brand belong 100% to the client. Paid media ad spend is paid directly by the client to ad platforms (Meta / Google) under client-owned ad accounts.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-[#F6F0EB]">
-                4. Warranties and Limitation of Liability
+                4. Ad Platform Policies &amp; Compliance
               </h2>
               <p>
-                ZNX Labs warrants that software deliverables will be constructed in a professional, workmanlike manner adhering to industry engineering standards. We provide post-deployment warranty support windows as defined in individual client agreements.
+                Clients warrant that product claims, ingredients, and certifications supplied for packaging, landing pages, chatbots, and Meta/Google ad creatives are accurate and compliant with applicable consumer regulations and advertising platform policies.
               </p>
             </section>
 
@@ -103,7 +107,7 @@ export default function TermsOfServicePage() {
                 5. Governing Law
               </h2>
               <p>
-                These terms and any commercial disputes arising from them shall be governed by standard international commercial arbitration principles and the specific jurisdiction specified in executed client agreements.
+                These terms and any commercial disputes shall be governed by international commercial arbitration principles and the jurisdiction specified within individual executed client agreements.
               </p>
             </section>
 
@@ -112,7 +116,7 @@ export default function TermsOfServicePage() {
                 6. Contact Information
               </h2>
               <p>
-                For legal notices or questions regarding our terms of service:
+                For legal notices or questions regarding our terms of engagement:
               </p>
               <div className="p-4 rounded-xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] font-mono text-xs text-[#F6F0EB]">
                 Email: legal@znxlabs.com • Official Channel: enquiries@znxlabs.com

@@ -50,7 +50,7 @@ export function Logo({
       </svg>
       {includeTagline && (
         <span className="text-[10px] tracking-[0.25em] font-medium uppercase text-[#B8ADB2] pl-1 font-mono">
-          Building What&apos;s Next
+          Your D2C Growth Partner
         </span>
       )}
     </div>

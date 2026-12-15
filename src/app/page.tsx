@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/Hero";
 import { ClientLogos } from "@/components/sections/ClientLogos";
 import { CorePillars } from "@/components/sections/CorePillars";
 import { DataImpact } from "@/components/sections/DataImpact";
-import { WhyUs } from "@/components/sections/WhyUs";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
 import { Approach } from "@/components/sections/Approach";
@@ -14,16 +13,16 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "ZNX Labs | Custom Software & AI Tools That Automate Your Business",
+  title: "ZNX Labs | Your D2C Growth Partner.",
   description:
-    "ZNX Labs builds custom software, AI tools, and smart automation that help growing businesses eliminate manual work, speed up operations, and scale with confidence.",
+    "ZNX Labs is a dedicated D2C growth partner delivering brand & packaging design, Custom & Shopify e-commerce websites, AI customer care chatbots, AI UGC ad creatives, and Meta & Google performance marketing.",
   alternates: {
     canonical: "https://znxlabs.com",
   },
   openGraph: {
-    title: "ZNX Labs | Automate Your Business",
+    title: "ZNX Labs | Your D2C Growth Partner.",
     description:
-      "We build custom software and AI tools that automate your business. 100% code ownership, fixed pricing, and direct engineer access.",
+      "Branding, Custom & Shopify storefronts, AI customer care chatbots, AI UGC creatives, and Meta & Google ads built exclusively for D2C brands.",
     url: "https://znxlabs.com",
     siteName: "ZNX Labs",
   },
@@ -34,41 +33,62 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "ZNX Labs",
-    alternateName: "ZNX Labs | Automate Your Business",
+    alternateName: "ZNX Labs | Your D2C Growth Partner.",
     url: "https://znxlabs.com",
     logo: "https://znxlabs.com/brand/logo.svg",
     image: "https://znxlabs.com/brand/poster.jpeg",
     description:
-      "ZNX Labs builds custom software, AI tools, and smart automation that help growing companies reduce repetitive work and improve productivity.",
-    slogan: "Automate Your Business.",
+      "Your D2C Growth Partner. We design brand identities & packaging, build Shopify and custom e-commerce storefronts, deploy AI customer care chatbots, produce AI image & video UGC ad creatives, and manage Meta & Google performance marketing.",
+    slogan: "Your D2C Growth Partner.",
     email: "enquiries@znxlabs.com",
     sameAs: ["https://linkedin.com/company/znxlabs"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "ZNX Labs Services",
+      name: "ZNX Labs D2C Growth Services",
       itemListElement: [
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "AI Solutions & Automation",
-            description: "Automate repetitive daily tasks, document processing, and customer workflows.",
+            name: "Branding & Graphic Designing",
+            description:
+              "Product design, packaging design, brand identity systems, and conversion graphics for D2C brands.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Custom Software & Web Apps",
-            description: "Bespoke portals, client dashboards, and internal business platforms.",
+            name: "E-Commerce Websites (Custom & Shopify)",
+            description:
+              "High-converting Shopify and custom Next.js storefronts engineered for mobile speed and AOV.",
           },
         },
         {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
-            name: "Dedicated Developers",
-            description: "Senior software and AI engineers ready to join your development sprints.",
+            name: "AI Customer Care Chatbot Service",
+            description:
+              "24/7 AI storefront support answering product questions, tracking orders, and streamlining returns.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Performance Marketing (Meta Ads & Google Ads)",
+            description:
+              "Full-funnel Meta and Google paid acquisition campaigns scaled around contribution margin and MER.",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI Image & Video UGC Ad Creatives",
+            description:
+              "Scroll-stopping AI product visuals, UGC-style video creatives, and direct-response video editing.",
           },
         },
       ],
@@ -83,42 +103,37 @@ export default function HomePage() {
       />
 
       <div className="relative flex flex-col min-h-screen bg-[#090708] text-[#F6F0EB]">
-        {/* Navigation */}
         <Navbar />
 
         <main id="main-content" className="flex-1">
-          {/* 1. Hero: Clear, punchy headline, non-academic language & 3D visual */}
+          {/* 1. Hero */}
           <Hero />
 
-          {/* 2. Proof / Client Logos: Social proof & credibility strip */}
+          {/* 2. Client Logos */}
           <ClientLogos />
 
-          {/* 3. Services: 3 clear services (AI Solutions, Custom Software, Dedicated Developers) */}
+          {/* 3. Services: 5 Core D2C Pillars */}
           <CorePillars />
 
-          {/* 4. Approach: The ZNX Approach principles for AI solutions & software */}
+          {/* 4. The ZNX Approach: Scroll-Pinned D2C Growth Flywheel */}
           <DataImpact />
 
-          {/* 6. Why Us: Clear comparison between typical agencies and ZNX Labs */}
-          {/* <WhyUs /> */}
-
-          {/* 7. About Us: Honest company philosophy and commitment to client code ownership */}
+          {/* 5. About Us: Single-Partner D2C Philosophy */}
           <AboutSection />
 
-          {/* 8. Industries: Sector-specific software tailored to your operational needs */}
+          {/* 6. D2C Niches We Scale */}
           <IndustriesSection />
 
-          {/* 9. Our Process: 4 predictable, simple steps from discovery to rollout */}
+          {/* 7. Our Process: 4 Interactive Stages */}
           <Approach />
 
-          {/* 10. Testimonials: Authentic client feedback with concrete business outcomes */}
+          {/* 8. Testimonials */}
           <TestimonialsSection />
 
-          {/* 11. Call to Action: Direct, inviting conversion section */}
+          {/* 9. Final Conversion CTA */}
           <FinalCTA />
         </main>
 
-        {/* Footer */}
         <Footer />
       </div>
     </>
