@@ -143,7 +143,7 @@ export async function POST(request: NextRequest) {
       {
         success: false,
         error:
-          "An unexpected server error occurred while processing your enquiry. Please try again or contact us directly at enquiries@znxlabs.com.",
+          "An unexpected server error occurred while processing your enquiry. Please try again or contact us directly at hello@znxlabs.in.",
       },
       { status: 500 }
     );

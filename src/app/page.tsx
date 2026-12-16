@@ -11,19 +11,20 @@ import { Approach } from "@/components/sections/Approach";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Footer } from "@/components/layout/Footer";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "ZNX Labs | Your D2C Growth Partner.",
   description:
     "ZNX Labs is a dedicated D2C growth partner delivering brand & packaging design, Custom & Shopify e-commerce websites, AI customer care chatbots, AI UGC ad creatives, and Meta & Google performance marketing.",
   alternates: {
-    canonical: "https://znxlabs.com",
+    canonical: SITE_URL,
   },
   openGraph: {
     title: "ZNX Labs | Your D2C Growth Partner.",
     description:
       "Branding, Custom & Shopify storefronts, AI customer care chatbots, AI UGC creatives, and Meta & Google ads built exclusively for D2C brands.",
-    url: "https://znxlabs.com",
+    url: SITE_URL,
     siteName: "ZNX Labs",
   },
 };
@@ -34,13 +35,13 @@ export default function HomePage() {
     "@type": "ProfessionalService",
     name: "ZNX Labs",
     alternateName: "ZNX Labs | Your D2C Growth Partner.",
-    url: "https://znxlabs.com",
-    logo: "https://znxlabs.com/brand/logo.svg",
-    image: "https://znxlabs.com/brand/poster.jpeg",
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/logo.svg`,
+    image: `${SITE_URL}/brand/poster.jpeg`,
     description:
       "Your D2C Growth Partner. We design brand identities & packaging, build Shopify and custom e-commerce storefronts, deploy AI customer care chatbots, produce AI image & video UGC ad creatives, and manage Meta & Google performance marketing.",
     slogan: "Your D2C Growth Partner.",
-    email: "enquiries@znxlabs.com",
+    email: CONTACT_EMAIL,
     sameAs: ["https://linkedin.com/company/znxlabs"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

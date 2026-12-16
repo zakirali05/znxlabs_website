@@ -72,7 +72,7 @@ export function FinalCTA({
       }
     } catch {
       setErrorMessage(
-        "Connection error. Please try again or reach out at contact@znxlabs.com"
+        "Connection error. Please try again or reach out at hello@znxlabs.in"
       );
     } finally {
       setIsSubmitting(false);

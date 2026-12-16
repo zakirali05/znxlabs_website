@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
 import { D2C_SERVICES_DATA } from "@/data/site-content";
+import { SITE_URL } from "@/lib/site";
 import {
   ArrowRight,
   Bot,
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
   description:
     "Explore our five specialized D2C growth services: Branding & Graphic Designing, E-Commerce Websites (Custom & Shopify), AI Customer Care Chatbots, Meta & Google Performance Marketing, and AI UGC Ad Creatives.",
   alternates: {
-    canonical: "https://znxlabs.com/services",
+    canonical: `${SITE_URL}/services`,
   },
   openGraph: {
     title: "D2C Services — ZNX Labs | Your D2C Growth Partner.",
     description:
       "Five focused disciplines engineered exclusively for direct-to-consumer consumer brands.",
-    url: "https://znxlabs.com/services",
+    url: `${SITE_URL}/services`,
   },
 };
 

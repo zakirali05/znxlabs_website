@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
 import { BLOG_POSTS } from "@/data/blog-posts";
+import { SITE_URL } from "@/lib/site";
 import {
   ArrowRight,
   Bot,
@@ -21,13 +22,13 @@ export const metadata: Metadata = {
   description:
     "Explore practical D2C growth guides on Shopify vs custom e-commerce architecture, AI customer care chatbots for stores, and AI UGC ad creatives paired with Meta & Google Ads.",
   alternates: {
-    canonical: "https://znxlabs.com/blog",
+    canonical: `${SITE_URL}/blog`,
   },
   openGraph: {
     title: "D2C Growth Blog — ZNX Labs | Your D2C Growth Partner.",
     description:
       "Actionable playbooks on high-converting storefronts, AI customer care chatbots, AI UGC creatives, and Meta & Google Ads for consumer brands.",
-    url: "https://znxlabs.com/blog",
+    url: `${SITE_URL}/blog`,
     type: "website",
     siteName: "ZNX Labs",
   },
@@ -46,18 +47,18 @@ export default function BlogLandingPage() {
     name: "ZNX Labs D2C Growth Playbooks",
     description:
       "Practical playbooks covering D2C storefront architecture, AI customer care automation, AI UGC ad creative systems, and Meta & Google Ads scaling.",
-    url: "https://znxlabs.com/blog",
+    url: `${SITE_URL}/blog`,
     publisher: {
       "@type": "Organization",
       name: "ZNX Labs",
-      url: "https://znxlabs.com",
-      logo: "https://znxlabs.com/brand/logo.svg",
+      url: SITE_URL,
+      logo: `${SITE_URL}/brand/logo.svg`,
     },
     hasPart: BLOG_POSTS.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
       description: post.excerpt,
-      url: `https://znxlabs.com/blog/${post.slug}`,
+      url: `${SITE_URL}/blog/${post.slug}`,
       datePublished: post.publishedAt,
       dateModified: post.updatedAt,
       author: {
@@ -75,13 +76,13 @@ export default function BlogLandingPage() {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://znxlabs.com",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Blog",
-        item: "https://znxlabs.com/blog",
+        item: `${SITE_URL}/blog`,
       },
     ],
   };

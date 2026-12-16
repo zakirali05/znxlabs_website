@@ -4,6 +4,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
+import { SITE_URL } from "@/lib/site";
 import {
   Bot,
   CheckCircle2,
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
   description:
     "See how ZNX Labs launches and scales D2C brands across four structured stages: Brand & Store Audit, Design & Storefront Build, AI Care & UGC Engine, and Meta & Google Scaling.",
   alternates: {
-    canonical: "https://znxlabs.com/how-we-work",
+    canonical: `${SITE_URL}/how-we-work`,
   },
   openGraph: {
     title: "How We Work — ZNX Labs | Your D2C Growth Partner.",
     description:
       "A clear, coordinated workflow connecting branding, storefronts, AI support, creatives, and paid acquisition.",
-    url: "https://znxlabs.com/how-we-work",
+    url: `${SITE_URL}/how-we-work`,
   },
 };
 

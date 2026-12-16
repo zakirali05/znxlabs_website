@@ -88,8 +88,8 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
             </h4>
             <p className="text-neutral-400">
               If you have any questions regarding how your project information is stored or wish to request data deletion, contact us directly at:{" "}
-              <a href="mailto:privacy@znxlabs.com" className="text-white underline font-mono">
-                privacy@znxlabs.com
+              <a href="mailto:hello@znxlabs.in" className="text-white underline font-mono">
+                hello@znxlabs.in
               </a>
             </p>
           </div>

@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { D2C_SERVICES_DATA, getD2CServiceBySlug } from "@/data/site-content";
+import { SITE_URL } from "@/lib/site";
 import { ServiceDetailTemplate } from "@/components/templates/ServiceDetailTemplate";
 
 interface PageProps {
@@ -30,11 +31,11 @@ export async function generateMetadata({
     openGraph: {
       title: `${service.title} — ZNX Labs`,
       description: service.heroDescription,
-      url: `https://znxlabs.com/services/${service.slug}`,
+      url: `${SITE_URL}/services/${service.slug}`,
       siteName: "ZNX Labs",
     },
     alternates: {
-      canonical: `https://znxlabs.com/services/${service.slug}`,
+      canonical: `${SITE_URL}/services/${service.slug}`,
     },
   };
 }

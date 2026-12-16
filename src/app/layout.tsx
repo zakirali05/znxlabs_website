@@ -5,6 +5,7 @@ import "./globals.css";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { TimedLeadModal } from "@/components/ui/TimedLeadModal";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   title: "ZNX Labs | Your D2C Growth Partner.",
   description:
     "Full-stack growth partner exclusively for D2C brands: Branding & packaging design, Custom & Shopify e-commerce stores, AI customer care chatbots, AI UGC ad creatives, and Meta & Google performance marketing.",
-  metadataBase: new URL("https://znxlabs.com"),
+  metadataBase: new URL(SITE_URL),
   keywords: [
     "D2C growth partner",
     "D2C branding and packaging design",
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     title: "ZNX Labs — Your D2C Growth Partner.",
     description:
       "Branding, Shopify & custom e-commerce websites, AI customer care chatbots, AI UGC creatives, and Meta & Google ads built exclusively for D2C brands.",
-    url: "https://znxlabs.com",
+    url: SITE_URL,
     siteName: "ZNX Labs",
     images: [
       {

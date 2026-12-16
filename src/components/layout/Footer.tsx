@@ -46,20 +46,11 @@ export function Footer() {
               </span>
               <div>
                 <a
-                  href="mailto:enquiries@znxlabs.com"
+                  href="mailto:hello@znxlabs.in"
                   className="inline-flex items-center gap-1.5 text-[#F6F0EB] hover:text-[#71334B] font-mono transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#71334B]" />
-                  <span>enquiries@znxlabs.com</span>
-                </a>
-              </div>
-              <div>
-                <a
-                  href="mailto:contact@znxlabs.com"
-                  className="inline-flex items-center gap-1.5 text-[#B8ADB2] hover:text-[#F6F0EB] font-mono transition-colors"
-                >
-                  <Mail className="w-3.5 h-3.5 text-neutral-500" />
-                  <span>contact@znxlabs.com</span>
+                  <span>hello@znxlabs.in</span>
                 </a>
               </div>
               <div className="pt-1">

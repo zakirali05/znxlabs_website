@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
+import { SITE_URL } from "@/lib/site";
 import { ChevronRight, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
   description:
     "Standard terms of service and engagement conditions for ZNX Labs D2C branding, e-commerce development, AI chatbots, UGC creative production, and performance marketing.",
   alternates: {
-    canonical: "https://znxlabs.com/terms-of-service",
+    canonical: `${SITE_URL}/terms-of-service`,
   },
   openGraph: {
     title: "Terms of Service — ZNX Labs",
     description:
       "Standard terms of service and D2C growth engagement agreements.",
-    url: "https://znxlabs.com/terms-of-service",
+    url: `${SITE_URL}/terms-of-service`,
   },
 };
 
@@ -119,7 +120,13 @@ export default function TermsOfServicePage() {
                 For legal notices or questions regarding our terms of engagement:
               </p>
               <div className="p-4 rounded-xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] font-mono text-xs text-[#F6F0EB]">
-                Email: legal@znxlabs.com • Official Channel: enquiries@znxlabs.com
+                Email:{" "}
+                <a
+                  href="mailto:hello@znxlabs.in"
+                  className="underline hover:text-[#d6acc1] transition-colors"
+                >
+                  hello@znxlabs.in
+                </a>
               </div>
             </section>
           </div>

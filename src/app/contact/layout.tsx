@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact ZNX Labs — Your D2C Growth Partner.",
   description:
     "Connect with ZNX Labs to scale your D2C brand. Discuss Branding & Packaging Design, Custom & Shopify E-Commerce Websites, AI Customer Care Chatbots, Meta & Google Ads, and AI UGC Creatives.",
   alternates: {
-    canonical: "https://znxlabs.com/contact",
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: "Contact ZNX Labs — Your D2C Growth Partner.",
     description:
       "Speak with ZNX Labs about scaling your D2C brand across branding, Shopify/custom storefronts, AI customer care, UGC creatives, and paid acquisition.",
-    url: "https://znxlabs.com/contact",
+    url: `${SITE_URL}/contact`,
     type: "website",
     siteName: "ZNX Labs",
   },
@@ -34,16 +35,16 @@ export default function ContactLayout({
     name: "Contact ZNX Labs",
     description:
       "Brand enquiry and D2C growth consultation intake for ZNX Labs.",
-    url: "https://znxlabs.com/contact",
+    url: `${SITE_URL}/contact`,
     mainEntity: {
       "@type": "Organization",
       name: "ZNX Labs",
-      url: "https://znxlabs.com",
-      email: "enquiries@znxlabs.com",
+      url: SITE_URL,
+      email: CONTACT_EMAIL,
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "D2C growth consulting and project intake",
-        email: "enquiries@znxlabs.com",
+        email: CONTACT_EMAIL,
         availableLanguage: ["English"],
       },
     },

@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
 import { ServiceItem } from "@/data/site-content";
+import { SITE_URL } from "@/lib/site";
 import {
   ArrowRight,
   CheckCircle2,
@@ -32,7 +33,7 @@ export function ServiceDetailTemplate({
     provider: {
       "@type": "ProfessionalService",
       name: "ZNX Labs",
-      url: "https://znxlabs.com",
+      url: SITE_URL,
     },
     description: service.heroDescription,
     offers: {

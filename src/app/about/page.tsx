@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
+import { SITE_URL } from "@/lib/site";
 import {
   CheckCircle2,
   ChevronRight,
@@ -18,13 +19,13 @@ export const metadata: Metadata = {
   description:
     "Learn about ZNX Labs—your D2C growth partner unifying packaging & brand design, Custom & Shopify stores, AI customer care chatbots, AI UGC creatives, and Meta & Google ads.",
   alternates: {
-    canonical: "https://znxlabs.com/about",
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
     title: "About ZNX Labs — Your D2C Growth Partner.",
     description:
       "A focused partner built exclusively for D2C brands, connecting design, storefronts, AI customer care, UGC creatives, and paid acquisition.",
-    url: "https://znxlabs.com/about",
+    url: `${SITE_URL}/about`,
   },
 };
 

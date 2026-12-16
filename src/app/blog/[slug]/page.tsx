@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
+import { SITE_URL } from "@/lib/site";
 import {
   BLOG_POSTS,
   getBlogPostBySlug,
@@ -52,7 +53,7 @@ export async function generateMetadata({
     };
   }
 
-  const canonicalUrl = post.canonicalUrl || `https://znxlabs.com/blog/${post.slug}`;
+  const canonicalUrl = post.canonicalUrl || `${SITE_URL}/blog/${post.slug}`;
 
   return {
     title: post.seoTitle,
@@ -86,7 +87,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
     notFound();
   }
 
-  const canonicalUrl = post.canonicalUrl || `https://znxlabs.com/blog/${post.slug}`;
+  const canonicalUrl = post.canonicalUrl || `${SITE_URL}/blog/${post.slug}`;
 
   // Structured Data: BlogPosting & BreadcrumbList
   const blogPostingJsonLd = {
@@ -109,16 +110,16 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
       worksFor: {
         "@type": "Organization",
         name: "ZNX Labs",
-        url: "https://znxlabs.com",
+        url: SITE_URL,
       },
     },
     publisher: {
       "@type": "Organization",
       name: "ZNX Labs",
-      url: "https://znxlabs.com",
+      url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: "https://znxlabs.com/brand/logo.svg",
+        url: `${SITE_URL}/brand/logo.svg`,
       },
     },
     articleSection: post.category,
@@ -133,13 +134,13 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://znxlabs.com",
+        item: SITE_URL,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Blog",
-        item: "https://znxlabs.com/blog",
+        item: `${SITE_URL}/blog`,
       },
       {
         "@type": "ListItem",

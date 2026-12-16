@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
+import { SITE_URL } from "@/lib/site";
 import { ChevronRight, Lock } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
   description:
     "Privacy and brand confidentiality standards for ZNX Labs covering D2C storefronts, packaging assets, AI customer care chatbots, and ad account data.",
   alternates: {
-    canonical: "https://znxlabs.com/privacy-policy",
+    canonical: `${SITE_URL}/privacy-policy`,
   },
   openGraph: {
     title: "Privacy & Brand Confidentiality Policy — ZNX Labs",
     description:
       "Our standards for consumer brand asset confidentiality, storefront security, and zero unauthorized AI data retention.",
-    url: "https://znxlabs.com/privacy-policy",
+    url: `${SITE_URL}/privacy-policy`,
   },
 };
 
@@ -130,7 +131,13 @@ export default function PrivacyPolicyPage() {
                 For questions regarding data deletion, collaborator permissions, or mutual NDAs, reach out directly:
               </p>
               <div className="p-4 rounded-xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] font-mono text-xs text-[#F6F0EB]">
-                Email: privacy@znxlabs.com • General: contact@znxlabs.com
+                Email:{" "}
+                <a
+                  href="mailto:hello@znxlabs.in"
+                  className="underline hover:text-[#d6acc1] transition-colors"
+                >
+                  hello@znxlabs.in
+                </a>
               </div>
             </section>
           </div>

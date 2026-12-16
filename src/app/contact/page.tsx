@@ -112,7 +112,7 @@ export default function ContactPage() {
       if (!response.ok || !data.success) {
         setServerError(
           data.error ||
-            "Unable to submit enquiry. Please verify your details or email us directly at enquiries@znxlabs.com."
+            "Unable to submit enquiry. Please verify your details or email us directly at hello@znxlabs.in."
         );
         if (data.details) {
           setClientErrors(data.details);
@@ -125,7 +125,7 @@ export default function ContactPage() {
       }
     } catch {
       setServerError(
-        "A network connection error occurred. Please check your connection or contact us directly at enquiries@znxlabs.com."
+        "A network connection error occurred. Please check your connection or contact us directly at hello@znxlabs.in."
       );
     } finally {
       setIsSubmitting(false);
@@ -234,22 +234,12 @@ export default function ContactPage() {
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 text-neutral-300">
                       <Mail className="w-3.5 h-3.5 text-[#d6acc1]" />
-                      <span className="text-neutral-400">Enquiries:</span>
+                      <span className="text-neutral-400">Email:</span>
                       <a
-                        href="mailto:enquiries@znxlabs.com"
+                        href="mailto:hello@znxlabs.in"
                         className="text-white hover:text-[#d6acc1] underline font-mono"
                       >
-                        enquiries@znxlabs.com
-                      </a>
-                    </div>
-                    <div className="flex items-center gap-2 text-neutral-300">
-                      <Mail className="w-3.5 h-3.5 text-[#d6acc1]" />
-                      <span className="text-neutral-400">General:</span>
-                      <a
-                        href="mailto:contact@znxlabs.com"
-                        className="text-white hover:text-[#d6acc1] underline font-mono"
-                      >
-                        contact@znxlabs.com
+                        hello@znxlabs.in
                       </a>
                     </div>
                   </div>

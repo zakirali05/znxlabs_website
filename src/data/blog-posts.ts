@@ -88,7 +88,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       "Should your D2C brand launch on Shopify or invest in a custom Next.js storefront? Compare speed, app bloat, bundle mechanics, total cost, and conversion impact.",
     canonicalUrl:
-      "https://znxlabs.com/blog/shopify-vs-custom-ecommerce-for-d2c-brands",
+      "https://znxlabs.in/blog/shopify-vs-custom-ecommerce-for-d2c-brands",
     primaryKeyword: "ecommerce website for D2C brands",
     supportingKeywords: [
       "Shopify vs custom ecommerce",
@@ -279,7 +279,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       "Learn how modern AI customer care chatbots help D2C brands answer product questions, resolve 'Where is my order?' tickets, lift conversions, and escalate cleanly to humans.",
     canonicalUrl:
-      "https://znxlabs.com/blog/ai-customer-care-chatbots-for-d2c-ecommerce",
+      "https://znxlabs.in/blog/ai-customer-care-chatbots-for-d2c-ecommerce",
     primaryKeyword: "AI customer care chatbot for D2C",
     supportingKeywords: [
       "ecommerce AI chatbot",
@@ -463,7 +463,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaDescription:
       "Discover how D2C brands pair AI image & video UGC creatives, sharp video editing, and structured Meta & Google Ads testing to lower CPA and scale profitably.",
     canonicalUrl:
-      "https://znxlabs.com/blog/ai-ugc-creatives-and-paid-ads-for-d2c-growth",
+      "https://znxlabs.in/blog/ai-ugc-creatives-and-paid-ads-for-d2c-growth",
     primaryKeyword: "AI UGC ad creatives for D2C",
     supportingKeywords: [
       "performance marketing for D2C brands",
