@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Space_Grotesk, Instrument_Serif, Lobster } from "next/font/google";
 import "locomotive-scroll/locomotive-scroll.css";
 import "./globals.css";
@@ -102,6 +103,17 @@ export default function RootLayout({
           <CookieConsent />
           <TimedLeadModal />
         </SmoothScrollProvider>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-W6RSVTX2"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
