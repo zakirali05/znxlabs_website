@@ -2,6 +2,11 @@
 
 import React from "react";
 import { ShieldCheck, X } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+} from "@/lib/site";
 
 interface PrivacyPolicyModalProps {
   isOpen: boolean;
@@ -88,8 +93,12 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
             </h4>
             <p className="text-neutral-400">
               If you have any questions regarding how your project information is stored or wish to request data deletion, contact us directly at:{" "}
-              <a href="mailto:hello@znxlabs.in" className="text-white underline font-mono">
-                hello@znxlabs.in
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-white underline font-mono">
+                {CONTACT_EMAIL}
+              </a>{" "}
+              or{" "}
+              <a href={CONTACT_PHONE_HREF} className="text-white underline font-mono">
+                {CONTACT_PHONE}
               </a>
             </p>
           </div>

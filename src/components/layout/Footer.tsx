@@ -3,8 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { ArrowUpRight, Mail, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, ShieldCheck } from "lucide-react";
 import { PrivacyPolicyModal } from "@/components/ui/PrivacyPolicyModal";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+} from "@/lib/site";
 
 export function Footer() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -46,11 +51,20 @@ export function Footer() {
               </span>
               <div>
                 <a
-                  href="mailto:hello@znxlabs.in"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="inline-flex items-center gap-1.5 text-[#F6F0EB] hover:text-[#71334B] font-mono transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#71334B]" />
-                  <span>hello@znxlabs.in</span>
+                  <span>{CONTACT_EMAIL}</span>
+                </a>
+              </div>
+              <div>
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className="inline-flex items-center gap-1.5 text-[#F6F0EB] hover:text-[#71334B] font-mono transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#71334B]" />
+                  <span>{CONTACT_PHONE}</span>
                 </a>
               </div>
               <div className="pt-1">

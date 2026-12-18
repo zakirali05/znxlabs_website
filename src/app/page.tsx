@@ -11,7 +11,7 @@ import { Approach } from "@/components/sections/Approach";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Footer } from "@/components/layout/Footer";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "ZNX Labs | Your D2C Growth Partner.",
@@ -42,6 +42,7 @@ export default function HomePage() {
       "Your D2C Growth Partner. We design brand identities & packaging, build Shopify and custom e-commerce storefronts, deploy AI customer care chatbots, produce AI image & video UGC ad creatives, and manage Meta & Google performance marketing.",
     slogan: "Your D2C Growth Partner.",
     email: CONTACT_EMAIL,
+    telephone: CONTACT_PHONE,
     sameAs: ["https://linkedin.com/company/znxlabs"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

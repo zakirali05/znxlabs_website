@@ -13,8 +13,14 @@ import {
   Loader2,
   Lock,
   Mail,
+  Phone,
   ShieldCheck,
 } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+} from "@/lib/site";
 
 interface ContactFormState {
   fullName: string;
@@ -104,7 +110,10 @@ export default function ContactPage() {
       const response = await fetch("/api/enquire", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          source: "Contact Page (/contact)",
+        }),
       });
 
       const data = await response.json();
@@ -112,7 +121,7 @@ export default function ContactPage() {
       if (!response.ok || !data.success) {
         setServerError(
           data.error ||
-            "Unable to submit enquiry. Please verify your details or email us directly at hello@znxlabs.in."
+            `Unable to submit enquiry. Please verify your details or reach us directly at ${CONTACT_EMAIL} or ${CONTACT_PHONE}.`
         );
         if (data.details) {
           setClientErrors(data.details);
@@ -125,7 +134,7 @@ export default function ContactPage() {
       }
     } catch {
       setServerError(
-        "A network connection error occurred. Please check your connection or contact us directly at hello@znxlabs.in."
+        `A network connection error occurred. Please check your connection or contact us directly at ${CONTACT_EMAIL} or ${CONTACT_PHONE}.`
       );
     } finally {
       setIsSubmitting(false);
@@ -236,10 +245,20 @@ export default function ContactPage() {
                       <Mail className="w-3.5 h-3.5 text-[#d6acc1]" />
                       <span className="text-neutral-400">Email:</span>
                       <a
-                        href="mailto:hello@znxlabs.in"
+                        href={`mailto:${CONTACT_EMAIL}`}
                         className="text-white hover:text-[#d6acc1] underline font-mono"
                       >
-                        hello@znxlabs.in
+                        {CONTACT_EMAIL}
+                      </a>
+                    </div>
+                    <div className="flex items-center gap-2 text-neutral-300">
+                      <Phone className="w-3.5 h-3.5 text-[#d6acc1]" />
+                      <span className="text-neutral-400">Phone:</span>
+                      <a
+                        href={CONTACT_PHONE_HREF}
+                        className="text-white hover:text-[#d6acc1] underline font-mono"
+                      >
+                        {CONTACT_PHONE}
                       </a>
                     </div>
                   </div>

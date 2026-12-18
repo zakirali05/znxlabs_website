@@ -4,7 +4,12 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
-import { SITE_URL } from "@/lib/site";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_HREF,
+  SITE_URL,
+} from "@/lib/site";
 import { ChevronRight, Lock } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -133,10 +138,17 @@ export default function PrivacyPolicyPage() {
               <div className="p-4 rounded-xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] font-mono text-xs text-[#F6F0EB]">
                 Email:{" "}
                 <a
-                  href="mailto:hello@znxlabs.in"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="underline hover:text-[#d6acc1] transition-colors"
                 >
-                  hello@znxlabs.in
+                  {CONTACT_EMAIL}
+                </a>{" "}
+                • Phone:{" "}
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className="underline hover:text-[#d6acc1] transition-colors"
+                >
+                  {CONTACT_PHONE}
                 </a>
               </div>
             </section>

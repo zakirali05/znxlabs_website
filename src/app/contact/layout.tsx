@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact ZNX Labs — Your D2C Growth Partner.",
@@ -41,10 +41,12 @@ export default function ContactLayout({
       name: "ZNX Labs",
       url: SITE_URL,
       email: CONTACT_EMAIL,
+      telephone: CONTACT_PHONE,
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "D2C growth consulting and project intake",
         email: CONTACT_EMAIL,
+        telephone: CONTACT_PHONE,
         availableLanguage: ["English"],
       },
     },

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Clock, Lock, ShieldCheck, CheckCircle2, Loader2, Send } from "lucide-react";
 import { MotionReveal } from "@/components/ui/MotionReveal";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/site";
 
 interface FinalCTAProps {
   title?: string;
@@ -55,6 +56,7 @@ export function FinalCTA({
           email: formData.email,
           phone: formData.phone,
           projectType: formData.projectType,
+          source: "Page Bottom CTA Form",
           description:
             formData.description ||
             `Fast D2C enquiry from footer CTA for ${formData.projectType}. Phone: ${formData.phone}`,
@@ -72,7 +74,7 @@ export function FinalCTA({
       }
     } catch {
       setErrorMessage(
-        "Connection error. Please try again or reach out at hello@znxlabs.in"
+        `Connection error. Please try again or reach out at ${CONTACT_EMAIL} or ${CONTACT_PHONE}.`
       );
     } finally {
       setIsSubmitting(false);

@@ -133,7 +133,7 @@ export function ResponsiveHeroBanner({
   ],
   ctaButtonText = "Grow Your Brand",
   ctaButtonHref = "/contact",
-  badgeLabel = "D2C Only",
+  badgeLabel = "",
   badgeText = "Your D2C Growth Partner.",
   title = "We design, build & scale high-converting D2C",
   titleHighlight = "brands.",
@@ -245,19 +245,26 @@ export function ResponsiveHeroBanner({
           <div className="mx-auto max-w-4xl text-center">
             
             {/* 1. Staggered Animated Badge */}
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-[rgba(246,240,235,0.04)] px-3.5 py-1.5 ring-1 ring-[rgba(246,240,235,0.12)] backdrop-blur-md animate-fade-slide-in-1">
-              {badgeLabel && (
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#d6acc1] bg-[#492332]/80 border border-[#71334B]/80 rounded-full py-0.5 px-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#d6acc1] animate-pulse" />
-                  {badgeLabel}
-                </span>
-              )}
-              {badgeText && (
-                <span className="text-xs sm:text-sm font-medium text-[#F6F0EB]/90 font-sans tracking-wide">
-                  {badgeText}
-                </span>
-              )}
-            </div>
+            {(badgeLabel || badgeText) && (
+              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-[rgba(246,240,235,0.04)] px-3.5 py-1.5 ring-1 ring-[rgba(246,240,235,0.12)] backdrop-blur-md animate-fade-slide-in-1">
+                {badgeLabel ? (
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#d6acc1] bg-[#492332]/80 border border-[#71334B]/80 rounded-full py-0.5 px-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#d6acc1] animate-pulse" />
+                    {badgeLabel}
+                  </span>
+                ) : (
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-[#d6acc1] animate-pulse shrink-0"
+                    aria-hidden="true"
+                  />
+                )}
+                {badgeText && (
+                  <span className="text-xs sm:text-sm font-medium text-[#F6F0EB]/90 font-sans tracking-wide">
+                    {badgeText}
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* 2. Main Title (H1 for SEO & AEO) with Animated Reveal */}
             <h1 className="sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] text-4xl font-extrabold text-[#F6F0EB] tracking-tight font-display animate-fade-slide-in-2">

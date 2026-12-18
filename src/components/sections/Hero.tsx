@@ -6,7 +6,6 @@ import { ResponsiveHeroBanner } from "@/components/ui/responsive-hero-banner";
 export function Hero() {
   return (
     <ResponsiveHeroBanner
-      badgeLabel="D2C Only"
       badgeText="Your D2C Growth Partner."
       title="We design, build & scale high-converting D2C"
       titleHighlight="brands."
