@@ -3,13 +3,24 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { ArrowUpRight, Mail, Phone, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
 import { PrivacyPolicyModal } from "@/components/ui/PrivacyPolicyModal";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
+  LINKEDIN_URL,
+  SITE_TAGLINE,
+  WHATSAPP_HREF,
 } from "@/lib/site";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
+import { SERVICES_DATA } from "@/data/site-content";
 
 export function Footer() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -30,24 +41,23 @@ export function Footer() {
             </Link>
 
             <p className="text-sm text-[#F6F0EB] font-medium font-mono">
-              Your D2C Growth Partner.
+              {SITE_TAGLINE}
             </p>
 
             <p className="text-xs text-[#B8ADB2] leading-relaxed max-w-sm">
-              ZNX Labs helps direct-to-consumer brands design standout packaging
-              and identities, launch fast Shopify &amp; custom storefronts, deploy
-              AI customer care, produce AI UGC creatives, and scale profitably
-              with Meta &amp; Google Ads.
+              We automate the repeated work in your business, so your team can
+              focus on customers and growth. Serving businesses across
+              Ahmedabad, Gujarat, and India.
             </p>
 
             <div className="pt-2 text-xs text-[#B8ADB2] font-mono">
-              Branding • E-Commerce • AI CX • UGC • Paid Ads
+              Chatbots • Voice AI • Workflows • Document Entry
             </div>
 
             {/* Direct Contact */}
             <div className="pt-4 space-y-2 text-xs">
               <span className="text-[10px] font-mono uppercase tracking-wider text-[#B8ADB2] block font-semibold">
-                Brand Inquiries
+                Direct Contact
               </span>
               <div>
                 <a
@@ -61,15 +71,28 @@ export function Footer() {
               <div>
                 <a
                   href={CONTACT_PHONE_HREF}
+                  onClick={() => trackPhoneClick("footer")}
                   className="inline-flex items-center gap-1.5 text-[#F6F0EB] hover:text-[#71334B] font-mono transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#71334B]" />
                   <span>{CONTACT_PHONE}</span>
                 </a>
               </div>
+              <div>
+                <a
+                  href={WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppClick("footer")}
+                  className="inline-flex items-center gap-1.5 text-[#d6acc1] hover:text-[#F6F0EB] font-mono transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#71334B]" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
               <div className="pt-1">
                 <a
-                  href="https://linkedin.com/company/znxlabs"
+                  href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[#B8ADB2] hover:text-[#F6F0EB] transition-colors"
@@ -84,49 +107,19 @@ export function Footer() {
           {/* Core Services (Col 5-7) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#F6F0EB] font-semibold mb-3">
-              D2C Growth Services
+              Automation Services
             </h4>
-            <ul className="space-y-2.5 text-xs">
-              <li>
-                <Link
-                  href="/services/branding-graphic-design"
-                  className="hover:text-[#F6F0EB] transition-colors"
-                >
-                  Branding &amp; Graphic Designing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ecommerce-website-development"
-                  className="hover:text-[#F6F0EB] transition-colors"
-                >
-                  E-Commerce Websites (Custom &amp; Shopify)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ai-customer-care-chatbot"
-                  className="hover:text-[#F6F0EB] transition-colors"
-                >
-                  AI Customer Care Chatbot Service
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/performance-marketing"
-                  className="hover:text-[#F6F0EB] transition-colors"
-                >
-                  Performance Marketing (Meta &amp; Google Ads)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services/ai-ugc-creatives"
-                  className="hover:text-[#F6F0EB] transition-colors"
-                >
-                  AI Image &amp; Video UGC Ad Creatives
-                </Link>
-              </li>
+            <ul className="space-y-2 text-xs">
+              {SERVICES_DATA.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="hover:text-[#F6F0EB] transition-colors"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
               <li className="pt-1">
                 <Link
                   href="/services"
@@ -138,58 +131,58 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Capabilities & Focus (Col 8-10) */}
+          {/* Industries & Regions (Col 8-10) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-wider text-[#F6F0EB] font-semibold mb-3">
-              What We Deliver
+              Industries &amp; Locations
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link
-                  href="/services/branding-graphic-design"
+                  href="/#industries"
                   className="hover:text-[#F6F0EB] transition-colors"
                 >
-                  Packaging &amp; Dieline Design
+                  Manufacturing, Logistics &amp; Retail
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services/ecommerce-website-development"
+                  href="/#industries"
                   className="hover:text-[#F6F0EB] transition-colors"
                 >
-                  Shopify Plus &amp; Headless Builds
+                  Real Estate, Healthcare &amp; Education
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services/ai-customer-care-chatbot"
+                  href="/#industries"
                   className="hover:text-[#F6F0EB] transition-colors"
                 >
-                  24/7 Order Tracking &amp; Product AI
+                  CA, Legal &amp; Professional Services
+                </Link>
+              </li>
+              <li className="pt-2">
+                <Link
+                  href="/"
+                  className="hover:text-[#F6F0EB] transition-colors"
+                >
+                  AI Automation Agency in India
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services/performance-marketing"
+                  href="/ai-automation-agency-gujarat"
                   className="hover:text-[#F6F0EB] transition-colors"
                 >
-                  Meta Prospecting &amp; Google PMax
+                  AI Automation Agency in Gujarat
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/services/ai-ugc-creatives"
+                  href="/ai-automation-agency-ahmedabad"
                   className="hover:text-[#F6F0EB] transition-colors"
                 >
-                  Direct-Response UGC Video Editing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#niches"
-                  className="hover:text-[#F6F0EB] transition-colors"
-                >
-                  D2C Niches We Scale
+                  AI Automation Agency in Ahmedabad
                 </Link>
               </li>
             </ul>
@@ -222,7 +215,7 @@ export function Footer() {
                   href="/blog"
                   className="hover:text-[#F6F0EB] transition-colors"
                 >
-                  D2C Growth Blog
+                  Automation Blog
                 </Link>
               </li>
               <li>
@@ -230,7 +223,7 @@ export function Footer() {
                   href="/contact"
                   className="hover:text-[#F6F0EB] text-[#d6acc1] font-medium transition-colors"
                 >
-                  Book a Strategy Call →
+                  Book a Free Audit →
                 </Link>
               </li>
             </ul>
@@ -240,7 +233,7 @@ export function Footer() {
         {/* Bottom Legal Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#B8ADB2]">
           <p>
-            © 2026 ZNX Labs. All rights reserved. Your D2C Growth Partner.
+            © 2026 ZNX Labs. All rights reserved. {SITE_TAGLINE}.
           </p>
 
           <div className="flex flex-wrap items-center gap-6">
@@ -264,7 +257,7 @@ export function Footer() {
               className="no-shine text-[#B8ADB2] hover:text-[#F6F0EB] transition-colors cursor-pointer inline-flex items-center gap-1"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#71334B]" />
-              <span>Brand Confidentiality</span>
+              <span>Data Confidentiality</span>
             </button>
           </div>
         </div>

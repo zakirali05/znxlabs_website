@@ -6,7 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
-import { SITE_URL } from "@/lib/site";
+import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 import {
   BLOG_POSTS,
   getBlogPostBySlug,
@@ -70,6 +70,15 @@ export async function generateMetadata({
       modifiedTime: post.updatedAt,
       authors: [post.author.name],
       siteName: "ZNX Labs",
+      locale: "en_IN",
+      images: [
+        {
+          url: SITE_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -123,7 +132,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
       },
     },
     articleSection: post.category,
-    inLanguage: "en-US",
+    inLanguage: "en-IN",
   };
 
   const breadcrumbsJsonLd = {
@@ -546,14 +555,14 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
                     </span>
                   </div>
                   <p className="text-sm text-[#B8ADB2] leading-relaxed">
-                    Our D2C growth team pairs brand &amp; packaging craft, Shopify and custom storefront engineering, grounded AI customer care, AI UGC creatives, and Meta &amp; Google paid media under one roof.
+                    ZNX Labs helps Indian businesses automate WhatsApp enquiries, voice follow-ups, CRM tracking, invoice entry, and internal knowledge workflows so teams spend time on customers and growth.
                   </p>
                   <div className="pt-2">
                     <Link
                       href="/about"
                       className="inline-flex items-center gap-1 text-xs font-mono text-[#d6acc1] hover:underline"
                     >
-                      <span>Learn about ZNX Labs — Your D2C Growth Partner</span>
+                      <span>Learn about ZNX Labs — AI Automation Agency</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
@@ -657,17 +666,17 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
               {/* Global Navigation Assist */}
               <div className="rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-7 space-y-3">
                 <h4 className="text-sm font-bold text-white">
-                  D2C Brand Consultations
+                  Free Automation Audit
                 </h4>
                 <p className="text-xs text-[#B8ADB2] leading-relaxed">
-                  Discuss packaging &amp; brand design, your Shopify or custom store, AI customer care chatbots, or AI UGC &amp; Meta/Google ad scaling directly with our team.
+                  Discuss WhatsApp chatbots, AI voice agents, lead follow-ups, document entry, or custom CRM integrations directly with our team.
                 </p>
                 <div className="pt-2 flex flex-col gap-2">
                   <Link
                     href="/contact"
                     className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono text-white bg-[#492332] border border-[#71334B] hover:bg-[#5b2c3f] transition-colors"
                   >
-                    <span>Book a Strategy Call</span>
+                    <span>Book a Free Automation Audit</span>
                     <ArrowRight className="w-3 h-3" />
                   </Link>
                   <Link
@@ -691,7 +700,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
                     Recommended Reading
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
-                    Related Engineering Guides
+                    Related Automation Guides
                   </h3>
                 </div>
                 <Link

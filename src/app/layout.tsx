@@ -6,7 +6,7 @@ import "./globals.css";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { TimedLeadModal } from "@/components/ui/TimedLeadModal";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-import { SITE_URL } from "@/lib/site";
+import { SITE_OG_IMAGE, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -36,42 +36,42 @@ const lobster = Lobster({
 });
 
 export const metadata: Metadata = {
-  title: "ZNX Labs | Your D2C Growth Partner.",
+  title: "ZNX Labs | AI Automation Agency in India",
   description:
-    "Full-stack growth partner exclusively for D2C brands: Branding & packaging design, Custom & Shopify e-commerce stores, AI customer care chatbots, AI UGC ad creatives, and Meta & Google performance marketing.",
+    "We automate the repeated work in your business, so your team can focus on customers and growth. AI chatbots, WhatsApp automation, voice agents, and workflow systems for businesses across India.",
   metadataBase: new URL(SITE_URL),
   keywords: [
-    "D2C growth partner",
-    "D2C branding and packaging design",
-    "Shopify and custom ecommerce development",
-    "AI customer care chatbot for ecommerce",
-    "D2C performance marketing Meta Google ads",
-    "AI UGC ad creatives and video editing",
+    "AI automation agency in India",
+    "AI automation agency in Gujarat",
+    "AI automation agency in Ahmedabad",
+    "WhatsApp automation for business India",
+    "AI voice agents India",
+    "business workflow automation services",
   ],
   authors: [{ name: "ZNX Labs" }],
   openGraph: {
-    title: "ZNX Labs — Your D2C Growth Partner.",
+    title: `ZNX Labs — ${SITE_TAGLINE}`,
     description:
-      "Branding, Shopify & custom e-commerce websites, AI customer care chatbots, AI UGC creatives, and Meta & Google ads built exclusively for D2C brands.",
+      "We automate the repeated work in your business, so your team can focus on customers and growth. Serving manufacturing, real estate, healthcare, education, and service businesses across India.",
     url: SITE_URL,
     siteName: "ZNX Labs",
     images: [
       {
-        url: "/brand/poster.jpeg",
+        url: SITE_OG_IMAGE,
         width: 1536,
         height: 1024,
-        alt: "ZNX Labs — Your D2C Growth Partner",
+        alt: "ZNX Labs — AI Automation Agency in India",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZNX Labs | Your D2C Growth Partner.",
+    title: "ZNX Labs | AI Automation Agency in India",
     description:
-      "Branding, Shopify & custom stores, AI customer care, AI UGC creatives, and Meta & Google Ads for ambitious D2C brands.",
-    images: ["/brand/poster.jpeg"],
+      "We automate repeated work across WhatsApp, voice calls, lead follow-ups, documents, and internal workflows for Indian businesses.",
+    images: [SITE_OG_IMAGE],
   },
   robots: {
     index: true,

@@ -3,12 +3,11 @@
 import React, { useState } from "react";
 import {
   ArrowRight,
-  Bot,
   CheckCircle2,
   Compass,
-  Palette,
   ShieldCheck,
-  TrendingUp,
+  Users,
+  Workflow,
 } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -28,63 +27,63 @@ interface Milestone {
 const MILESTONES: Milestone[] = [
   {
     step: "01",
-    name: "Brand & Store Audit",
-    focus: "Positioning & Economics",
+    name: "Free Automation Audit",
+    focus: "Find Repeated Work",
     tagline:
-      "Uncover where your D2C funnel loses clicks, conversion rate, or creative momentum.",
+      "Spot where your team spends the most hours on manual replies, follow-ups, and typing.",
     description:
-      "We audit your packaging appeal, Shopify or custom store UX, unit economics, customer support tickets, and historical ad performance so every dollar goes toward the highest-impact lever.",
+      "We speak with you and 1–2 team leads in plain business English. No technical jargon—just reviewing real WhatsApp inquiries, spreadsheets, calls, and paperwork to identify quick wins.",
     concreteDeliverables: [
-      "Storefront UX & Speed Audit",
-      "Unit Economics & Target CAC Plan",
-      "Unified 5-Pillar D2C Growth Roadmap",
+      "Clear List of Repeated Tasks Worth Automating",
+      "Honest Check of What Stays Human",
+      "Prioritized First-Step Plan",
     ],
     icon: Compass,
   },
   {
     step: "02",
-    name: "Design & Storefront Build",
-    focus: "Identity & Conversion",
+    name: "Map Tools & Approvals",
+    focus: "Plan Around Your Stack",
     tagline:
-      "Craft standout packaging, cohesive graphics, and fast Shopify or custom stores.",
+      "Design workflows around the WhatsApp, CRM, Tally, or Excel files you already use.",
     description:
-      "Our designers and storefront developers refresh your visual identity, product packaging, and mobile-first product pages with native bundle upsells and airtight conversion tracking.",
+      "You do not need to replace all your office software. We map exactly how data moves, where human approval buttons go, and how edge cases escalate back to your staff.",
     concreteDeliverables: [
-      "Packaging Dielines & Brand Guidelines",
-      "Custom Next.js or Shopify 2.0 Storefront",
-      "Meta CAPI, Pixel & GA4 Event Wiring",
+      "Simple Step-by-Step Flow Diagram",
+      "Staff Approval & Handoff Rules",
+      "Privacy & Access Boundaries",
     ],
-    icon: Palette,
+    icon: Workflow,
   },
   {
     step: "03",
-    name: "AI Care & UGC Engine",
-    focus: "Automation & Creatives",
+    name: "Build, Connect & Test",
+    focus: "Safe Implementation",
     tagline:
-      "Launch 24/7 AI customer care alongside scroll-stopping AI UGC image & video ads.",
+      "Set up chatbots, voice agents, document extractors, and sync rules cleanly.",
     description:
-      "We deploy a brand-voiced AI customer care chatbot tied to your live order status while our creative studio produces AI lifestyle scenes, UGC video hooks, and edited ad batches.",
+      "We connect official APIs, test real invoices or inquiries with your managers in a safe test mode, and verify error alerts before touching live customer conversations.",
     concreteDeliverables: [
-      "Grounded Storefront & Order AI Chatbot",
-      "AI Lifestyle Photography & Static Ads",
-      "Edited Direct-Response Video Hooks",
+      "Working Automation Connected to Your Tools",
+      "Real-World Edge-Case Testing",
+      "Failure Alerting & Transcript Visibility",
     ],
-    icon: Bot,
+    icon: CheckCircle2,
   },
   {
     step: "04",
-    name: "Meta & Google Scaling",
-    focus: "Acquisition & ROAS",
+    name: "Launch & Team Training",
+    focus: "Smooth Daily Use",
     tagline:
-      "Scale winning ad angles across Meta and Google Ads while protecting margin.",
+      "Train your staff in clear terms so your team actually uses what we built.",
     description:
-      "We run structured prospecting, Shopping/PMax, and retargeting campaigns fed directly by our creative engine—monitoring blended MER and customer feedback weekly.",
+      "We run practical walkthroughs for your sales, reception, or accounts team, hand over simple guides, and stay on hand to fine-tune early live workflows.",
     concreteDeliverables: [
-      "Structured Meta & Google Ad Campaigns",
-      "Weekly Creative Testing & Video Iterations",
-      "Transparent Revenue, MER & CAC Reporting",
+      "Hands-On Team Training Session",
+      "Plain-Language SOPs & Guides",
+      "Full Code, Workflow & Account Ownership",
     ],
-    icon: TrendingUp,
+    icon: Users,
   },
 ];
 
@@ -116,10 +115,10 @@ export function Approach() {
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F6F0EB] leading-[1.12]">
-                Four coordinated stages from brand concept to scalable{" "}
+                Four simple steps from manual busywork to steady{" "}
                 <span className="relative inline-block whitespace-nowrap align-baseline px-1 mx-0.5">
                   <span className="font-lobster font-normal text-[1.12em] tracking-normal text-[#d6acc1] inline-block select-none not-italic drop-shadow-sm">
-                    revenue
+                    operations
                   </span>
                   <svg
                     viewBox="0 0 285 20"
@@ -150,7 +149,7 @@ export function Approach() {
               </h2>
 
               <p className="mt-4 text-base sm:text-lg text-[#B8ADB2] font-normal leading-relaxed">
-                Engage us for a single capability or our full 5-pillar D2C partnership. Every milestone has clear deliverables, realistic timelines, and direct accountability.
+                Start with one clear workflow first, prove it saves your team real hours, and expand cleanly at your own pace.
               </p>
             </div>
 
@@ -160,7 +159,7 @@ export function Approach() {
                 variant="secondary"
                 className="text-xs py-2.5 px-4"
               >
-                <span>View Full Process Guide</span>
+                <span>See Full Implementation Guide</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </MagneticButton>
             </div>
@@ -263,7 +262,7 @@ export function Approach() {
 
                   <div className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-black/25 border border-white/10 shadow-xl space-y-4 backdrop-blur-sm">
                     <span className="text-[10px] font-mono uppercase tracking-wider text-[#d6acc1] font-bold block">
-                      Key Deliverables At This Stage
+                      What You Get At This Step
                     </span>
 
                     <ul className="space-y-3 text-xs text-[#F6F0EB]">
@@ -289,7 +288,7 @@ export function Approach() {
             <div className="flex items-center gap-3 text-xs sm:text-sm text-[#F6F0EB]">
               <ShieldCheck className="w-5 h-5 text-[#71334B] shrink-0" />
               <span>
-                <strong>Safe Rollout Guarantee:</strong> Storefront updates, AI chatbots, and ad tests launch in staged rollouts without interrupting live checkout revenue.
+                <strong>Safe Rollout Practice:</strong> New automations are tested on sample cases with your team before switching on live customer messages or invoices.
               </span>
             </div>
 
@@ -298,7 +297,7 @@ export function Approach() {
               variant="primary"
               className="shrink-0 text-xs py-2 px-4"
             >
-              <span>Book a D2C Strategy Call</span>
+              <span>Book a Free Automation Audit</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </MagneticButton>
           </div>

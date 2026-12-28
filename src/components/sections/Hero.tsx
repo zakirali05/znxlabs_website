@@ -2,23 +2,27 @@
 
 import React from "react";
 import { ResponsiveHeroBanner } from "@/components/ui/responsive-hero-banner";
+import { WHATSAPP_HREF } from "@/lib/site";
+import { trackWhatsAppClick } from "@/lib/analytics";
 
 export function Hero() {
   return (
     <ResponsiveHeroBanner
-      badgeText="Your D2C Growth Partner."
-      title="We design, build & scale high-converting D2C"
-      titleHighlight="brands."
-      styledWord="brands"
-      description="From product & packaging design and custom or Shopify storefronts to 24/7 AI customer care chatbots, AI UGC ad creatives, and profitable Meta & Google ads — engineered under one roof for consumer brands."
-      primaryButtonText="Scale Your Brand"
+      badgeText="AI Automation Agency in India"
+      title="We automate the repeated work in your business, so your team can focus on customers and"
+      titleHighlight="growth."
+      styledWord="growth"
+      description="We help Indian businesses save staff hours, reply to leads on WhatsApp and phone in seconds, and stop manual data entry—without forcing you to learn complex software."
+      primaryButtonText="Book a Free Automation Audit"
       primaryButtonHref="/contact"
-      secondaryButtonText="Explore Our Services"
-      secondaryButtonHref="#services"
+      secondaryButtonText="Chat on WhatsApp"
+      secondaryButtonHref={WHATSAPP_HREF}
+      secondaryButtonExternal
+      onSecondaryClick={() => trackWhatsAppClick("hero")}
       trustPoints={[
-        "Branding, Packaging & Storefronts",
-        "AI Customer Care & UGC Video",
-        "Meta Ads & Google Ads Scaling",
+        "Works With Your Existing Tools",
+        "Simple English, Zero Jargon",
+        "Human Approval Where Needed",
       ]}
       showHeader={false}
       partners={[]}

@@ -4,65 +4,32 @@ import React from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   Bot,
-  Palette,
-  ShoppingBag,
+  Code2,
+  Compass,
+  FileText,
+  PhoneCall,
   TrendingUp,
-  Video,
+  Workflow,
 } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { SERVICES_DATA } from "@/data/site-content";
+
+const SERVICE_ICONS: Record<string, React.ElementType> = {
+  "ai-chatbots-whatsapp-automation": Bot,
+  "ai-voice-agents": PhoneCall,
+  "business-workflow-automation": Workflow,
+  "sales-lead-follow-up-automation": TrendingUp,
+  "document-data-entry-automation": FileText,
+  "ai-assistants-company-knowledge": BookOpen,
+  "custom-ai-software-integrations": Code2,
+  "ai-consulting-automation-audit": Compass,
+};
 
 export function CorePillars() {
-  const services = [
-    {
-      id: "01",
-      title: "Branding & Graphic Designing",
-      description:
-        "Standout visual identities, product design, custom packaging dielines, PDP comparison graphics, and print-ready assets crafted to make buyers choose your brand on first impression.",
-      href: "/services/branding-graphic-design",
-      icon: Palette,
-      tag: "Product & Packaging",
-    },
-    {
-      id: "02",
-      title: "E-Commerce Websites",
-      description:
-        "Fast, mobile-first Shopify & Shopify Plus themes plus custom Next.js storefronts engineered with native bundle carts, clean UX, and server-side tracking built to convert paid traffic.",
-      href: "/services/ecommerce-website-development",
-      icon: ShoppingBag,
-      tag: "Custom & Shopify",
-    },
-    {
-      id: "03",
-      title: "AI Customer Care Chatbot",
-      description:
-        "Grounded 24/7 storefront & WhatsApp support assistants that answer sizing, ingredient, and shipping questions, check real-time order tracking, and escalate smoothly to humans.",
-      href: "/services/ai-customer-care-chatbot",
-      icon: Bot,
-      tag: "24/7 Storefront CX",
-    },
-    {
-      id: "04",
-      title: "Performance Marketing",
-      description:
-        "Full-funnel Meta Ads (Facebook & Instagram) and Google Ads (Shopping, Search, Performance Max) managed around unit economics, clean CAPI tracking, and profitable MER.",
-      href: "/services/performance-marketing",
-      icon: TrendingUp,
-      tag: "Meta & Google Ads",
-    },
-    {
-      id: "05",
-      title: "AI Image & Video UGC Creatives",
-      description:
-        "Scroll-stopping AI product scenes, UGC-style video ad variations, and crisp direct-response video editing built to beat ad fatigue across Reels, Shorts, and paid feeds.",
-      href: "/services/ai-ugc-creatives",
-      icon: Video,
-      tag: "UGC & Video Editing",
-    },
-  ];
-
   return (
     <section
       id="services"
@@ -184,16 +151,16 @@ export function CorePillars() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)] mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
                 <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-                  Our Core Services
+                  Our Automation Services
                 </span>
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F6F0EB] leading-[1.12]">
-                Five core services to launch and scale your D2C brand.
+                Practical AI systems built around real business tasks.
               </h2>
 
               <p className="mt-4 text-base sm:text-lg text-[#B8ADB2] font-normal leading-relaxed">
-                Everything a consumer brand needs—from packaging design and fast Shopify or custom storefronts to AI support chatbots, UGC video ads, and performance marketing.
+                Whether your team loses hours answering WhatsApp messages, calling back inquiries, typing bills, or chasing updates across sheets, we implement clean automation around the software you already use.
               </p>
             </div>
 
@@ -203,61 +170,52 @@ export function CorePillars() {
                 variant="secondary"
                 className="text-xs py-2.5 px-4"
               >
-                <span>View All 5 Services</span>
+                <span>View All 8 Services</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </MagneticButton>
             </div>
           </div>
         </MotionReveal>
 
-        {/* 5 D2C Services Grid (3 cards row 1, 2 balanced cards row 2 on lg) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 lg:gap-8">
-          {services.map((svc, idx) => {
-            const Icon = svc.icon;
-            const colSpanClass =
-              idx < 3
-                ? "lg:col-span-2"
-                : idx === 3
-                ? "lg:col-span-3"
-                : "md:col-span-2 lg:col-span-3";
+        {/* 8 AI Automation Services Grid (4 cols on desktop, 2 rows) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {SERVICES_DATA.map((svc, idx) => {
+            const Icon = SERVICE_ICONS[svc.slug] || Bot;
+            const num = `0${idx + 1}`;
 
             return (
-              <MotionReveal
-                key={svc.id}
-                delay={0.08 * idx}
-                className={colSpanClass}
-              >
-                <SpotlightCard className="p-8 sm:p-10 h-full flex flex-col justify-between border border-[rgba(246,240,235,0.08)] bg-[#110D0F] hover:border-[#71334B]/60">
+              <MotionReveal key={svc.slug} delay={0.05 * idx}>
+                <SpotlightCard className="p-6 sm:p-7 h-full flex flex-col justify-between border border-[rgba(246,240,235,0.08)] bg-[#110D0F] hover:border-[#71334B]/60">
                   <div>
                     {/* Header */}
-                    <div className="flex items-center justify-between pb-6 border-b border-[rgba(246,240,235,0.08)] mb-6">
+                    <div className="flex items-center justify-between pb-5 border-b border-[rgba(246,240,235,0.08)] mb-5">
                       <div className="w-10 h-10 rounded-xl bg-[#492332] text-[#F6F0EB] flex items-center justify-center border border-[#71334B]/60">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[rgba(246,240,235,0.04)] text-[#d6acc1] border border-[rgba(246,240,235,0.08)]">
-                        {svc.tag}
+                      <span className="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[rgba(246,240,235,0.04)] text-[#d6acc1] border border-[rgba(246,240,235,0.08)]">
+                        {svc.badgeLabel}
                       </span>
                     </div>
 
                     <span className="font-mono text-xs font-bold text-[#71334B] uppercase tracking-wider block mb-1">
-                      Service {svc.id}
+                      Service {num}
                     </span>
 
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#F6F0EB] tracking-tight leading-snug">
                       {svc.title}
                     </h3>
 
                     <p className="mt-3 text-xs sm:text-sm text-[#B8ADB2] leading-relaxed">
-                      {svc.description}
+                      {svc.tagline}
                     </p>
                   </div>
 
-                  <div className="pt-8 mt-8 border-t border-[rgba(246,240,235,0.06)]">
+                  <div className="pt-6 mt-6 border-t border-[rgba(246,240,235,0.06)]">
                     <Link
-                      href={svc.href}
+                      href={`/services/${svc.slug}`}
                       className="inline-flex items-center gap-2 text-xs font-semibold text-[#F6F0EB] hover:text-[#d6acc1] transition-colors"
                     >
-                      <span>Explore {svc.title}</span>
+                      <span>See How It Works</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

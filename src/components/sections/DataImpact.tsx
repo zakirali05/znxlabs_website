@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useRef } from "react";
-import { Palette, ShoppingBag, Bot, TrendingUp, LucideIcon } from "lucide-react";
+import {
+  FileText,
+  MessageCircle,
+  TrendingUp,
+  Users,
+  LucideIcon,
+} from "lucide-react";
 import {
   motion,
   useScroll,
@@ -20,31 +26,31 @@ interface PrincipleItem {
 const principles: PrincipleItem[] = [
   {
     step: "01",
-    title: "Brand & Packaging Craft",
+    title: "Fast Replies 24/7",
     description:
-      "Distinctive visual identity, unboxing design, and PDP graphics that earn shopper trust immediately.",
-    icon: Palette,
+      "Answer WhatsApp inquiries, website messages, and missed calls in seconds—even outside office hours.",
+    icon: MessageCircle,
   },
   {
     step: "02",
-    title: "High-Converting Storefront",
+    title: "Zero Forgotten Leads",
     description:
-      "Fast Shopify or custom storefronts structured around mobile speed, bundle AOV, and smooth checkout.",
-    icon: ShoppingBag,
+      "Capture every inquiry in one CRM or sheet and run polite follow-ups until a sales rep steps in.",
+    icon: TrendingUp,
   },
   {
     step: "03",
-    title: "AI Care & UGC Velocity",
+    title: "Clean Paperwork Fast",
     description:
-      "24/7 storefront chatbot support paired with weekly AI UGC image & video ad creatives that prevent fatigue.",
-    icon: Bot,
+      "Pull details from PDFs, supplier bills, and forms straight into Excel or Tally with human checks.",
+    icon: FileText,
   },
   {
     step: "04",
-    title: "Profitable Paid Scaling",
+    title: "More Time For Customers",
     description:
-      "Disciplined Meta Ads & Google Ads campaigns tied cleanly to contribution margin and blended store ROAS.",
-    icon: TrendingUp,
+      "Free your staff from copy-pasting and routine reminders so they focus on closing deals and service.",
+    icon: Users,
   },
 ];
 
@@ -120,7 +126,7 @@ function ApproachCard({
             style={{ color: stepColor }}
             className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase"
           >
-            Phase {item.step}
+            Outcome {item.step}
           </motion.span>
         </div>
 
@@ -191,8 +197,8 @@ export function DataImpact() {
   const arrow1Progress = useTransform(scrollYProgress, [0.22, 0.38], [0, 1]);
   const card2Progress = useTransform(scrollYProgress, [0.34, 0.48], [0, 1]);
   const arrow2Progress = useTransform(scrollYProgress, [0.48, 0.64], [0, 1]);
-  const card3Progress = useTransform(scrollYProgress, [0.60, 0.74], [0, 1]);
-  const arrow3Progress = useTransform(scrollYProgress, [0.74, 0.90], [0, 1]);
+  const card3Progress = useTransform(scrollYProgress, [0.6, 0.74], [0, 1]);
+  const arrow3Progress = useTransform(scrollYProgress, [0.74, 0.9], [0, 1]);
   const card4Progress = useTransform(scrollYProgress, [0.86, 0.96], [0, 1]);
 
   const cardProgresses = [
@@ -214,11 +220,11 @@ export function DataImpact() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)] mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
               <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-                THE D2C GROWTH ENGINE
+                HOW BUSINESSES SAVE TIME
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F6F0EB] leading-tight">
-              Creative, store &amp; ads synced for steady{" "}
+              Less repeated admin work, more room for steady{" "}
               <span className="relative inline-block whitespace-nowrap align-baseline px-1 mx-0.5">
                 <span className="font-lobster font-normal text-[1.12em] tracking-normal text-[#d6acc1] inline-block select-none not-italic drop-shadow-sm">
                   growth
@@ -258,7 +264,7 @@ export function DataImpact() {
                         <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <span className="font-mono text-[11px] font-semibold tracking-widest uppercase text-[#d6acc1]">
-                        Phase {item.step}
+                        Outcome {item.step}
                       </span>
                     </div>
                     <h3 className="text-lg font-bold text-[#F6F0EB] tracking-tight mb-2.5">
@@ -291,12 +297,12 @@ export function DataImpact() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)] mb-3 sm:mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
               <span className="text-[10px] sm:text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-                THE D2C GROWTH ENGINE
+                HOW BUSINESSES SAVE TIME
               </span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold tracking-tight text-[#F6F0EB] leading-tight">
-              Creative, store &amp; ads synced for steady{" "}
+              Less repeated admin work, more room for steady{" "}
               <span className="relative inline-block whitespace-nowrap align-baseline px-1 mx-0.5">
                 <span className="font-lobster font-normal text-[1.12em] tracking-normal text-[#d6acc1] inline-block select-none not-italic drop-shadow-sm">
                   growth

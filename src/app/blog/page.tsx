@@ -1,4 +1,3 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -6,69 +5,69 @@ import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
 import { BLOG_POSTS } from "@/data/blog-posts";
-import { SITE_URL } from "@/lib/site";
+import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 import {
   ArrowRight,
-  Bot,
+  Calendar,
+  ChevronRight,
   Clock,
-  ShoppingBag,
+  FileSpreadsheet,
+  MessageSquareText,
+  PhoneCall,
   Sparkles,
-  TrendingUp,
 } from "lucide-react";
 
+const PAGE_URL = `${SITE_URL}/blog`;
+
 export const metadata: Metadata = {
-  title:
-    "D2C Growth Blog — Shopify, AI Customer Care, UGC Creatives & Paid Ads | ZNX Labs",
+  title: "ZNX Labs Blog | Practical AI Automation Guides for Businesses",
   description:
-    "Explore practical D2C growth guides on Shopify vs custom e-commerce architecture, AI customer care chatbots for stores, and AI UGC ad creatives paired with Meta & Google Ads.",
+    "Plain-English guides on WhatsApp chatbots, AI voice agents, lead follow-up systems, and document entry automation for Indian businesses.",
   alternates: {
-    canonical: `${SITE_URL}/blog`,
+    canonical: PAGE_URL,
   },
   openGraph: {
-    title: "D2C Growth Blog — ZNX Labs | Your D2C Growth Partner.",
+    title: "ZNX Labs Blog | Practical AI Automation Guides for Businesses",
     description:
-      "Actionable playbooks on high-converting storefronts, AI customer care chatbots, AI UGC creatives, and Meta & Google Ads for consumer brands.",
-    url: `${SITE_URL}/blog`,
-    type: "website",
+      "Learn how businesses automate customer replies, sales follow-ups, voice calls, and invoice entry without unnecessary complexity.",
+    url: PAGE_URL,
     siteName: "ZNX Labs",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "D2C Growth Blog — ZNX Labs",
-    description:
-      "Actionable playbooks on storefronts, AI customer care, AI UGC creatives, and Meta & Google Ads for D2C brands.",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: SITE_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "ZNX Labs Business AI Automation Guides",
+      },
+    ],
   },
 };
 
-export default function BlogLandingPage() {
+export default function BlogPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "ZNX Labs D2C Growth Playbooks",
+    name: "ZNX Labs Blog — Business AI Automation Guides",
     description:
-      "Practical playbooks covering D2C storefront architecture, AI customer care automation, AI UGC ad creative systems, and Meta & Google Ads scaling.",
-    url: `${SITE_URL}/blog`,
+      "Practical guides on WhatsApp automation, AI voice agents, lead follow-up, and document workflow automation for Indian businesses.",
+    url: PAGE_URL,
     publisher: {
       "@type": "Organization",
       name: "ZNX Labs",
       url: SITE_URL,
-      logo: `${SITE_URL}/brand/logo.svg`,
     },
     hasPart: BLOG_POSTS.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
-      description: post.excerpt,
       url: `${SITE_URL}/blog/${post.slug}`,
       datePublished: post.publishedAt,
       dateModified: post.updatedAt,
-      author: {
-        "@type": "Person",
-        name: post.author.name,
-      },
     })),
   };
 
-  const breadcrumbsJsonLd = {
+  const breadcrumbJsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -82,7 +81,7 @@ export default function BlogLandingPage() {
         "@type": "ListItem",
         position: 2,
         name: "Blog",
-        item: `${SITE_URL}/blog`,
+        item: PAGE_URL,
       },
     ],
   };
@@ -90,171 +89,162 @@ export default function BlogLandingPage() {
   const getCardIcon = (index: number) => {
     switch (index) {
       case 0:
-        return <ShoppingBag className="w-5 h-5 text-[#d6acc1]" />;
+        return <MessageSquareText className="w-5 h-5 text-[#d6acc1]" />;
       case 1:
-        return <Bot className="w-5 h-5 text-[#d6acc1]" />;
+        return <PhoneCall className="w-5 h-5 text-[#d6acc1]" />;
       case 2:
-        return <TrendingUp className="w-5 h-5 text-[#d6acc1]" />;
+        return <FileSpreadsheet className="w-5 h-5 text-[#d6acc1]" />;
       default:
         return <Sparkles className="w-5 h-5 text-[#d6acc1]" />;
     }
   };
 
   return (
-    <div className="relative flex flex-col min-h-screen bg-[#090708] text-[#F6F0EB]">
-      {/* Structured Data */}
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <Navbar />
+      <div className="relative flex flex-col min-h-screen bg-[#090708] text-[#F6F0EB]">
+        <Navbar />
 
-      <main className="flex-1 pb-24 lg:pb-32">
-        {/* Hero Section */}
-        <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
-          <BrandHeroBackground />
-          <div className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[rgba(246,240,235,0.12)] bg-[rgba(246,240,235,0.03)] backdrop-blur-md mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d6acc1]">
-                D2C Growth Playbooks
-              </span>
-            </div>
-
-            <h1 className="max-w-4xl mx-auto text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F6F0EB] leading-[1.1]">
-              Practical playbooks for{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F6F0EB] via-neutral-100 to-[#d6acc1]">
-                scaling D2C brands.
-              </span>
-            </h1>
-
-            <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-[#B8ADB2] font-normal leading-relaxed">
-              No vague marketing fluff. In-depth guides covering Shopify vs custom storefronts, AI customer care chatbots, AI UGC creative velocity, and profitable Meta &amp; Google acquisition.
-            </p>
-          </div>
-        </section>
-
-        {/* Featured Posts Grid */}
-        <section className="mt-16 sm:mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 mb-10 border-b border-[rgba(246,240,235,0.08)] gap-4">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#d6acc1] mb-2">
-                D2C Strategy Guides
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Latest Articles for Founders
-              </h2>
-            </div>
-            <p className="text-sm text-[#B8ADB2] max-w-md">
-              Deep dives across e-commerce conversion, AI support guardrails, and creative testing systems.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {BLOG_POSTS.map((post, idx) => (
-              <article
-                key={post.slug}
-                className="group relative flex flex-col justify-between rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-7 sm:p-8 transition-all duration-300 hover:border-[rgba(246,240,235,0.24)] hover:shadow-[0_20px_40px_-15px_rgba(73,35,50,0.3)] hover:-translate-y-1"
+        <main className="flex-1 pb-24 lg:pb-32">
+          {/* Header Section */}
+          <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-24 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
+            <BrandHeroBackground />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <nav
+                aria-label="Breadcrumb"
+                className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-6">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono text-[#d6acc1] bg-[#492332]/30 border border-[#71334B]/40">
-                      {getCardIcon(idx)}
-                      <span className="ml-1">{post.category}</span>
-                    </span>
-                    <span className="flex items-center gap-1 text-[11px] font-mono text-neutral-400">
-                      <Clock className="w-3.5 h-3.5 text-neutral-500" />
-                      {post.readingTime}
-                    </span>
-                  </div>
+                <Link href="/" className="hover:text-[#F6F0EB] transition-colors">
+                  Home
+                </Link>
+                <ChevronRight className="w-3.5 h-3.5 text-[#7D7478]" />
+                <span className="text-[#F6F0EB]">Blog</span>
+              </nav>
 
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug group-hover:text-[#d6acc1] transition-colors">
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="focus:outline-none focus:underline"
-                    >
-                      <span className="absolute inset-0" aria-hidden="true" />
-                      {post.title}
-                    </Link>
-                  </h3>
-
-                  <p className="mt-4 text-sm sm:text-base text-[#B8ADB2] font-normal leading-relaxed line-clamp-4">
-                    {post.excerpt}
-                  </p>
+              <div className="max-w-3xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#110D0F] border border-[#492332]/40 text-xs font-mono text-[#d6acc1] mb-6">
+                  <span>ZNX Labs Guides</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
+                  <span>Practical Playbooks</span>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-[rgba(246,240,235,0.08)] flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-[#492332] border border-[#71334B] flex items-center justify-center text-xs font-bold text-[#F6F0EB]">
-                      {post.author.name.charAt(0)}
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.1]">
+                  Plain-English{" "}
+                  <span className="font-serif-accent italic font-normal text-[#d6acc1]">
+                    Automation Guides
+                  </span>{" "}
+                  for Business Owners.
+                </h1>
+
+                <p className="text-lg text-[#B8ADB2] leading-relaxed">
+                  Real breakdowns on WhatsApp bots, voice calling agents, lead follow-up systems, and document automation—written for Indian business owners and operations managers.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Articles Grid */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-20">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {BLOG_POSTS.map((post, index) => (
+                <article
+                  key={post.slug}
+                  className="group flex flex-col justify-between rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.1)] hover:border-[#71334B]/60 p-8 transition-all duration-300"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-6">
+                      <div className="w-11 h-11 rounded-2xl bg-[#492332]/30 border border-[#71334B]/40 flex items-center justify-center">
+                        {getCardIcon(index)}
+                      </div>
+                      <span className="px-3 py-1 rounded-full text-[11px] font-mono text-[#d6acc1] bg-[#492332]/25 border border-[#71334B]/30">
+                        {post.category}
+                      </span>
                     </div>
-                    <div>
-                      <p className="text-xs font-medium text-[#F6F0EB]">
-                        {post.author.name}
-                      </p>
-                      <p className="text-[11px] text-neutral-500">
-                        {new Date(post.publishedAt).toLocaleDateString("en-US", {
+
+                    <h2 className="text-xl font-bold text-white group-hover:text-[#d6acc1] transition-colors mb-3 leading-snug">
+                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    </h2>
+
+                    <p className="text-sm text-[#B8ADB2] leading-relaxed mb-6">
+                      {post.excerpt}
+                    </p>
+                  </div>
+
+                  <div className="pt-5 border-t border-[rgba(246,240,235,0.08)] flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 text-xs font-mono text-[#7D7478]">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" />
+                        {new Date(post.publishedAt).toLocaleDateString("en-IN", {
                           month: "short",
                           day: "numeric",
                           year: "numeric",
                         })}
-                      </p>
+                      </span>
+                      <span>•</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5" />
+                        {post.readingTime}
+                      </span>
                     </div>
+
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#d6acc1] group-hover:translate-x-0.5 transition-transform"
+                    >
+                      <span>Read</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
-
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#d6acc1] group-hover:translate-x-1 transition-transform">
-                    <span>Read Guide</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Service Alignment Banner */}
-          <div className="mt-16 rounded-3xl bg-gradient-to-r from-[#181115] via-[#1F141A] to-[#181115] border border-[rgba(246,240,235,0.12)] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.15em] text-[#d6acc1]">
-                <Sparkles className="w-3.5 h-3.5 text-[#71334B]" />
-                Your D2C Growth Partner
-              </span>
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Want help executing branding, store CRO, AI chat, or UGC ads?
-              </h3>
-              <p className="text-sm text-[#B8ADB2] leading-relaxed">
-                Explore our five focused D2C services engineered to work together seamlessly from first click to repeat purchase.
-              </p>
+                </article>
+              ))}
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/services"
-                className="px-5 py-2.5 rounded-full text-xs font-medium font-mono text-[#F6F0EB] bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
-              >
-                Explore Services
-              </Link>
-              <Link
-                href="/contact"
-                className="px-5 py-2.5 rounded-full text-xs font-medium font-mono text-[#F6F0EB] bg-[#492332] border border-[#71334B] hover:bg-[#5b2c3f] transition-colors flex items-center gap-1.5"
-              >
-                <span>Grow Your Brand</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
+
+            {/* Bottom Alignment Strip */}
+            <div className="mt-14 rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <h2 className="text-xl sm:text-2xl font-bold text-white">
+                  Want help picking the first workflow for your team?
+                </h2>
+                <p className="text-sm text-[#B8ADB2] leading-relaxed">
+                  Explore all 8 automation services or check our regional guides for Gujarat and Ahmedabad businesses.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-white bg-[#492332] border border-[#71334B] hover:bg-[#5c2c3f] transition-colors"
+                >
+                  <span>View All Services</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/ai-automation-agency-gujarat"
+                  className="px-4 py-3 rounded-full text-xs font-semibold text-[#F6F0EB] bg-[#191316] border border-[rgba(246,240,235,0.15)] hover:border-[#71334B] transition-colors"
+                >
+                  Gujarat
+                </Link>
+                <Link
+                  href="/ai-automation-agency-ahmedabad"
+                  className="px-4 py-3 rounded-full text-xs font-semibold text-[#F6F0EB] bg-[#191316] border border-[rgba(246,240,235,0.15)] hover:border-[#71334B] transition-colors"
+                >
+                  Ahmedabad
+                </Link>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </main>
 
-        {/* Global CTA */}
-        <div className="mt-24">
-          <FinalCTA />
-        </div>
-      </main>
-
-      <Footer />
-    </div>
+        <FinalCTA />
+        <Footer />
+      </div>
+    </>
   );
 }

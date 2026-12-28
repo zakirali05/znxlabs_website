@@ -59,7 +59,7 @@ export function CookieConsent() {
                     Cookie & Privacy Preferences
                   </h4>
                   <span className="text-[10px] font-mono text-[#d6acc1]">
-                    ZNX Labs • Your D2C Growth Partner
+                    ZNX Labs • AI Automation Agency
                   </span>
                 </div>
               </div>

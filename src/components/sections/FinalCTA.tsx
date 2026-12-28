@@ -2,9 +2,24 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Clock, Lock, ShieldCheck, CheckCircle2, Loader2, Send } from "lucide-react";
+import {
+  Clock,
+  Lock,
+  ShieldCheck,
+  CheckCircle2,
+  Loader2,
+  MessageCircle,
+  Send,
+} from "lucide-react";
 import { MotionReveal } from "@/components/ui/MotionReveal";
-import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/site";
+import {
+  CAL_BOOKING_URL,
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  WHATSAPP_HREF,
+} from "@/lib/site";
+import { trackFormSubmission, trackWhatsAppClick } from "@/lib/analytics";
+import { SERVICES_DATA } from "@/data/site-content";
 
 interface FinalCTAProps {
   title?: string;
@@ -14,10 +29,10 @@ interface FinalCTAProps {
 }
 
 export function FinalCTA({
-  title = "Ready to eliminate your D2C brand’s",
-  highlightedText = "growth bottlenecks?",
-  subtitle = "Tell us what stage your brand is at—whether you need packaging & brand design, a Custom or Shopify store, an AI customer care bot, AI UGC creatives, or profitable Meta & Google Ads.",
-  defaultService = "Full D2C Growth Partnership",
+  title = "Ready to remove daily manual",
+  highlightedText = "bottlenecks?",
+  subtitle = "Book a free automation audit. Tell us which repeated tasks slow your team down—WhatsApp replies, missed calls, follow-ups, or data entry—and we will map practical next steps.",
+  defaultService = "AI Consulting and Automation Audit",
 }: FinalCTAProps = {}) {
   const [formData, setFormData] = useState({
     fullName: "",
@@ -59,13 +74,14 @@ export function FinalCTA({
           source: "Page Bottom CTA Form",
           description:
             formData.description ||
-            `Fast D2C enquiry from footer CTA for ${formData.projectType}. Phone: ${formData.phone}`,
+            `Free Automation Audit request for ${formData.projectType}. Phone: ${formData.phone}`,
         }),
       });
 
       const data = await res.json();
 
       if (res.ok && data.success) {
+        trackFormSubmission("Bottom CTA Form", formData.projectType);
         setIsSuccess(true);
       } else {
         setErrorMessage(
@@ -101,7 +117,7 @@ export function FinalCTA({
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[rgba(246,240,235,0.12)] bg-[rgba(246,240,235,0.03)] backdrop-blur-md">
                 <span className="w-2 h-2 rounded-full bg-[#71334B] animate-pulse" />
                 <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d6acc1]">
-                  Your D2C Growth Partner
+                  Free Automation Audit
                 </span>
               </div>
 
@@ -109,7 +125,7 @@ export function FinalCTA({
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F6F0EB] leading-[1.1]">
                 {title}{" "}
                 {(() => {
-                  const match = highlightedText.match(/(bottlenecks?)/i);
+                  const match = highlightedText.match(/(bottlenecks?|work)/i);
                   if (match) {
                     const parts = highlightedText.split(
                       new RegExp(`(${match[0]})`, "i")
@@ -174,7 +190,7 @@ export function FinalCTA({
                     <Clock className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-[#F6F0EB] font-medium">
-                    D2C specialist response within 24 hours
+                    Practical reply from our team within 1 business day
                   </span>
                 </div>
 
@@ -183,7 +199,7 @@ export function FinalCTA({
                     <Lock className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-[#F6F0EB] font-medium">
-                    Strict brand confidentiality &amp; NDA protection
+                    Your business data and SOPs stay private under NDA
                   </span>
                 </div>
 
@@ -192,18 +208,28 @@ export function FinalCTA({
                     <ShieldCheck className="w-3.5 h-3.5" />
                   </div>
                   <span className="text-[#F6F0EB] font-medium">
-                    Honest audit of your store, creative hooks &amp; ad funnel
+                    Built around Excel, Tally, WhatsApp, CRM, or ERP tools you already have
                   </span>
                 </div>
               </div>
 
-              <div className="pt-4 text-xs text-[#B8ADB2]">
-                Prefer a direct conversation?{" "}
+              <div className="pt-4 flex flex-wrap items-center gap-5 text-xs text-[#B8ADB2]">
                 <a
-                  href="https://cal.com/znx-labs-qupdl5/15min"
+                  href={WHATSAPP_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F6F0EB] underline hover:text-[#d6acc1] transition-colors font-semibold"
+                  onClick={() => trackWhatsAppClick("final_cta")}
+                  className="inline-flex items-center gap-1.5 text-[#F6F0EB] underline hover:text-[#d6acc1] transition-colors font-semibold"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 text-[#d6acc1]" />
+                  <span>Chat on WhatsApp →</span>
+                </a>
+
+                <a
+                  href={CAL_BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#B8ADB2] underline hover:text-[#F6F0EB] transition-colors font-medium"
                 >
                   Schedule a 15-min call →
                 </a>
@@ -227,7 +253,7 @@ export function FinalCTA({
                         Thank you, {formData.fullName.split(" ")[0]}!
                       </h3>
                       <p className="text-xs sm:text-sm text-[#B8ADB2] max-w-sm mx-auto leading-relaxed">
-                        Our D2C growth team will review your brand goals and reach out within <strong>24 hours</strong>. Stay tuned.
+                        Our team will review your workflow notes and follow up within <strong>1 business day</strong>.
                       </p>
                     </div>
 
@@ -252,10 +278,10 @@ export function FinalCTA({
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                       <span className="text-[11px] font-mono uppercase tracking-widest text-[#d6acc1] font-semibold block mb-1">
-                        D2C Growth Assessment
+                        Free Automation Audit
                       </span>
                       <h3 className="text-lg sm:text-xl font-bold text-[#F6F0EB]">
-                        Request a Brand &amp; Funnel Plan
+                        Book a Free Automation Audit
                       </h3>
                     </div>
 
@@ -280,7 +306,7 @@ export function FinalCTA({
                               fullName: e.target.value,
                             })
                           }
-                          placeholder="Alex Mercer"
+                          placeholder="Rajesh Patel"
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B]"
                         />
                       </div>
@@ -296,7 +322,7 @@ export function FinalCTA({
                           onChange={(e) =>
                             setFormData({ ...formData, email: e.target.value })
                           }
-                          placeholder="founder@yourbrand.com"
+                          placeholder="name@company.in"
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B]"
                         />
                       </div>
@@ -313,14 +339,14 @@ export function FinalCTA({
                           onChange={(e) =>
                             setFormData({ ...formData, phone: e.target.value })
                           }
-                          placeholder="+1 (555) 000-0000"
+                          placeholder="+91 98XXX XXXXX"
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B]"
                         />
                       </div>
 
                       <div>
                         <label className="block text-xs font-medium text-[#B8ADB2] mb-1">
-                          Primary Focus
+                          What To Automate
                         </label>
                         <select
                           value={formData.projectType}
@@ -332,31 +358,18 @@ export function FinalCTA({
                           }
                           className="w-full px-3.5 py-2.5 rounded-xl bg-[#191316] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] focus:outline-none focus:border-[#71334B]"
                         >
-                          <option value="Full D2C Growth Partnership">
-                            Full D2C Growth Partnership
-                          </option>
-                          <option value="Branding & Graphic Designing">
-                            Branding &amp; Graphic Designing
-                          </option>
-                          <option value="E-Commerce Website (Custom & Shopify)">
-                            E-Commerce Website (Custom &amp; Shopify)
-                          </option>
-                          <option value="AI Customer Care Chatbot Service">
-                            AI Customer Care Chatbot Service
-                          </option>
-                          <option value="Performance Marketing (Meta & Google Ads)">
-                            Performance Marketing (Meta &amp; Google Ads)
-                          </option>
-                          <option value="AI Image & Video UGC Ad Creatives">
-                            AI Image &amp; Video UGC Ad Creatives
-                          </option>
+                          {SERVICES_DATA.map((service) => (
+                            <option key={service.slug} value={service.title}>
+                              {service.title}
+                            </option>
+                          ))}
                         </select>
                       </div>
                     </div>
 
                     <div>
                       <label className="block text-xs font-medium text-[#B8ADB2] mb-1">
-                        Store URL &amp; Current Goals (Optional)
+                        Which repeated tasks take the most time? (Optional)
                       </label>
                       <textarea
                         rows={2}
@@ -367,7 +380,7 @@ export function FinalCTA({
                             description: e.target.value,
                           })
                         }
-                        placeholder="Share your brand name, product category, or what you want to launch or scale..."
+                        placeholder="e.g. WhatsApp customer replies, entering vendor invoices into Tally, or calling new real estate inquiries..."
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B] resize-none"
                       />
                     </div>
@@ -384,14 +397,14 @@ export function FinalCTA({
                         </>
                       ) : (
                         <>
-                          <span>Get a Response Within 24 Hours</span>
+                          <span>Book a Free Automation Audit</span>
                           <Send className="w-3.5 h-3.5" />
                         </>
                       )}
                     </button>
 
                     <p className="text-center text-[10px] text-neutral-500">
-                      Protected under NDA. Only for D2C consumer brands.
+                      Protected under NDA. Simple steps with zero jargon.
                     </p>
                   </form>
                 )}

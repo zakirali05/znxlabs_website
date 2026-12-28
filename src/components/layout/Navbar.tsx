@@ -6,15 +6,18 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import {
   ArrowRight,
+  BookOpen,
   Bot,
   ChevronDown,
+  Code2,
+  Compass,
+  FileText,
   Layers,
   Menu,
-  Palette,
-  ShoppingBag,
+  PhoneCall,
   Sparkles,
   TrendingUp,
-  Video,
+  Workflow,
   X,
 } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -28,51 +31,84 @@ interface DropdownItem {
 
 const SERVICE_ITEMS: DropdownItem[] = [
   {
-    name: "Branding & Graphic Design",
-    href: "/services/branding-graphic-design",
-    description: "Product design, packaging dielines & brand identity systems",
-    icon: Palette,
-  },
-  {
-    name: "E-Commerce Websites",
-    href: "/services/ecommerce-website-development",
-    description: "Conversion-engineered Custom Next.js & Shopify storefronts",
-    icon: ShoppingBag,
-  },
-  {
-    name: "AI Customer Care Chatbot",
-    href: "/services/ai-customer-care-chatbot",
-    description: "24/7 store concierge for product Q&A, tracking & returns",
+    name: "AI Chatbots & WhatsApp Automation",
+    href: "/services/ai-chatbots-whatsapp-automation",
+    description: "Reply to WhatsApp & web inquiries 24/7 with CRM sync",
     icon: Bot,
   },
   {
-    name: "Performance Marketing",
-    href: "/services/performance-marketing",
-    description: "Full-funnel Meta Ads & Google Ads built around MER & ROAS",
+    name: "AI Voice Agents",
+    href: "/services/ai-voice-agents",
+    description: "Answer missed calls, confirm bookings & follow up leads",
+    icon: PhoneCall,
+  },
+  {
+    name: "Business Workflow Automation",
+    href: "/services/business-workflow-automation",
+    description: "Connect Excel, CRM, accounting, WhatsApp & email steps",
+    icon: Workflow,
+  },
+  {
+    name: "Sales & Lead Follow-up Automation",
+    href: "/services/sales-lead-follow-up-automation",
+    description: "Never miss a portal, ad, or WhatsApp sales inquiry",
     icon: TrendingUp,
   },
   {
-    name: "AI Image & Video UGC Ads",
-    href: "/services/ai-ugc-creatives",
-    description: "AI product scenes, UGC ad creatives & direct-response editing",
-    icon: Video,
+    name: "Document & Data Entry Automation",
+    href: "/services/document-data-entry-automation",
+    description: "Extract invoices, POs, LR slips & forms into Excel or ERP",
+    icon: FileText,
+  },
+  {
+    name: "AI Assistants for Company Knowledge",
+    href: "/services/ai-assistants-company-knowledge",
+    description: "Private team search over SOPs, catalogs & manuals",
+    icon: BookOpen,
+  },
+  {
+    name: "Custom AI Software & Integrations",
+    href: "/services/custom-ai-software-integrations",
+    description: "Custom web portals, dashboards & legacy API bridges",
+    icon: Code2,
+  },
+  {
+    name: "AI Consulting & Automation Audit",
+    href: "/services/ai-consulting-automation-audit",
+    description: "Find which repeated tasks save the most time first",
+    icon: Compass,
   },
 ];
 
 const DIRECT_LINKS = [
-  { title: "D2C Niches", href: "/#niches" },
+  { title: "Industries", href: "/#industries" },
+  { title: "Gujarat", href: "/ai-automation-agency-gujarat" },
+  { title: "Ahmedabad", href: "/ai-automation-agency-ahmedabad" },
   { title: "How We Work", href: "/how-we-work" },
   { title: "Blog", href: "/blog" },
   { title: "About", href: "/about" },
 ];
 
 export function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const pathname = usePathname();
+  const [openMobileForPath, setOpenMobileForPath] = useState<string | null>(null);
+  const [openServicesForPath, setOpenServicesForPath] = useState<string | null>(null);
   const [mobileServicesExpanded, setMobileServicesExpanded] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const mobileMenuOpen = openMobileForPath === pathname;
+  const servicesOpen = openServicesForPath === pathname;
+
+  const setMobileMenuOpen = (value: React.SetStateAction<boolean>) => {
+    const next = typeof value === "function" ? value(mobileMenuOpen) : value;
+    setOpenMobileForPath(next ? pathname : null);
+  };
+
+  const setServicesOpen = (value: React.SetStateAction<boolean>) => {
+    const next = typeof value === "function" ? value(servicesOpen) : value;
+    setOpenServicesForPath(next ? pathname : null);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -81,11 +117,6 @@ export function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    setServicesOpen(false);
-    setMobileMenuOpen(false);
-  }, [pathname]);
 
   const handleMouseEnter = () => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -108,11 +139,11 @@ export function Navbar() {
           : "bg-transparent py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 group focus:outline-none focus:ring-0 focus:ring-[#71334B] rounded-lg border-0"
+          className="flex items-center gap-3 group focus:outline-none focus:ring-0 focus:ring-[#71334B] rounded-lg border-0 shrink-0"
           aria-label="ZNX Labs Homepage"
         >
           <Logo className="h-7 sm:h-8 md:h-10 w-auto text-[#F6F0EB] transition-opacity group-hover:opacity-90" />
@@ -120,7 +151,7 @@ export function Navbar() {
 
         {/* Desktop Navigation */}
         <nav
-          className="hidden lg:flex items-center space-x-1 bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] px-3 py-1.5 rounded-full backdrop-blur-md"
+          className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)] px-2.5 py-1.5 rounded-full backdrop-blur-md"
           aria-label="Main Navigation"
         >
           {/* Services Dropdown */}
@@ -132,7 +163,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setServicesOpen(!servicesOpen)}
-              className={`inline-flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                 servicesOpen || isServicesActive
                   ? "bg-[#492332] text-[#F6F0EB] shadow-sm font-semibold"
                   : "text-[#B8ADB2] hover:text-[#F6F0EB] hover:bg-white/5"
@@ -150,7 +181,7 @@ export function Navbar() {
 
             {servicesOpen && (
               <div
-                className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 sm:w-96 rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-3 shadow-2xl shadow-black/80 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 sm:w-[420px] rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-3 shadow-2xl shadow-black/80 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
@@ -160,7 +191,7 @@ export function Navbar() {
                     className="text-xs font-semibold text-[#F6F0EB] hover:text-[#B8ADB2] transition-colors flex items-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[#71334B]" />
-                    <span>All 5 D2C Growth Services</span>
+                    <span>All 8 AI Automation Services</span>
                   </Link>
                   <Link
                     href="/services"
@@ -184,10 +215,10 @@ export function Navbar() {
                       >
                         <div className="text-xs font-semibold text-[#F6F0EB] group-hover:text-white flex items-center justify-between">
                           <span className="flex items-center gap-2">
-                            <Icon className="w-3.5 h-3.5 text-[#d6acc1]" />
+                            <Icon className="w-3.5 h-3.5 text-[#d6acc1] shrink-0" />
                             <span>{item.name}</span>
                           </span>
-                          <ArrowRight className="w-3 h-3 text-[#B8ADB2] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                          <ArrowRight className="w-3 h-3 text-[#B8ADB2] opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all shrink-0" />
                         </div>
                         <p className="text-[11px] text-[#B8ADB2] mt-0.5 pl-5.5 leading-snug">
                           {item.description}
@@ -203,12 +234,12 @@ export function Navbar() {
           {/* Direct Links */}
           {DIRECT_LINKS.map((link) => {
             const isActive =
-              link.href !== "/#niches" && pathname.startsWith(link.href);
+              link.href !== "/#industries" && pathname.startsWith(link.href);
             return (
               <Link
                 key={link.title}
                 href={link.href}
-                className={`inline-flex items-center text-xs font-medium px-3.5 py-1.5 rounded-full transition-all ${
+                className={`inline-flex items-center text-xs font-medium px-2.5 xl:px-3 py-1.5 rounded-full transition-all whitespace-nowrap ${
                   isActive
                     ? "bg-[#492332] text-[#F6F0EB] shadow-sm font-semibold"
                     : "text-[#B8ADB2] hover:text-[#F6F0EB] hover:bg-white/5"
@@ -221,13 +252,13 @@ export function Navbar() {
         </nav>
 
         {/* Primary CTA Button */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center shrink-0">
           <MagneticButton
             href="/contact"
             variant="primary"
-            className="text-xs py-2 px-4"
+            className="text-xs py-2 px-4 whitespace-nowrap"
           >
-            <span>Grow Your Brand</span>
+            <span>Book Free Audit</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </MagneticButton>
         </div>
@@ -238,7 +269,7 @@ export function Navbar() {
             href="/contact"
             className="btn-shine px-3 py-1.5 text-xs font-semibold text-[#F6F0EB] bg-[#492332] rounded-lg"
           >
-            Start Scaling
+            Free Audit
           </Link>
           <button
             type="button"
@@ -337,7 +368,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="btn-shine w-full flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#F6F0EB] bg-[#492332] rounded-xl"
             >
-              <span>Grow Your Brand</span>
+              <span>Book a Free Automation Audit</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

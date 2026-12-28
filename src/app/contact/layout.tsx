@@ -1,26 +1,37 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL, CONTACT_PHONE, SITE_URL } from "@/lib/site";
+import {
+  CAL_BOOKING_URL,
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  SITE_OG_IMAGE,
+  SITE_URL,
+} from "@/lib/site";
+
+const PAGE_URL = `${SITE_URL}/contact`;
 
 export const metadata: Metadata = {
-  title: "Contact ZNX Labs — Your D2C Growth Partner.",
+  title: "Contact ZNX Labs | Book a Free Automation Audit",
   description:
-    "Connect with ZNX Labs to scale your D2C brand. Discuss Branding & Packaging Design, Custom & Shopify E-Commerce Websites, AI Customer Care Chatbots, Meta & Google Ads, and AI UGC Creatives.",
+    "Book a free 15-minute AI automation audit, message us on WhatsApp, or email ZNX Labs to automate customer enquiries, voice calls, lead follow-ups, and data entry.",
   alternates: {
-    canonical: `${SITE_URL}/contact`,
+    canonical: PAGE_URL,
   },
   openGraph: {
-    title: "Contact ZNX Labs — Your D2C Growth Partner.",
+    title: "Contact ZNX Labs | Book a Free Automation Audit",
     description:
-      "Speak with ZNX Labs about scaling your D2C brand across branding, Shopify/custom storefronts, AI customer care, UGC creatives, and paid acquisition.",
-    url: `${SITE_URL}/contact`,
-    type: "website",
+      "Speak directly with ZNX Labs to map practical AI chatbots, voice agents, and workflow automation for your business.",
+    url: PAGE_URL,
     siteName: "ZNX Labs",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact ZNX Labs — Your D2C Growth Partner.",
-    description:
-      "Discuss your D2C brand's design, storefront, AI customer care, creatives, or Meta & Google ads with our team.",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: SITE_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Contact ZNX Labs — Book a Free Automation Audit",
+      },
+    ],
   },
 };
 
@@ -29,34 +40,61 @@ export default function ContactLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const contactPageJsonLd = {
+  const contactJsonLd = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     name: "Contact ZNX Labs",
+    url: PAGE_URL,
     description:
-      "Brand enquiry and D2C growth consultation intake for ZNX Labs.",
-    url: `${SITE_URL}/contact`,
+      "Request a free AI automation audit or speak with the ZNX Labs team across India, Gujarat, and Ahmedabad.",
     mainEntity: {
       "@type": "Organization",
       name: "ZNX Labs",
       url: SITE_URL,
       email: CONTACT_EMAIL,
       telephone: CONTACT_PHONE,
-      contactPoint: {
-        "@type": "ContactPoint",
-        contactType: "D2C growth consulting and project intake",
-        email: CONTACT_EMAIL,
-        telephone: CONTACT_PHONE,
-        availableLanguage: ["English"],
-      },
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "sales",
+          email: CONTACT_EMAIL,
+          telephone: CONTACT_PHONE,
+          url: CAL_BOOKING_URL,
+          areaServed: ["IN", "Gujarat", "Ahmedabad"],
+          availableLanguage: ["English", "Hindi", "Gujarati"],
+        },
+      ],
     },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Contact",
+        item: PAGE_URL,
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       {children}
     </>

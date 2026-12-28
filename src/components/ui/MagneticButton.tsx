@@ -11,6 +11,7 @@ interface ButtonProps {
   className?: string;
   variant?: "primary" | "secondary" | "subtle";
   type?: "button" | "submit" | "reset";
+  external?: boolean;
 }
 
 export function MagneticButton({
@@ -20,6 +21,7 @@ export function MagneticButton({
   className = "",
   variant = "primary",
   type = "button",
+  external = false,
 }: ButtonProps) {
   const getVariantStyles = () => {
     switch (variant) {
@@ -46,6 +48,20 @@ export function MagneticButton({
   );
 
   if (href) {
+    if (external || href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:")) {
+      return (
+        <a
+          href={href}
+          target={href.startsWith("http") ? "_blank" : undefined}
+          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+          className="inline-block no-shine"
+          onClick={onClick}
+        >
+          {content}
+        </a>
+      );
+    }
+
     return (
       <Link href={href} className="inline-block no-shine" onClick={onClick}>
         {content}

@@ -6,7 +6,9 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   CONTACT_PHONE_HREF,
+  SITE_TAGLINE,
 } from "@/lib/site";
+import { trackPhoneClick } from "@/lib/analytics";
 
 interface PrivacyPolicyModalProps {
   isOpen: boolean;
@@ -23,7 +25,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
       aria-labelledby="privacy-policy-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn"
     >
-      <div 
+      <div
         data-lenis-prevent
         className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#0d0d12] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl text-left"
       >
@@ -32,7 +34,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#d6acc1]" />
             <h3 id="privacy-policy-title" className="text-lg font-bold text-white">
-              ZNX Labs Enterprise Privacy Policy
+              ZNX Labs Data &amp; Privacy Policy
             </h3>
           </div>
           <button
@@ -48,7 +50,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
         {/* Content */}
         <div className="mt-6 space-y-5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
           <p>
-            At <strong>ZNX Labs</strong> (&ldquo;Your D2C Growth Partner.&rdquo;), we safeguard your consumer brand assets, product packaging files, Shopify &amp; custom storefront data, Meta/Google ad accounts, and AI customer care integrations.
+            At <strong>ZNX Labs</strong> ({SITE_TAGLINE}), we protect your company documents, customer lists, WhatsApp conversation logs, CRM pipelines, and internal software connections.
           </p>
 
           <div>
@@ -56,7 +58,7 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
               1. Information We Collect
             </h4>
             <p className="text-neutral-400">
-              When you submit a brand enquiry through our website, we collect your name, work email address, brand or store name, service category, estimated budget, and the growth goals you share.
+              When you book a free automation audit or submit an inquiry on our website, we collect your name, work email or phone number, company name, industry, current software tools, and workflow notes.
             </p>
           </div>
 
@@ -65,16 +67,16 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
               2. How We Use Submitted Information
             </h4>
             <p className="text-neutral-400">
-              Submitted information is strictly utilized to evaluate your D2C brand roadmap, review storefront or ad account opportunities, and communicate directly regarding your enquiry. We never sell or rent brand information to third parties.
+              Submitted details are strictly used to audit your repeated manual work, recommend practical automations, and follow up on your inquiry. We never sell or share client information with third parties.
             </p>
           </div>
 
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-white font-semibold mb-1">
-              3. Storefront, Ad Account &amp; AI Data Safety
+              3. Workflow, Document &amp; AI Data Safety
             </h4>
             <p className="text-neutral-400">
-              We enforce encryption in transit (TLS 1.3), strict role-based collaborator access for Shopify, Meta Business Manager, and Google Ads, and zero-data-retention policies for AI creative or chatbot pipelines.
+              We enforce encrypted connections (TLS 1.3), role-based access for your CRM, WhatsApp Business API, or accounting systems, and zero-data-retention AI policies so private files are never used to train public models.
             </p>
           </div>
 
@@ -83,21 +85,25 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
               4. Commercial Confidentiality
             </h4>
             <p className="text-neutral-400">
-              All unpublished SKUs, packaging dielines, unit economics, ad performance benchmarks, and customer data shared during strategy discussions are protected under strict NDA standards.
+              All price sheets, SOP manuals, customer inquiries, vendor bills, and operational notes shared during audit calls are protected under strict NDA standards.
             </p>
           </div>
 
           <div>
             <h4 className="text-xs font-mono uppercase tracking-wider text-white font-semibold mb-1">
-              5. Contacting Our Data Controller
+              5. Contacting Our Team
             </h4>
             <p className="text-neutral-400">
-              If you have any questions regarding how your project information is stored or wish to request data deletion, contact us directly at:{" "}
+              If you have any questions regarding how your business information is stored or wish to request deletion, contact us directly at:{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-white underline font-mono">
                 {CONTACT_EMAIL}
               </a>{" "}
               or{" "}
-              <a href={CONTACT_PHONE_HREF} className="text-white underline font-mono">
+              <a
+                href={CONTACT_PHONE_HREF}
+                onClick={() => trackPhoneClick("privacy_modal")}
+                className="text-white underline font-mono"
+              >
                 {CONTACT_PHONE}
               </a>
             </p>

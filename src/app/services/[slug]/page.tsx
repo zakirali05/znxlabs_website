@@ -1,8 +1,8 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { D2C_SERVICES_DATA, getD2CServiceBySlug } from "@/data/site-content";
-import { SITE_URL } from "@/lib/site";
+import { SERVICES_DATA, getServiceBySlug } from "@/data/site-content";
+import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 import { ServiceDetailTemplate } from "@/components/templates/ServiceDetailTemplate";
 
 interface PageProps {
@@ -10,7 +10,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return D2C_SERVICES_DATA.map((srv) => ({
+  return SERVICES_DATA.map((srv) => ({
     slug: srv.slug,
   }));
 }
@@ -19,20 +19,21 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = getD2CServiceBySlug(slug);
+  const service = getServiceBySlug(slug);
 
   if (!service) {
     return { title: "Service Not Found | ZNX Labs" };
   }
 
   return {
-    title: `${service.title} | ZNX Labs`,
-    description: service.heroDescription,
+    title: service.seoTitle,
+    description: service.metaDescription,
     openGraph: {
-      title: `${service.title} — ZNX Labs`,
-      description: service.heroDescription,
+      title: service.seoTitle,
+      description: service.metaDescription,
       url: `${SITE_URL}/services/${service.slug}`,
       siteName: "ZNX Labs",
+      images: [SITE_OG_IMAGE],
     },
     alternates: {
       canonical: `${SITE_URL}/services/${service.slug}`,
@@ -42,7 +43,7 @@ export async function generateMetadata({
 
 async function ServiceDetailContent({ params }: PageProps) {
   const { slug } = await params;
-  const service = getD2CServiceBySlug(slug);
+  const service = getServiceBySlug(slug);
 
   if (!service) {
     notFound();

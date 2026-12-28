@@ -1,150 +1,117 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
-import {
-  CONTACT_EMAIL,
-  CONTACT_PHONE,
-  CONTACT_PHONE_HREF,
-  SITE_URL,
-} from "@/lib/site";
-import { ChevronRight, FileText } from "lucide-react";
+import { TrackedPhoneLink } from "@/components/ui/TrackedLinks";
+import { CONTACT_EMAIL, SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
+
+const PAGE_URL = `${SITE_URL}/terms-of-service`;
 
 export const metadata: Metadata = {
-  title: "Terms of Service | ZNX Labs — Your D2C Growth Partner.",
+  title: "Terms of Service | ZNX Labs",
   description:
-    "Standard terms of service and engagement conditions for ZNX Labs D2C branding, e-commerce development, AI chatbots, UGC creative production, and performance marketing.",
+    "Terms governing website use, free automation audits, AI workflow implementation, client asset ownership, and human review responsibilities at ZNX Labs.",
   alternates: {
-    canonical: `${SITE_URL}/terms-of-service`,
+    canonical: PAGE_URL,
   },
   openGraph: {
-    title: "Terms of Service — ZNX Labs",
+    title: "Terms of Service | ZNX Labs",
     description:
-      "Standard terms of service and D2C growth engagement agreements.",
-    url: `${SITE_URL}/terms-of-service`,
+      "Commercial terms, client ownership rights, and service boundaries for ZNX Labs AI automation services.",
+    url: PAGE_URL,
+    siteName: "ZNX Labs",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: SITE_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "ZNX Labs Terms of Service",
+      },
+    ],
   },
 };
 
-export default function TermsOfServicePage() {
+export default function TermsPage() {
   return (
     <div className="relative flex flex-col min-h-screen bg-[#090708] text-[#F6F0EB]">
       <Navbar />
-
-      <main className="flex-1 pb-24 lg:pb-32">
-        {/* Header Hero Section */}
-        <section className="relative pt-32 pb-16 lg:pt-40 lg:pb-20 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
+      <main className="flex-1 pb-20 lg:pb-24">
+        <div className="relative pt-32 pb-16 lg:pt-40 lg:pb-20 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
           <BrandHeroBackground />
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav
-              aria-label="Breadcrumb"
-              className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]"
-            >
-              <Link href="/" className="hover:text-[#F6F0EB] transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-              <span className="text-[#F6F0EB] font-medium" aria-current="page">
-                Terms of Service
-              </span>
-            </nav>
-
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)]">
-                <FileText className="w-3.5 h-3.5 text-[#71334B]" />
-                <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-                  Legal Terms
-                </span>
-              </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F6F0EB]">
-                Terms of Service &amp; Engagement
-              </h1>
-
-              <p className="text-xs font-mono text-[#B8ADB2]">
-                Effective Date: December 15, 2026 • Version 3.0
-              </p>
-            </div>
+            <h1 className="text-3xl sm:text-5xl font-bold text-white mb-6">
+              Terms of Service
+            </h1>
+            <p className="text-sm font-mono text-[#d6acc1]">
+              Last Updated: December 2026
+            </p>
           </div>
-        </section>
+        </div>
 
-        {/* Content Section */}
-        <section className="mt-14 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-10 text-sm text-[#B8ADB2] leading-relaxed">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+          <div className="prose prose-invert prose-neutral max-w-none space-y-8 text-[#B8ADB2] text-sm sm:text-base leading-relaxed">
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[#F6F0EB]">
-                1. Engagement Overview
-              </h2>
+              <h2 className="text-xl font-bold text-white">1. Acceptance</h2>
               <p>
-                These Terms of Service govern access to and use of the ZNX Labs website and our D2C growth services—including Branding &amp; Graphic Designing, Custom &amp; Shopify E-Commerce Websites, AI Customer Care Chatbots, Performance Marketing (Meta &amp; Google Ads), and AI Image &amp; Video UGC Ad Creatives.
+                By browsing{" "}
+                <Link href="/" className="text-[#d6acc1] underline">
+                  {SITE_URL}
+                </Link>{" "}
+                or requesting an automation audit from ZNX Labs, you agree to these terms. Individual implementation projects are governed by the written scope agreed between ZNX Labs and your business.
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[#F6F0EB]">
-                2. Scope &amp; Retainer Agreements
+              <h2 className="text-xl font-bold text-white">
+                2. Automation Scope &amp; Human Review
               </h2>
               <p>
-                Project deliverables, creative turnaround cadences, storefront milestones, and performance marketing retainers are governed by individual Statements of Work (SOW) or Master Services Agreements executed with each client brand. Where terms conflict, the executed SOW prevails.
+                ZNX Labs builds custom AI chatbots, voice agents, workflow bridges, lead follow-up automations, document extraction pipelines, knowledge assistants, and bespoke software integrations. Final business decisions—such as pricing approvals, tax filings, medical or legal advice, and payment posting—always remain subject to review by your appointed staff.
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[#F6F0EB]">
-                3. Brand &amp; Creative IP Rights
+              <h2 className="text-xl font-bold text-white">
+                3. Ownership of Accounts &amp; Workflows
               </h2>
               <p>
-                Upon receipt of milestone or retainer payments, final approved branding designs, packaging artwork, custom storefront codebases, and exported ad creative assets created specifically for your brand belong 100% to the client. Paid media ad spend is paid directly by the client to ad platforms (Meta / Google) under client-owned ad accounts.
+                Unless agreed otherwise in writing, CRM accounts, official WhatsApp Business numbers, hosting environments, and final custom code or workflows deployed for your organization belong to your company upon agreed milestone completion.
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[#F6F0EB]">
-                4. Ad Platform Policies &amp; Compliance
+              <h2 className="text-xl font-bold text-white">
+                4. Third-Party Platforms &amp; APIs
               </h2>
               <p>
-                Clients warrant that product claims, ingredients, and certifications supplied for packaging, landing pages, chatbots, and Meta/Google ad creatives are accurate and compliant with applicable consumer regulations and advertising platform policies.
+                Our workflows connect to tools you authorize (such as WhatsApp Business API providers, Google Workspace, Zoho, Tally, or telephony providers). Usage policies, message templates, DLT/TRAI rules in India, and API fees charged by third-party vendors remain governed by each vendor&apos;s own terms.
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[#F6F0EB]">
-                5. Governing Law
-              </h2>
+              <h2 className="text-xl font-bold text-white">5. Questions</h2>
               <p>
-                These terms and any commercial disputes shall be governed by international commercial arbitration principles and the jurisdiction specified within individual executed client agreements.
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-lg font-bold text-[#F6F0EB]">
-                6. Contact Information
-              </h2>
-              <p>
-                For legal notices or questions regarding our terms of engagement:
-              </p>
-              <div className="p-4 rounded-xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] font-mono text-xs text-[#F6F0EB]">
-                Email:{" "}
+                For questions regarding these terms, write to us at{" "}
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="underline hover:text-[#d6acc1] transition-colors"
+                  className="text-[#d6acc1] underline"
                 >
                   {CONTACT_EMAIL}
                 </a>{" "}
-                • Phone:{" "}
-                <a
-                  href={CONTACT_PHONE_HREF}
-                  className="underline hover:text-[#d6acc1] transition-colors"
-                >
-                  {CONTACT_PHONE}
-                </a>
-              </div>
+                or call{" "}
+                <TrackedPhoneLink
+                  placement="terms_of_service"
+                  className="text-[#d6acc1] underline font-mono"
+                />
+                .
+              </p>
             </section>
           </div>
-        </section>
+        </div>
       </main>
-
       <Footer />
     </div>
   );

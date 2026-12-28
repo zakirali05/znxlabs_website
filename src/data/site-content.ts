@@ -1,561 +1,1006 @@
+export interface ServiceUseCase {
+  title: string;
+  industry: string;
+  description: string;
+}
+
+export interface ServiceStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface ServiceFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface ServiceItem {
   slug: string;
   badgeLabel: string;
   shortTitle: string;
   title: string;
+  seoTitle: string;
+  metaDescription: string;
   tagline: string;
   heroDescription: string;
-  businessProblem: string;
-  ordinaryLanguageExplanation: string;
-  useCases: { title: string; description: string }[];
-  howItWorks: { step: string; title: string; description: string }[];
-  integrationsAndCapabilities: string[];
-  engagementProcess: string[];
+  problem: string;
+  whatWeBuild: string;
+  useCases: [ServiceUseCase, ServiceUseCase, ServiceUseCase];
+  toolsConnected: string[];
+  steps: ServiceStep[];
+  expectedTimeline: string;
+  faqs: ServiceFAQ[];
   relatedServices: { title: string; href: string }[];
 }
 
-export interface D2CNicheItem {
+export interface IndustryItem {
   id: string;
   title: string;
   focus: string;
   description: string;
   tag: string;
+  recommendedServiceHref: string;
+  recommendedServiceLabel: string;
 }
 
 /* =========================================================================
-   5 CORE D2C SERVICES
+   8 CORE AI AUTOMATION SERVICES
    ========================================================================= */
-export const D2C_SERVICES_DATA: ServiceItem[] = [
+export const SERVICES_DATA: ServiceItem[] = [
   {
-    slug: "branding-graphic-design",
-    badgeLabel: "Brand & Packaging Design",
-    shortTitle: "Branding & Graphic Design",
-    title: "Branding & Graphic Designing for D2C Brands",
+    slug: "ai-chatbots-whatsapp-automation",
+    badgeLabel: "Messaging & Customer Replies",
+    shortTitle: "AI Chatbots & WhatsApp Automation",
+    title: "AI Chatbots and WhatsApp Automation",
+    seoTitle:
+      "AI Chatbots and WhatsApp Automation for Businesses | ZNX Labs India",
+    metaDescription:
+      "Reply to customer queries on WhatsApp and your website 24/7. Automate lead qualification, appointment booking, and order updates without changing how your team works.",
     tagline:
-      "Product design, packaging systems, and visual identity crafted to win clicks and unboxing loyalty.",
+      "Reply to customer inquiries on WhatsApp and your website in seconds—day or night.",
     heroDescription:
-      "We build distinctive brand identities, tactile packaging designs, print-ready dielines, and high-impact graphic systems that make consumer products stand out in crowded feeds and on physical shelves.",
-    businessProblem:
-      "Many D2C products fail before their first repeat purchase because generic packaging, inconsistent social graphics, and forgettable brand visuals make them look indistinguishable from cheap marketplace alternatives.",
-    ordinaryLanguageExplanation:
-      "We turn your product into a recognizable consumer brand. From logo marks, typography, and color architecture to boxes, labels, pouches, and comparison graphics for your product pages, every visual asset is cohesive, print-ready, and built for conversion.",
+      "When prospects message your business on WhatsApp or your website after office hours, slow replies cost you orders. We build practical AI chatbots connected to your business data, booking calendar, and CRM so customers get clear answers and your staff handles only real escalations.",
+    problem:
+      "Your team spends hours every day answering the same pricing, availability, location, and status questions on WhatsApp and website chat. Leads go cold when nobody is online to reply within minutes.",
+    whatWeBuild:
+      "We build official WhatsApp Business API assistants and website chat widgets trained strictly on your approved brochures, price lists, FAQs, and rules. When a customer asks a question, wants to book a visit, or needs an order update, the assistant replies clearly and logs details straight into your CRM or Google Sheet.",
     useCases: [
       {
-        title: "Product & Packaging Design",
+        title: "Real Estate Inquiry & Site-Visit Booking",
+        industry: "Real Estate",
         description:
-          "Print-ready boxes, jars, bottles, flexible pouches, mailer sleeves, and thank-you insert cards engineered around your SKU line.",
+          "Greets property leads from ads on WhatsApp, shares floor plans and brochure PDFs, checks budget fit, and books confirmed site visits.",
       },
       {
-        title: "Complete Brand Identity Systems",
+        title: "Clinic Appointment & Report Assistance",
+        industry: "Healthcare",
         description:
-          "Logo suites, typography hierarchies, color palettes, tone guidelines, and graphic elements built for digital and physical consistency.",
+          "Lets patients book or reschedule doctor slots, check clinic timings, and get answers on preparation rules without blocking your reception desk.",
       },
       {
-        title: "High-Converting PDP & A+ Graphics",
+        title: "Dealer Stock, Price & Order Updates",
+        industry: "Manufacturing & Retail",
         description:
-          "Benefit callouts, ingredient breakdowns, how-to visuals, and comparison infographics designed to boost product page trust.",
-      },
-      {
-        title: "Social & Paid Ad Design Systems",
-        description:
-          "Reusable Figma templates for launches, seasonal offers, email headers, and high-contrast feed statics.",
+          "Allows distributors or retail buyers to ask product availability, request quotations, and check dispatch tracking over WhatsApp.",
       },
     ],
-    howItWorks: [
+    toolsConnected: [
+      "WhatsApp Business API",
+      "Website Chat Widget",
+      "Zoho CRM & LeadSquared",
+      "Google Sheets & Calendar",
+      "Shopify & WooCommerce",
+      "ERP / Order Status APIs",
+    ],
+    steps: [
       {
         step: "01",
-        title: "Category & Shelf Audit",
+        title: "Review Your Common Chats",
         description:
-          "Analyze category competitors, positioning gaps, target buyer demographics, and unboxing touchpoints.",
+          "We collect your top customer questions, brochures, pricing sheets, and handoff rules.",
       },
       {
         step: "02",
-        title: "Concept & Visual Direction",
+        title: "Build & Connect to Tools",
         description:
-          "Explore two to three distinct creative directions with moodboards, typography, and packaging mockups.",
+          "We connect the WhatsApp Business API or web widget to your approved knowledge base and CRM or sheet.",
       },
       {
         step: "03",
-        title: "Packaging & Asset Production",
+        title: "Test Guardrails & Tone",
         description:
-          "Build out complete identity guidelines, SKU variants, PDP infographics, and manufacturer-ready print dielines.",
+          "Your managers test edge cases to ensure replies stay polite, accurate, and escalate cleanly to staff.",
       },
       {
         step: "04",
-        title: "Handover & Press Check",
+        title: "Go Live & Monitor",
         description:
-          "Deliver organized vector source files, Figma libraries, and CMYK/Pantone files verified for your printer.",
+          "We launch smoothly and review early conversations with your team so nothing slips through.",
       },
     ],
-    integrationsAndCapabilities: [
-      "Custom Packaging & Dieline Artwork",
-      "Full Brand Identity Guidelines",
-      "3D Product Renders & Box Mockups",
-      "PDP Infographics & Conversion Visuals",
-      "Figma Design Systems & Brand Kits",
-      "Print-Ready CMYK & Pantone Production Files",
-    ],
-    engagementProcess: [
-      "Brand discovery call: Review product line, SKU formats, target audience, and margin goals.",
-      "Creative direction & concept sprint: Align on logo, typography, and primary packaging style.",
-      "Full SKU roll-out: Extend approved direction across packaging sizes, inserts, and digital graphics.",
-      "Final asset handover: Complete source files in Figma, Illustrator, and press-ready PDF formats.",
+    expectedTimeline:
+      "Confirmed during your Free Automation Audit based on WhatsApp Business API verification status, the number of languages needed, and whether live CRM or inventory lookups are required.",
+    faqs: [
+      {
+        question: "Will the bot guess answers or promise wrong discounts?",
+        answer:
+          "No. We lock the assistant strictly to your approved documents and pricing rules. If a customer asks something outside those documents, it politely hands the chat to your team.",
+      },
+      {
+        question: "Do we need a separate phone number for WhatsApp automation?",
+        answer:
+          "Official WhatsApp Business API works best on a dedicated business number so automation never conflicts with personal chats on mobile. We guide you through setup step by step.",
+      },
+      {
+        question: "Can our staff still jump into any WhatsApp conversation?",
+        answer:
+          "Yes. Your team keeps a shared inbox view and can take over any chat with one click whenever human judgment is needed.",
+      },
+      {
+        question: "Does it work in simple English or regional queries?",
+        answer:
+          "Yes. We configure language handling according to how your customers naturally message you, and test it on real phrasing before launch.",
+      },
     ],
     relatedServices: [
       {
-        title: "E-Commerce Websites (Custom & Shopify)",
-        href: "/services/ecommerce-website-development",
+        title: "Sales and Lead Follow-up Automation",
+        href: "/services/sales-lead-follow-up-automation",
       },
       {
-        title: "AI Image & Video UGC Creatives",
-        href: "/services/ai-ugc-creatives",
+        title: "AI Voice Agents",
+        href: "/services/ai-voice-agents",
       },
       {
-        title: "Performance Marketing (Meta & Google)",
-        href: "/services/performance-marketing",
+        title: "Business Workflow Automation",
+        href: "/services/business-workflow-automation",
       },
     ],
   },
   {
-    slug: "ecommerce-website-development",
-    badgeLabel: "Storefront Engineering",
-    shortTitle: "E-Commerce Websites",
-    title: "E-Commerce Website Development (Custom & Shopify)",
+    slug: "ai-voice-agents",
+    badgeLabel: "Inbound & Outbound Calls",
+    shortTitle: "AI Voice Agents",
+    title: "AI Voice Agents",
+    seoTitle:
+      "AI Voice Agents for Business Calls & Follow-Ups | ZNX Labs India",
+    metaDescription:
+      "Answer missed customer calls, confirm appointments, qualify inquiries, and run polite follow-up calls automatically with custom AI voice agents.",
     tagline:
-      "Fast, conversion-focused Shopify and custom web storefronts built to turn paid traffic into customers.",
+      "Never miss an incoming business call or leave new inquiries waiting for a callback.",
     heroDescription:
-      "Whether your D2C brand needs a bespoke Shopify storefront engineered for rapid merchandising or a custom headless Next.js store with unique configurators and bundles, we build storefronts designed for speed and average order value.",
-    businessProblem:
-      "Bloated off-the-shelf themes and stacked third-party apps slow down mobile page loads, increase bounce rates from paid ads, and leave money on the table through weak cart upsells and confusing navigation.",
-    ordinaryLanguageExplanation:
-      "Your website is where every Meta ad, Google click, and unboxing QR code lands. We design and engineer clean, fast-loading Shopify or custom storefronts with persuasive product pages, slide-out bundle carts, subscriptions, and analytics wired cleanly from day one.",
+      "Many Indian businesses lose qualified inquiries simply because reception lines are busy or calls arrive after 7 PM. Our AI voice agents speak naturally, capture caller details, book appointments, and update your CRM automatically.",
+    problem:
+      "Sales and front-desk teams struggle to call every new lead within five minutes and cannot attend every incoming call during peak hours, resulting in lost bookings and frustrated callers.",
+    whatWeBuild:
+      "We set up inbound reception voice agents and outbound follow-up voice assistants connected to your telephony provider, booking calendar, and CRM. Every call creates a clean transcript, summary, and next action in your system.",
     useCases: [
       {
-        title: "Bespoke Shopify & Shopify Plus Stores",
+        title: "Admissions & Counselling Inquiry Callbacks",
+        industry: "Education",
         description:
-          "Clean Liquid architecture, custom sections, minimal app bloat, and fast merchandising workflows for your team.",
+          "Calls new student inquiries minutes after form submission, answers basic course and fee questions, and books a counsellor call.",
       },
       {
-        title: "Custom Headless Next.js Storefronts",
+        title: "After-Hours Reception & Appointment Booking",
+        industry: "Healthcare",
         description:
-          "Sub-second custom storefronts with interactive bundle builders, custom checkouts, and bespoke product configurators.",
+          "Answers clinic calls after hours, confirms patient appointment reminders, and passes urgent queries to on-call staff.",
       },
       {
-        title: "High-Converting PDP & Cart CRO",
+        title: "Site-Visit Confirmation & Feedback Calls",
+        industry: "Real Estate",
         description:
-          "Sticky add-to-cart bars, tiered volume discounts, free-shipping progress bars, and smart complementary cross-sells.",
-      },
-      {
-        title: "Subscriptions, Payments & Logistics Sync",
-        description:
-          "Seamless integration with Recharge/Skio, Razorpay, Stripe, Klaviyo, Meta CAPI, and courier tracking providers.",
+          "Calls scheduled buyers the morning of their property visit to confirm attendance, share directions on WhatsApp, or reschedule cleanly.",
       },
     ],
-    howItWorks: [
+    toolsConnected: [
+      "Exotel & Indian SIP Telephony",
+      "Twilio & Cloud Calling APIs",
+      "Zoho CRM, HubSpot & Sheets",
+      "WhatsApp Post-Call Summaries",
+      "Google & Outlook Calendars",
+    ],
+    steps: [
       {
         step: "01",
-        title: "Store & Funnel Architecture",
+        title: "Map Your Call Script",
         description:
-          "Map collections, hero SKU flows, bundling logic, and mobile-first wireframes tailored to paid traffic.",
+          "We review your real customer calls to design natural greetings, key questions, and clear call outcomes.",
       },
       {
         step: "02",
-        title: "Conversion UI/UX Design",
+        title: "Connect Telephony & CRM",
         description:
-          "Design custom home, collection, product, and slide-cart experiences matching your brand identity.",
+          "We link the voice agent to your cloud number, calendar slots, and CRM or WhatsApp trigger.",
       },
       {
         step: "03",
-        title: "Shopify or Custom Build",
+        title: "Voice & Accent Testing",
         description:
-          "Engineer modular Shopify 2.0 sections or a full-stack Next.js storefront without heavy third-party script drag.",
+          "Your team tests real call scenarios, background noise handling, and smooth live-agent transfer.",
       },
       {
         step: "04",
-        title: "QA, Tracking & Launch",
+        title: "Controlled Launch",
         description:
-          "Verify mobile checkout flows, page speed, SEO schema, GA4 events, and Pixel/CAPI tracking prior to go-live.",
+          "Start with overflow or reminder calls first, inspect call transcripts daily, and expand once verified.",
       },
     ],
-    integrationsAndCapabilities: [
-      "Shopify & Shopify Plus (Liquid / Hydrogen)",
-      "Custom Headless Next.js & TypeScript Storefronts",
-      "Slide-Out Upsell Carts & Tiered Bundles",
-      "Klaviyo, Omnisend & Post-Purchase Flows",
-      "Meta Conversions API (CAPI) & GA4 Ecommerce Events",
-      "Stripe, Razorpay, Shop Pay & Multi-Currency",
-    ],
-    engagementProcess: [
-      "Platform decision & audit: Recommend Shopify 2.0 vs custom headless architecture based on catalog and ops.",
-      "UX & Figma design review: Approve desktop and mobile layouts for every core storefront template.",
-      "Development & integrations: Build theme/custom code, configure apps, payments, and tax/shipping rules.",
-      "Speed test, tracking QA & launch: Zero-downtime launch with team walkthrough and full code ownership.",
+    expectedTimeline:
+      "Scoped after your Free Automation Audit depending on cloud telephony setup, call volume, language requirements, and CRM integration depth.",
+    faqs: [
+      {
+        question: "What happens if a caller wants to speak to a human manager?",
+        answer:
+          "We configure instant warm call transfer so the AI voice agent forwards the call directly to your staff number whenever requested or when a complex question arises.",
+      },
+      {
+        question: "Can it update our CRM or send a WhatsApp message after the call?",
+        answer:
+          "Yes. Right after the call ends, the system logs a structured summary into your CRM or Google Sheet and can send confirmation details on WhatsApp.",
+      },
+      {
+        question: "Should AI voice replace our full sales team?",
+        answer:
+          "No. AI voice works best for first-response callbacks, appointment reminders, and basic qualification—freeing your experienced staff to close warm buyers.",
+      },
+      {
+        question: "Can we listen to recordings and transcripts?",
+        answer:
+          "Yes. Every automated call produces both an audio recording and a readable transcript for full oversight.",
+      },
     ],
     relatedServices: [
       {
-        title: "AI Customer Care Chatbot Service",
-        href: "/services/ai-customer-care-chatbot",
+        title: "Sales and Lead Follow-up Automation",
+        href: "/services/sales-lead-follow-up-automation",
       },
       {
-        title: "Branding & Graphic Designing",
-        href: "/services/branding-graphic-design",
+        title: "AI Chatbots and WhatsApp Automation",
+        href: "/services/ai-chatbots-whatsapp-automation",
       },
       {
-        title: "Performance Marketing (Meta & Google)",
-        href: "/services/performance-marketing",
+        title: "AI Consulting and Automation Audit",
+        href: "/services/ai-consulting-automation-audit",
       },
     ],
   },
   {
-    slug: "ai-customer-care-chatbot",
-    badgeLabel: "24/7 Buyer Support & WISMO",
-    shortTitle: "AI Customer Care Chatbot",
-    title: "AI Customer Care Chatbot Service for D2C",
+    slug: "business-workflow-automation",
+    badgeLabel: "Daily Operations & Sync",
+    shortTitle: "Business Workflow Automation",
+    title: "Business Workflow Automation",
+    seoTitle:
+      "Business Workflow Automation Services in India | ZNX Labs",
+    metaDescription:
+      "Connect your CRM, spreadsheets, accounting, email, and WhatsApp so routine tasks happen automatically without copy-pasting or missed handoffs.",
     tagline:
-      "Resolve order tracking, sizing, ingredient, and return questions instantly—without sacrificing brand tone.",
+      "Stop wasting staff hours moving updates between WhatsApp, Excel, email, and billing software.",
     heroDescription:
-      "Deploy a tailored AI customer care assistant embedded right on your Shopify or custom storefront and WhatsApp. Trained strictly on your verified catalog and policies, it answers pre-purchase buyer questions and pulls live order status 24/7.",
-    businessProblem:
-      "Support teams spend most of their week answering repetitive 'Where is my order?', shade/size matching, and return policy questions, while shoppers abandon carts at night when nobody is online to clarify a simple product detail.",
-    ordinaryLanguageExplanation:
-      "Instead of a frustrating button tree that repeats generic links, your store gets a calm, helpful shopping and support assistant. It checks real-time shipment tracking from your store, answers product questions from your documentation, and hands off edge cases cleanly to human agents.",
+      "Growing teams often run on dozens of manual handoffs: copying new inquiries into sheets, creating tasks by hand, chasing approvals on WhatsApp, and preparing Friday status updates. We automate those daily sequences reliably.",
+    problem:
+      "Important updates sit trapped in individual WhatsApp chats, emails, and Excel files. Managers lose visibility into pending orders, approvals stall, and teams spend hours doing copy-paste reporting.",
+    whatWeBuild:
+      "We connect the tools your office already uses—CRM, Google Workspace, Microsoft 365, Tally, Shopify, email, and WhatsApp—into reliable automated workflows with error alerts and human approval checkpoints where money or compliance is involved.",
     useCases: [
       {
-        title: "Pre-Purchase Product Concierge",
+        title: "Order Approval, Dispatch & Billing Notifications",
+        industry: "Manufacturing",
         description:
-          "Recommends products by skin type, size fit, use-case, or bundle savings directly inside the product browsing journey.",
+          "Automatically creates production/dispatch alerts when a sales order is approved and notifies the dealer on WhatsApp once shipped.",
       },
       {
-        title: "Automated Order Tracking (WISMO)",
+        title: "Multi-Platform Shipment & Delivery Alerts",
+        industry: "Logistics",
         description:
-          "Verifies buyer email/order ID via live Shopify or store API to deliver instant carrier status and delivery ETAs.",
+          "Syncs courier and fleet status updates straight to internal ops sheets and sends proactive arrival alerts to clients.",
       },
       {
-        title: "Returns, Exchanges & Policy Triage",
+        title: "Client Onboarding & Document Checklists",
+        industry: "Professional Services",
         description:
-          "Guides customers cleanly through your exact exchange eligibility window and initiates requests for support sign-off.",
-      },
-      {
-        title: "Omnichannel Web & WhatsApp Coverage",
-        description:
-          "Unified brand-voiced AI support across your storefront chat widget, WhatsApp, and helpdesk inbox.",
+          "When a new client signs or pays, automatically creates their folder structure, assigns team tasks, and sends a clean document checklist.",
       },
     ],
-    howItWorks: [
+    toolsConnected: [
+      "Google Workspace & Sheets",
+      "Microsoft 365 & Outlook",
+      "Zoho, Tally & ERPNext",
+      "WhatsApp Business & Slack",
+      "n8n, Make & Custom APIs",
+      "Razorpay & Billing Portals",
+    ],
+    steps: [
       {
         step: "01",
-        title: "Catalog & Policy Grounding",
+        title: "Map Your Current Steps",
         description:
-          "Index verified product specs, FAQ rules, shipping SLAs, and your brand voice playbook.",
+          "We watch how a task actually moves from Person A to Person B inside your business today.",
       },
       {
         step: "02",
-        title: "Order API Connection",
+        title: "Simplify Before Automating",
         description:
-          "Connect read-only order status, tracking links, and customer verification webhooks securely.",
+          "We clean up duplicate steps and set clear approval points before writing a single workflow.",
       },
       {
         step: "03",
-        title: "Guardrail & Boundary Rules",
+        title: "Connect & Error-Proof",
         description:
-          "Enforce strict rules preventing unauthorized refund promises or ungrounded product claims.",
+          "We build automated connections with retry logic and alert notifications if an external tool goes offline.",
       },
       {
         step: "04",
-        title: "Seamless Human Escalation",
+        title: "Train Your Managers",
         description:
-          "Route damaged items, VIP complaints, or policy exceptions to your human team with a complete chat summary.",
+          "We hand over clean documentation and walk your staff through how to monitor or pause any workflow.",
       },
     ],
-    integrationsAndCapabilities: [
-      "Shopify Admin & Storefront API Order Lookup",
-      "Grounded Catalog & Policy Retrieval (RAG)",
-      "Custom Brand-Styled Web Widget",
-      "WhatsApp Business & Gorgias / Zendesk Handoff",
-      "Strict Policy Guardrails & Refund Boundaries",
-      "Support Deflection & Topic Analytics",
-    ],
-    engagementProcess: [
-      "Support ticket audit: Review your top 50 recurring customer questions and return workflows.",
-      "Knowledge & API setup: Ground the assistant in your approved catalog and connect live order lookup.",
-      "Edge-case & tone testing: Test dozens of buyer scenarios before making the widget live.",
-      "Go-live & weekly tuning: Monitor transcripts and expand helpful pre-purchase prompts.",
+    expectedTimeline:
+      "Confirmed during your Free Automation Audit based on how many software tools need connecting and whether any legacy system requires custom API work.",
+    faqs: [
+      {
+        question: "Do we have to stop using Excel, Tally, or our current software?",
+        answer:
+          "No. Our goal is to connect the software your team already knows so they keep working comfortably while manual copy-pasting disappears.",
+      },
+      {
+        question: "What happens if one external app has temporary downtime?",
+        answer:
+          "We build retry checks and instant failure notifications so tasks never silently vanish without someone knowing.",
+      },
+      {
+        question: "Can workflows wait for manager approval before sending anything?",
+        answer:
+          "Yes. For invoices, quotes, or high-value actions, we add simple one-click email or WhatsApp approvals before the final step runs.",
+      },
+      {
+        question: "Who owns the workflows after setup?",
+        answer:
+          "Your company owns every workflow, integration script, and account connection set up for your operations.",
+      },
     ],
     relatedServices: [
       {
-        title: "E-Commerce Websites (Custom & Shopify)",
-        href: "/services/ecommerce-website-development",
+        title: "Document and Data Entry Automation",
+        href: "/services/document-data-entry-automation",
       },
       {
-        title: "Performance Marketing (Meta & Google)",
-        href: "/services/performance-marketing",
+        title: "Custom AI Software and Integrations",
+        href: "/services/custom-ai-software-integrations",
       },
       {
-        title: "AI Image & Video UGC Creatives",
-        href: "/services/ai-ugc-creatives",
+        title: "AI Consulting and Automation Audit",
+        href: "/services/ai-consulting-automation-audit",
       },
     ],
   },
   {
-    slug: "performance-marketing",
-    badgeLabel: "Meta Ads & Google Ads",
-    shortTitle: "Performance Marketing",
-    title: "Performance Marketing (Meta Ads & Google Ads)",
+    slug: "sales-lead-follow-up-automation",
+    badgeLabel: "Pipeline & Revenue Follow-Up",
+    shortTitle: "Sales & Lead Follow-up Automation",
+    title: "Sales and Lead Follow-up Automation",
+    seoTitle:
+      "Sales and Lead Follow-up Automation Agency India | ZNX Labs",
+    metaDescription:
+      "Capture leads from ads, IndiaMART, website forms, and WhatsApp in one place. Trigger instant personalized replies and timely follow-up reminders.",
     tagline:
-      "Full-funnel paid social and high-intent search engineered around contribution margin and real MER.",
+      "Respond to every inquiry automatically and make sure no quotation or lead gets forgotten.",
     heroDescription:
-      "We structure, manage, and scale Meta Ads and Google Ads campaigns for D2C brands with clean conversion tracking, disciplined creative testing, and landing-page alignment built around profitable unit economics.",
-    businessProblem:
-      "Too many brands burn ad budget boosting random posts or letting fragmented media buyers scale vanity platform ROAS while Shopify net contribution margin stays flat.",
-    ordinaryLanguageExplanation:
-      "We manage your Meta (Facebook & Instagram) and Google Ads (Shopping, Performance Max, Search, and YouTube) alongside your creatives and landing pages. Every campaign is audited against true backend store revenue, customer acquisition cost (CAC), and profitable scale.",
+      "Businesses spend lakhs generating inquiries from Google, Meta, Justdial, IndiaMART, and referrals, yet many leads never get a second follow-up. We build clean lead capture and follow-up systems that keep every prospect engaged until your sales team closes the deal.",
+    problem:
+      "Leads arrive scattered across spreadsheets, ad panels, and staff phones. Without immediate response and structured day-2, day-5, and day-10 follow-ups, buyers pick whichever competitor called them back first.",
+    whatWeBuild:
+      "We unify every lead source into your CRM or Google Sheet, send instant tailored WhatsApp/email replies with brochures or calendars, assign the lead to the right salesperson by city or product line, and run polite follow-ups when a quote sits unanswered.",
     useCases: [
       {
-        title: "Meta Ads Full-Funnel Scaling",
+        title: "Property Portal & Ad Lead Nurturing",
+        industry: "Real Estate",
         description:
-          "Structured prospecting, dynamic product retargeting (DPA), and disciplined creative testing frameworks for Instagram and Facebook.",
+          "Collects leads from portals and ads, sends project brochures immediately on WhatsApp, and reminds sales reps before every scheduled call.",
       },
       {
-        title: "Google Shopping & Performance Max",
+        title: "B2B Trade Portal Inquiry Routing",
+        industry: "Manufacturing",
         description:
-          "Clean Merchant Center product feeds, segmented PMax asset groups, high-intent brand protection, and non-brand search capture.",
+          "Captures bulk product inquiries from B2B portals, sends company catalogs automatically, and routes regional leads to the assigned dealer or manager.",
       },
       {
-        title: "Server-Side Attribution & CAPI Setup",
+        title: "Course & Batch Enrollment Follow-Ups",
+        industry: "Education",
         description:
-          "Accurate event deduplication across Meta Conversions API, Google Enhanced Conversions, and UTM hygiene.",
-      },
-      {
-        title: "Offer & Landing Page Alignment",
-        description:
-          "Align ad hooks directly with dedicated advertorials, bundle offers, or collection landing pages to lift click-to-purchase rate.",
+          "Sends syllabus details, fee schedules, and helpful counseling reminders to interested students and parents without manual Excel tracking.",
       },
     ],
-    howItWorks: [
+    toolsConnected: [
+      "Meta Lead Ads & Google Ads",
+      "IndiaMART & Property Portals",
+      "WhatsApp Business API",
+      "Zoho CRM, LeadSquared & HubSpot",
+      "Gmail, Outlook & Cal.com",
+      "Google Sheets Lead Trackers",
+    ],
+    steps: [
       {
         step: "01",
-        title: "Unit Economics & Pixel Audit",
+        title: "Audit Lead Leakage",
         description:
-          "Establish break-even ROAS targets from AOV and COGS while verifying CAPI and Google tag accuracy.",
+          "We trace every inquiry channel you use today to find where responses are delayed or dropped.",
       },
       {
         step: "02",
-        title: "Account & Feed Structuring",
+        title: "Unify Into One Pipeline",
         description:
-          "Clean up campaign fragmentation, optimize Google Shopping titles/images, and separate testing from scaling.",
+          "We connect forms, portals, and ad leads into a single clean CRM or tracking dashboard.",
       },
       {
         step: "03",
-        title: "Creative-Led Iteration",
+        title: "Set Polite Follow-Up Rules",
         description:
-          "Rotate fresh UGC hooks, static comparison ads, and offer angles weekly inside controlled testing environments.",
+          "We write simple, human-sounding WhatsApp, email, and task sequences that stop the moment a buyer replies.",
       },
       {
         step: "04",
-        title: "Margin-First Scaling",
+        title: "Review Conversion Tracking",
         description:
-          "Gradually scale winning concepts while watching blended MER, new-customer percentage, and inventory velocity.",
+          "Your sales head gets clear daily visibility into open leads, response times, and pending quotes.",
       },
     ],
-    integrationsAndCapabilities: [
-      "Meta Ads Manager (FB / IG / Advantage+)",
-      "Google Ads (Shopping, Search, PMax, YouTube)",
-      "Google Merchant Center Feed Optimization",
-      "Meta CAPI & Google Enhanced Conversions",
-      "Contribution Margin & MER Reporting",
-      "Tight Feedback Loop with Creative Production",
-    ],
-    engagementProcess: [
-      "Ad account, tracking & unit economics audit: Establish clear CAC ceilings and profitable ROAS floors.",
-      "Tracking & Merchant feed repair: Ensure clean event signals across Meta and Google.",
-      "Campaign launch & structured testing cadence: Launch core prospecting, search, and retargeting.",
-      "Weekly reporting & scaling reviews: Clear dashboards showing spend, store revenue, CAC, and next creative tests.",
+    expectedTimeline:
+      "Confirmed during your Free Automation Audit based on the number of lead portals, CRM setup, and multi-branch sales routing rules.",
+    faqs: [
+      {
+        question: "Will automated follow-ups spam customers after they already replied?",
+        answer:
+          "No. Follow-up sequences automatically pause the moment a lead replies, books a call, or gets marked as closed/contacted in your CRM.",
+      },
+      {
+        question: "Can it work if our sales team currently uses Google Sheets instead of a CRM?",
+        answer:
+          "Yes. We can run clean routing directly on Google Sheets or help set up a lightweight CRM like Zoho if your team is ready for one.",
+      },
+      {
+        question: "Can leads be assigned automatically by city or product category?",
+        answer:
+          "Yes. We can route inquiries automatically based on state, city, product line, or round-robin turn order.",
+      },
+      {
+        question: "Do messages sound robotic?",
+        answer:
+          "No. We write short, natural messages tailored around your exact offer, brochure, and inquiry context.",
+      },
     ],
     relatedServices: [
       {
-        title: "AI Image & Video UGC Ad Creatives",
-        href: "/services/ai-ugc-creatives",
+        title: "AI Chatbots and WhatsApp Automation",
+        href: "/services/ai-chatbots-whatsapp-automation",
       },
       {
-        title: "E-Commerce Websites (Custom & Shopify)",
-        href: "/services/ecommerce-website-development",
+        title: "AI Voice Agents",
+        href: "/services/ai-voice-agents",
       },
       {
-        title: "Branding & Graphic Designing",
-        href: "/services/branding-graphic-design",
+        title: "Business Workflow Automation",
+        href: "/services/business-workflow-automation",
       },
     ],
   },
   {
-    slug: "ai-ugc-creatives",
-    badgeLabel: "Ad Creatives & Video Editing",
-    shortTitle: "AI Image & Video UGC",
-    title: "AI Image & Video UGC Ad Creatives (+ Video Editing)",
+    slug: "document-data-entry-automation",
+    badgeLabel: "PDFs, Invoices & Forms",
+    shortTitle: "Document & Data Entry Automation",
+    title: "Document and Data Entry Automation",
+    seoTitle:
+      "Document and Invoice Data Entry Automation India | ZNX Labs",
+    metaDescription:
+      "Extract details from supplier invoices, purchase orders, LR slips, PDFs, and ID forms automatically into Excel, Tally, or your ERP with verification checks.",
     tagline:
-      "High-velocity AI product visuals, UGC-style video ads, and sharp direct-response editing built to stop the scroll.",
+      "Turn hours of typing invoices, POs, and scanned forms into quick human-checked reviews.",
     heroDescription:
-      "Creative is the primary targeting lever on Meta and TikTok/Reels today. We produce AI-enhanced studio & lifestyle imagery, UGC-style video ad variations, and crisp performance video edits so your ad accounts never stall from creative fatigue.",
-    businessProblem:
-      "Waiting 4 weeks and spending thousands per traditional creator shoot leaves your paid media buyer starving for fresh hooks—causing CPAs to spike every time an existing ad wears out.",
-    ordinaryLanguageExplanation:
-      "We combine modern AI visual generation, realistic product compositing, UGC-style pacing, and hands-on video editing into one creative engine. Whether you have raw founder footage that needs tight direct-response editing or need brand-new lifestyle scenes and video variations from product photos, we deliver ad-ready batches fast.",
+      "Back-office teams spend huge amounts of time typing numbers from PDF invoices, supplier bills, shipping receipts, and customer forms into Excel or accounting systems. We automate reading, extracting, and checking that data.",
+    problem:
+      "Manual data entry across PDFs, WhatsApp document photos, and emails is slow, repetitive, and causes GST or quantity mistakes that surface weeks later during reconciliation.",
+    whatWeBuild:
+      "We build AI document extraction pipelines that read incoming invoices, purchase orders, KYC forms, and delivery slips from email or WhatsApp, validate totals and tax numbers against rules, and prepare clean structured rows for Tally, ERP, or Excel.",
     useCases: [
       {
-        title: "AI Product & Lifestyle Photography",
+        title: "Supplier Invoice & Purchase Order Matching",
+        industry: "Manufacturing",
         description:
-          "Transform clean studio packshots into editorial bathroom, kitchen, outdoor, or seasonal ad scenes in hours instead of weeks.",
+          "Reads vendor PDFs or scanned bills, compares line items and GST rates against your purchase order, and highlights mismatches before payment.",
       },
       {
-        title: "AI Video & UGC-Style Ad Variations",
+        title: "Dispatch Challans, LR & Proof-of-Delivery Entry",
+        industry: "Logistics",
         description:
-          "Rapid hook variations, problem-agitate-solve scripts, and engaging visual demonstrations tailored to cold audiences.",
+          "Extracts consignment numbers, weights, and delivery timestamps from uploaded slips directly into your dispatch tracker.",
       },
       {
-        title: "Direct-Response Video Editing",
+        title: "Client KYC, Tax Docs & Onboarding Intake",
+        industry: "Professional Services",
         description:
-          "Dynamic cuts, kinetic captions, before/after callouts, sound design, and B-roll pacing engineered to hold 3-second and 50% retention.",
-      },
-      {
-        title: "Static Comparison & Offer Graphics",
-        description:
-          "Us-vs-Them charts, founder notes, review overlays, and carousel statics proven to convert high-intent Meta shoppers.",
+          "Organizes client PAN, GST, bank, and application PDFs from email or WhatsApp into clean folders and structured summary sheets.",
       },
     ],
-    howItWorks: [
+    toolsConnected: [
+      "Email Attachments & WhatsApp Docs",
+      "Excel & Google Sheets",
+      "Tally & Zoho Books Imports",
+      "Google Drive & SharePoint",
+      "Custom ERP & SQL Databases",
+    ],
+    steps: [
       {
         step: "01",
-        title: "Hook & Angle Scripting",
+        title: "Collect Sample Documents",
         description:
-          "Mine customer reviews, support questions, and competitor gaps to script distinct buying angles.",
+          "You share 10 to 20 sample real invoices, forms, or slips—including messy scans or mobile photos.",
       },
       {
         step: "02",
-        title: "AI Asset & Scene Generation",
+        title: "Build Extraction & Math Checks",
         description:
-          "Composite your real product cleanly into authentic lifestyle visuals and dynamic motion sequences.",
+          "We extract key fields and run automatic checks (like subtotal + GST = invoice total).",
       },
       {
         step: "03",
-        title: "Retention-Focused Editing",
+        title: "Add Review Screen for Staff",
         description:
-          "Cut rapid 3-second visual hooks, punchy captions, social-native pacing, and clear offer CTAs.",
+          "Low-confidence fields are flagged clearly for quick 30-second human approval before posting to accounting.",
       },
       {
         step: "04",
-        title: "Multi-Hook Batch Delivery",
+        title: "Connect Destination System",
         description:
-          "Export ad-ready variations (9:16 Reels/Shorts, 4:5 Feed, 1:1) ready to drop straight into Meta & Google campaigns.",
+          "Export clean records straight into Excel, Google Sheets, Tally XML/import, or your ERP.",
       },
     ],
-    integrationsAndCapabilities: [
-      "Realistic AI Product Compositing & Scenes",
-      "Direct-Response UGC Video Editing",
-      "Multiple 3-Second Hook Variations per Concept",
-      "High-Converting Static Ad Frameworks",
-      "9:16 Vertical, 4:5 Feed & 1:1 Aspect Formatting",
-      "Direct Handoff to Performance Ad Testing",
-    ],
-    engagementProcess: [
-      "Brand & raw asset intake: Collect existing product photos, label renders, brand kit, and any raw video clips.",
-      "Creative angle roadmap: Map 3–5 psychological hooks targeting distinct customer objections.",
-      "Batch production & editing: Produce coordinated static images, AI lifestyle scenes, and edited UGC video ads.",
-      "Review, iterate & scale winners: Analyze ad thumb-stop and hold rates to double down on top hooks.",
+    expectedTimeline:
+      "Confirmed during your Free Automation Audit based on document variety, scan quality, and target accounting or ERP system.",
+    faqs: [
+      {
+        question: "Can it handle documents from different suppliers with different layouts?",
+        answer:
+          "Yes. Modern AI extraction reads unstructured layouts across vendors rather than breaking whenever a column shifts by a few millimeters.",
+      },
+      {
+        question: "What if a scanned photo from WhatsApp is blurry?",
+        answer:
+          "Our pipeline runs automatic confidence and math checks. If numbers don't add up or text is unclear, it flags that exact line for staff review instead of saving wrong numbers.",
+      },
+      {
+        question: "Do you store our confidential financial documents?",
+        answer:
+          "No. We set up private processing inside your approved cloud environment with strict zero-retention model APIs.",
+      },
+      {
+        question: "Can it push entries directly into accounting or ERP software?",
+        answer:
+          "Yes, via direct APIs, structured CSV/Excel exports, or Tally-compatible import formats depending on your accounting setup.",
+      },
     ],
     relatedServices: [
       {
-        title: "Performance Marketing (Meta & Google)",
-        href: "/services/performance-marketing",
+        title: "Business Workflow Automation",
+        href: "/services/business-workflow-automation",
       },
       {
-        title: "Branding & Graphic Designing",
-        href: "/services/branding-graphic-design",
+        title: "Custom AI Software and Integrations",
+        href: "/services/custom-ai-software-integrations",
       },
       {
-        title: "E-Commerce Websites (Custom & Shopify)",
-        href: "/services/ecommerce-website-development",
+        title: "AI Consulting and Automation Audit",
+        href: "/services/ai-consulting-automation-audit",
+      },
+    ],
+  },
+  {
+    slug: "ai-assistants-company-knowledge",
+    badgeLabel: "Internal Team Search & SOPs",
+    shortTitle: "AI Assistants for Company Knowledge",
+    title: "AI Assistants for Company Knowledge",
+    seoTitle:
+      "Internal AI Knowledge Assistants for Businesses | ZNX Labs India",
+    metaDescription:
+      "Let staff find exact answers from company SOPs, product manuals, price lists, and HR policies in seconds using private AI knowledge assistants.",
+    tagline:
+      "Give every employee instant, accurate answers from your company manuals, SOPs, and catalogs.",
+    heroDescription:
+      "When product specs, technical datasheets, policy PDFs, and past project notes live across hundreds of Drive folders, junior staff waste hours interrupting senior managers with routine questions. We build private internal AI search assistants with source citations.",
+    problem:
+      "Experienced managers become daily human helpdesks—constantly answering repeated questions about specs, discount rules, compliance steps, and internal processes because staff cannot locate the right document quickly.",
+    whatWeBuild:
+      "We organize and index your company's approved PDFs, Google Docs, sheets, and catalogs into a secure internal assistant with strict role permissions and clickable citations pointing back to the exact source document.",
+    useCases: [
+      {
+        title: "Technical Spec & Maintenance Manual Assistant",
+        industry: "Manufacturing",
+        description:
+          "Lets factory engineers and sales reps look up machine specs, part tolerances, and troubleshooting steps in seconds.",
+      },
+      {
+        title: "Case Law, Policy & Client SOP Search",
+        industry: "Professional Services",
+        description:
+          "Helps associates inside CA, legal, or consulting teams locate internal templates, tax circulars, and standard checklists quickly.",
+      },
+      {
+        title: "Student FAQ, Campus Policy & Faculty Desk",
+        industry: "Education",
+        description:
+          "Equips admissions counselors and admin staff with instant verified answers on courses, scholarship rules, and exam schedules.",
+      },
+    ],
+    toolsConnected: [
+      "Google Drive & Docs",
+      "Microsoft SharePoint & Notion",
+      "PDF Catalogs & Spec Sheets",
+      "Slack, Teams & Web Portals",
+      "Role-Based Company Login",
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "Audit Approved Documents",
+        description:
+          "We help you separate current approved manuals from outdated drafts so wrong rules never appear.",
+      },
+      {
+        step: "02",
+        title: "Set Permission Rules",
+        description:
+          "We configure access levels so HR, sales, or factory teams see only documents meant for their role.",
+      },
+      {
+        step: "03",
+        title: "Build Cited Search",
+        description:
+          "Every answer shows the exact filename and page section so staff can verify details easily.",
+      },
+      {
+        step: "04",
+        title: "Onboard Your Team",
+        description:
+          "We launch a clean web portal or Slack/Teams bot and test real questions with your department leads.",
+      },
+    ],
+    expectedTimeline:
+      "Scoped after your Free Automation Audit based on document volume, permission structure, and where your files currently live.",
+    faqs: [
+      {
+        question: "Does the AI share our internal files with public ChatGPT models?",
+        answer:
+          "No. We build on private retrieval infrastructure and enterprise API configurations where your documents are never used to train public models.",
+      },
+      {
+        question: "Can we restrict sensitive HR or finance files to management only?",
+        answer:
+          "Yes. Role-based access controls ensure staff only retrieve answers from documents they are authorized to read.",
+      },
+      {
+        question: "What happens when we update a price list or SOP?",
+        answer:
+          "Updated documents in your linked folder automatically replace old versions so the assistant stops quoting outdated policies.",
+      },
+      {
+        question: "Does it show where it got the answer from?",
+        answer:
+          "Yes. Every response includes direct source citations pointing back to the original PDF or document.",
+      },
+    ],
+    relatedServices: [
+      {
+        title: "Document and Data Entry Automation",
+        href: "/services/document-data-entry-automation",
+      },
+      {
+        title: "Custom AI Software and Integrations",
+        href: "/services/custom-ai-software-integrations",
+      },
+      {
+        title: "AI Chatbots and WhatsApp Automation",
+        href: "/services/ai-chatbots-whatsapp-automation",
+      },
+    ],
+  },
+  {
+    slug: "custom-ai-software-integrations",
+    badgeLabel: "Bespoke Portals & APIs",
+    shortTitle: "Custom AI Software & Integrations",
+    title: "Custom AI Software and Integrations",
+    seoTitle:
+      "Custom AI Software Development & System Integrations | ZNX Labs India",
+    metaDescription:
+      "When off-the-shelf tools don't fit your workflow, we build reliable custom portals, dashboards, and AI integrations tailored to your operations.",
+    tagline:
+      "Custom web portals, AI tools, and API bridges when standard SaaS apps fall short.",
+    heroDescription:
+      "Sometimes off-the-shelf SaaS software forces your staff into awkward workarounds or lacks a key integration with your ERP, dealer network, or inventory system. We engineer clean, reliable custom software tailored to your exact operations.",
+    problem:
+      "Teams juggle five disconnected tools, pay for features they never use, or hit limits with no-code automation platforms when workflows require custom pricing rules, role portals, or high reliability.",
+    whatWeBuild:
+      "We build custom web applications, dealer or client portals, custom AI quotation calculators, internal operations dashboards, and robust API integrations connecting legacy accounting/ERP tools with modern AI workflows.",
+    useCases: [
+      {
+        title: "Custom Dealer Portal & Quotation Engine",
+        industry: "Manufacturing",
+        description:
+          "Lets regional distributors log in, configure custom specifications, generate instant PDF quotes, and push approved orders straight to factory ops.",
+      },
+      {
+        title: "Unified Store, Inventory & Warehouse Sync",
+        industry: "Retail & E-Commerce",
+        description:
+          "Syncs multi-warehouse stock, courier tracking, and online orders in real time without fragile third-party plugins.",
+      },
+      {
+        title: "Clinic Portal & Patient Care Coordination",
+        industry: "Healthcare",
+        description:
+          "Connects doctor rosters, diagnostic report uploads, and automated patient WhatsApp reminders under one secure dashboard.",
+      },
+    ],
+    toolsConnected: [
+      "Custom Next.js & TypeScript Apps",
+      "PostgreSQL & Secure Cloud DBs",
+      "REST / GraphQL & Webhook APIs",
+      "Tally, Zoho, Shopify & ERPNext",
+      "WhatsApp, Payment & Courier APIs",
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "Requirements & ROI Scope",
+        description:
+          "We confirm why existing off-the-shelf tools cannot solve the gap cleanly before writing custom code.",
+      },
+      {
+        step: "02",
+        title: "System & Screen Design",
+        description:
+          "You review simple wireframes and data flows so your team understands exactly how daily work will feel.",
+      },
+      {
+        step: "03",
+        title: "Phased Build & Integration",
+        description:
+          "We build in weekly milestones, starting with core workflows and connecting real databases and APIs.",
+      },
+      {
+        step: "04",
+        title: "Testing, Hosting & Handover",
+        description:
+          "Full security testing, team onboarding, clean documentation, and complete ownership of your codebase.",
+      },
+    ],
+    expectedTimeline:
+      "Confirmed after your Free Automation Audit and technical scoping based on screen count, data migration, and third-party APIs.",
+    faqs: [
+      {
+        question: "Do we really need custom software, or can existing tools handle it?",
+        answer:
+          "If off-the-shelf workflows can do the job cleanly at lower cost, we recommend that first. We only suggest custom builds when unique business rules or scale justify it.",
+      },
+      {
+        question: "Who owns the source code we pay for?",
+        answer:
+          "You own 100% of your custom codebase, database schema, and cloud infrastructure from day one.",
+      },
+      {
+        question: "Can custom software connect to our existing ERP or accounting database?",
+        answer:
+          "Yes. Connecting modern portals cleanly to legacy accounting or ERP tools is one of our main strengths.",
+      },
+      {
+        question: "Do you provide support after launch?",
+        answer:
+          "Yes. We provide handover training for your team plus optional ongoing maintenance if you want us on call for updates.",
+      },
+    ],
+    relatedServices: [
+      {
+        title: "Business Workflow Automation",
+        href: "/services/business-workflow-automation",
+      },
+      {
+        title: "AI Assistants for Company Knowledge",
+        href: "/services/ai-assistants-company-knowledge",
+      },
+      {
+        title: "AI Consulting and Automation Audit",
+        href: "/services/ai-consulting-automation-audit",
+      },
+    ],
+  },
+  {
+    slug: "ai-consulting-automation-audit",
+    badgeLabel: "Strategy & Roadmap First",
+    shortTitle: "AI Consulting & Automation Audit",
+    title: "AI Consulting and Automation Audit",
+    seoTitle:
+      "AI Consulting & Business Automation Audit in India | ZNX Labs",
+    metaDescription:
+      "Not sure where AI and automation actually save money in your business? Book a practical automation audit with clear priorities and zero tech jargon.",
+    tagline:
+      "Find out exactly which repeated tasks in your company are worth automating—before spending a rupee on software.",
+    heroDescription:
+      "Most business owners know their teams waste hours on repetitive follow-ups, data entry, and manual coordination, but don't want to buy random AI tools that nobody uses. We audit your actual daily operations and hand you a clear, prioritized plan.",
+    problem:
+      "Companies waste budget buying disconnected subscriptions or building flashy AI demos that staff ignore because nobody mapped real bottlenecks, edge cases, and ROI first.",
+    whatWeBuild:
+      "We conduct structured operational interviews across your sales, support, and back-office managers, inspect your tools and document flows, and deliver a practical Automation Roadmap showing quick wins, tool choices, risks, and build scope.",
+    useCases: [
+      {
+        title: "Multi-Department Bottleneck Discovery",
+        industry: "Manufacturing & Logistics",
+        description:
+          "Maps where order details, dispatch updates, and vendor invoices get re-typed across branches and prioritizes the highest time-saving fixes.",
+      },
+      {
+        title: "Customer Journey & Lead Leak Audit",
+        industry: "Real Estate & Education",
+        description:
+          "Finds exactly where phone, WhatsApp, and portal inquiries go unanswered and blueprints an end-to-end follow-up setup.",
+      },
+      {
+        title: "AI Readiness & Software Consolidation Review",
+        industry: "Healthcare & Professional Services",
+        description:
+          "Reviews existing tools, data privacy rules, and staff workflows to recommend safe, compliant automations instead of redundant software.",
+      },
+    ],
+    toolsConnected: [
+      "Existing CRM, Sheets & Email",
+      "WhatsApp & Telephony Flows",
+      "Accounting & ERP Process Review",
+      "SOP & Staff Time-Audit Mapping",
+      "Clear Implementation Roadmap",
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "Department Discovery Calls",
+        description:
+          "We speak briefly with the owner and 1–2 team leads to understand where hours are lost daily.",
+      },
+      {
+        step: "02",
+        title: "Inspect Real Data & Tools",
+        description:
+          "We review real spreadsheets, chat logs, sample invoices, and current software limits.",
+      },
+      {
+        step: "03",
+        title: "Rank Quick Wins vs. Custom Builds",
+        description:
+          "We highlight what should be automated immediately, what needs simple software rules, and what stays human.",
+      },
+      {
+        step: "04",
+        title: "Present Actionable Plan",
+        description:
+          "You receive a clear roadmap you can execute with our team or handle internally with complete clarity.",
+      },
+    ],
+    expectedTimeline:
+      "Start with a complimentary 30-minute discovery call to confirm scope; full multi-department audit timelines depend on company size and branch count.",
+    faqs: [
+      {
+        question: "What happens in the Free Automation Audit call?",
+        answer:
+          "We discuss your biggest time-wasting tasks across leads, WhatsApp, calling, or paperwork, tell you honestly what can be automated reliably, and outline clear next steps.",
+      },
+      {
+        question: "Will you recommend AI even when a simple checklist or rule works better?",
+        answer:
+          "Never. If a straightforward rule, calendar link, or spreadsheet formula solves the problem cheaper and more reliably than AI, we tell you upfront.",
+      },
+      {
+        question: "Do our managers need technical skills to participate?",
+        answer:
+          "Not at all. Everything is conducted in plain business English around your real day-to-day work.",
+      },
+      {
+        question: "Are our business processes kept confidential?",
+        answer:
+          "Yes. All workflows, customer figures, and internal files discussed during an audit remain confidential under strict NDA standards.",
+      },
+    ],
+    relatedServices: [
+      {
+        title: "Business Workflow Automation",
+        href: "/services/business-workflow-automation",
+      },
+      {
+        title: "AI Chatbots and WhatsApp Automation",
+        href: "/services/ai-chatbots-whatsapp-automation",
+      },
+      {
+        title: "Document and Data Entry Automation",
+        href: "/services/document-data-entry-automation",
       },
     ],
   },
 ];
 
 /* =========================================================================
-   9 D2C SUB-NICHES WE SCALE
+   7 TARGET INDIAN BUSINESS INDUSTRIES
    ========================================================================= */
-export const D2C_NICHES_DATA: D2CNicheItem[] = [
+export const INDUSTRIES_DATA: IndustryItem[] = [
   {
-    id: "beauty-skincare",
-    title: "Beauty & Skincare",
-    focus: "Regime Quizzes, Shade AI & Visual Trust",
+    id: "manufacturing",
+    title: "Manufacturing",
+    focus: "Dealer Inquiries, PO Matching & Dispatch Updates",
     description:
-      "Clean packaging systems, ingredient-focused product pages, AI routine advisors, and high-retention UGC video ads engineered for recurring replenishment.",
-    tag: "High Repeat LTV",
+      "Automate B2B quotation follow-ups, supplier invoice checking against POs, and instant WhatsApp dispatch alerts for distributors.",
+    tag: "Factories & B2B",
+    recommendedServiceHref: "/services/document-data-entry-automation",
+    recommendedServiceLabel: "Automate Manufacturing Ops",
   },
   {
-    id: "health-supplements",
-    title: "Health & Supplements",
-    focus: "Subscribe & Save + Trust Infographics",
+    id: "real-estate",
+    title: "Real Estate",
+    focus: "Instant Property Replies & Site-Visit Follow-Ups",
     description:
-      "Supplement label systems, benefit-driven Shopify bundles, policy-safe AI Q&A chatbots, and Meta/Google acquisition funnels built for subscription retention.",
-    tag: "Subscription Growth",
+      "Reply to housing portal and ad leads in seconds on WhatsApp, share brochures, confirm site visits by voice, and keep brokers updated.",
+    tag: "Builders & Brokers",
+    recommendedServiceHref: "/services/sales-lead-follow-up-automation",
+    recommendedServiceLabel: "Automate Real Estate Leads",
   },
   {
-    id: "fashion-apparel",
-    title: "Fashion & Apparel",
-    focus: "Editorial Lookbooks, Fit AI & Dynamic Ads",
+    id: "healthcare",
+    title: "Healthcare",
+    focus: "Appointment Booking, Reminders & Patient FAQ",
     description:
-      "High-speed visual storefronts, automated size and exchange support via AI chat, seasonal AI lookbook imagery, and Advantage+ dynamic product campaigns.",
-    tag: "Visual Merchandising",
+      "Handle clinic booking requests, lab timing queries, after-hours voice calls, and automated appointment reminders without overloading reception.",
+    tag: "Clinics & Hospitals",
+    recommendedServiceHref: "/services/ai-chatbots-whatsapp-automation",
+    recommendedServiceLabel: "Automate Clinic Support",
   },
   {
-    id: "food-beverage",
-    title: "Food & Beverage",
-    focus: "Vibrant Packaging, Variety Packs & Trials",
+    id: "education",
+    title: "Education",
+    focus: "Admissions Callbacks, Batch Info & Fee Reminders",
     description:
-      "Shelf-ready pouch and box design, custom variety-pack bundle builders, impulse-friendly trial offers, and scroll-stopping taste/unboxing video creatives.",
-    tag: "Bundle Conversion",
+      "Respond promptly to student and parent inquiries, answer syllabus questions, schedule counselling calls, and automate timely fee notices.",
+    tag: "Institutes & EdTech",
+    recommendedServiceHref: "/services/ai-voice-agents",
+    recommendedServiceLabel: "Automate Admissions",
   },
   {
-    id: "home-lifestyle",
-    title: "Home & Lifestyle",
-    focus: "Custom Configurators & High-AOV CRO",
+    id: "professional-services",
+    title: "Professional Services",
+    focus: "Document Intake, KYC Checklists & SOP Search",
     description:
-      "Tactile brand identities, interior AI product scenes, fast Shopify or custom Next.js storefronts, and Google Shopping optimization for considered purchases.",
-    tag: "High-AOV Funnels",
+      "Help CA firms, legal teams, and consultants collect client documents on WhatsApp, organize files cleanly, and search internal policies fast.",
+    tag: "CA, Legal & Firms",
+    recommendedServiceHref: "/services/ai-assistants-company-knowledge",
+    recommendedServiceLabel: "Automate Office Workflows",
   },
   {
-    id: "consumer-electronics",
-    title: "Consumer Electronics",
-    focus: "Feature Storytelling & Spec Support",
+    id: "retail-ecommerce",
+    title: "Retail & E-Commerce",
+    focus: "24/7 Order Tracking, Stock Sync & Support",
     description:
-      "Technical comparison graphics, interactive product feature showcases, 24/7 AI troubleshooting & compatibility bots, and high-intent Google Search campaigns.",
-    tag: "Spec & Trust",
+      "Answer product sizing and delivery status questions instantly on WhatsApp and web chat while syncing online orders and accounting.",
+    tag: "Stores & Multi-Outlet",
+    recommendedServiceHref: "/services/ai-chatbots-whatsapp-automation",
+    recommendedServiceLabel: "Automate Retail CX",
   },
   {
-    id: "personal-care",
-    title: "Personal Care & Grooming",
-    focus: "Minimalist Design & Refill Systems",
+    id: "logistics",
+    title: "Logistics",
+    focus: "LR Slip Extraction, Fleet Alerts & Client Updates",
     description:
-      "Refill-ready packaging identities, frictionless mobile checkout flows, AI replenishment reminders, and direct-response Meta video hooks that convert cold buyers.",
-    tag: "Daily Essentials",
-  },
-  {
-    id: "jewelry-accessories",
-    title: "Jewelry & Accessories",
-    focus: "Luxury Identity & Gift Packaging",
-    description:
-      "Refined unboxing aesthetics, macro AI product photography, gift-ready cart upsells, concierge AI gifting chat, and precision retargeting on Meta.",
-    tag: "Premium Positioning",
-  },
-  {
-    id: "pet-care",
-    title: "Pet Care & Nutrition",
-    focus: "Heartfelt UGC & Auto-Ship Portals",
-    description:
-      "Playful yet trustworthy branding, breed/weight personalization on custom stores, AI care Q&A, and community-driven video creatives that lower acquisition cost.",
-    tag: "Recurring Loyalty",
+      "Extract numbers from delivery slips and invoices into tracking sheets, cut manual coordination calls, and automate shipment status alerts.",
+    tag: "Freight & Supply Chain",
+    recommendedServiceHref: "/services/business-workflow-automation",
+    recommendedServiceLabel: "Automate Dispatch Ops",
   },
 ];
 
-export function getD2CServiceBySlug(slug: string): ServiceItem | undefined {
-  return D2C_SERVICES_DATA.find((service) => service.slug === slug);
+export function getServiceBySlug(slug: string): ServiceItem | undefined {
+  return SERVICES_DATA.find((service) => service.slug === slug);
 }

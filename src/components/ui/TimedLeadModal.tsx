@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, Clock, Phone, Mail, User, Loader2, Send } from "lucide-react";
+import { trackFormSubmission } from "@/lib/analytics";
 
 export function TimedLeadModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,16 +82,17 @@ export function TimedLeadModal() {
           fullName: formData.fullName,
           email: formData.email,
           phone: formData.phone,
-          company: "D2C Brand Callback Request",
-          projectType: "D2C Growth Callback Request",
+          company: "Business Automation Audit Request",
+          projectType: "Free Automation Audit",
           source: "Consultation Callback Popup",
-          description: `Callback requested via 2-minute browsing popup. Phone: ${formData.phone}`,
+          description: `Callback requested via browsing popup. Phone: ${formData.phone}`,
         }),
       });
 
       const data = await res.json();
 
       if (res.ok && data.success) {
+        trackFormSubmission("Timed Consultation Popup", "Free Automation Audit");
         setIsSuccess(true);
         try {
           localStorage.setItem("znx_timed_lead_submitted", "true");
@@ -162,7 +164,7 @@ export function TimedLeadModal() {
                     Thank you, {formData.fullName.split(" ")[0]}!
                   </h3>
                   <p className="text-sm text-[#B8ADB2] max-w-sm mx-auto leading-relaxed">
-                    Our D2C growth team will reach out to you at <strong className="text-[#F6F0EB]">{formData.phone}</strong> or <strong className="text-[#F6F0EB]">{formData.email}</strong> within <strong>24 hours</strong>. Stay tuned.
+                    Our automation specialists will reach out to you at <strong className="text-[#F6F0EB]">{formData.phone}</strong> or <strong className="text-[#F6F0EB]">{formData.email}</strong> within <strong>1 business day</strong>. Stay tuned.
                   </p>
                 </div>
 
@@ -183,16 +185,16 @@ export function TimedLeadModal() {
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)]">
                     <Clock className="w-3.5 h-3.5 text-[#71334B]" />
                     <span className="text-[10px] font-mono uppercase tracking-widest text-[#d6acc1] font-semibold">
-                      D2C Growth Audit
+                      Free Automation Audit
                     </span>
                   </div>
 
                   <h3 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight">
-                    Scaling a D2C brand or launching soon?
+                    Want to save hours of repeated team work?
                   </h3>
 
                   <p className="text-xs sm:text-sm text-[#B8ADB2] leading-relaxed">
-                    Leave your details below. Our D2C specialists will reach out within <span className="text-[#F6F0EB] font-semibold">24 hours</span> to review your store, creatives, or ads.
+                    Leave your contact details below. We will reach out within <span className="text-[#F6F0EB] font-semibold">1 business day</span> to map your workflows cleanly.
                   </p>
                 </div>
 
@@ -248,7 +250,7 @@ export function TimedLeadModal() {
                         required
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+1 (555) 234-5678"
+                        placeholder="+91 98XXX XXXXX"
                         className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.12)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B]"
                       />
                     </div>

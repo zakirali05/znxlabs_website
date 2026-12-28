@@ -2,7 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, Layers, ShoppingBag, TrendingUp } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Layers, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -25,7 +26,7 @@ export function AboutSection() {
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F6F0EB] leading-[1.12]">
-              A dedicated partner focused exclusively on your D2C{" "}
+              Practical automation partners for your business{" "}
               <span className="relative inline-block whitespace-nowrap align-baseline px-1 mx-0.5">
                 <span className="font-lobster font-normal text-[1.12em] tracking-normal text-[#d6acc1] inline-block select-none not-italic drop-shadow-sm">
                   growth
@@ -58,9 +59,9 @@ export function AboutSection() {
             </h2>
 
             <p className="mt-4 text-base sm:text-lg text-[#B8ADB2] font-normal leading-relaxed">
-              D2C brands stall when packaging designers, web developers, UGC editors, and media buyers work in separate silos.
+              Owners and managers don&apos;t want complicated software experiments.
               <br />
-              We unite every growth lever under one accountable team.
+              We handle the setup end to end in plain English around the tools your team already uses.
             </p>
           </div>
         </MotionReveal>
@@ -76,11 +77,11 @@ export function AboutSection() {
               <div className="p-8 sm:p-10 rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] space-y-6 h-full flex flex-col justify-between">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight">
-                    One integrated team from unboxing to ROAS.
+                    Built for Indian business operations—from Ahmedabad and Gujarat to teams across India.
                   </h3>
 
                   <p className="mt-4 text-sm text-[#B8ADB2] leading-relaxed">
-                    Great performance ads fail on sluggish websites, and stunning storefronts cannot convert weak product positioning. We manage the entire consumer journey together—so your packaging, Shopify or custom site, AI customer support, UGC creatives, and paid acquisition reinforce each other daily.
+                    Instead of forcing your staff to abandon Excel, WhatsApp, Tally, or your current CRM, we connect them together cleanly. Inquiries get answered quickly, follow-ups run automatically, bills get checked faster, and your team focuses on customers.
                   </p>
 
                   {/* 3 Core Commitments */}
@@ -88,18 +89,18 @@ export function AboutSection() {
                     {[
                       {
                         icon: Layers,
-                        title: "Five Core Disciplines Under One Roof",
-                        desc: "Brand design, Custom & Shopify dev, AI customer care, UGC creatives, and Meta/Google ads working as one team.",
+                        title: "Connected Around Your Current Software",
+                        desc: "WhatsApp Business API, Zoho CRM, Google Sheets, Tally, ERP systems, and web portals synced cleanly.",
                       },
                       {
-                        icon: TrendingUp,
-                        title: "Measured By Store Revenue & Margin",
-                        desc: "Every creative batch and campaign change is judged by store conversion rate, AOV, CAC, and real profitability.",
+                        icon: ShieldCheck,
+                        title: "Safe Human Approval Checkpoints",
+                        desc: "Financial entries, bulk quotes, and sensitive customer escalations always include clear human oversight.",
                       },
                       {
-                        icon: ShoppingBag,
-                        title: "100% Ownership Of Assets & Data",
-                        desc: "You keep complete ownership of your packaging files, store code, ad accounts, and customer analytics.",
+                        icon: CheckCircle2,
+                        title: "100% Ownership Of Workflows & Data",
+                        desc: "Your company retains complete ownership of every workflow, codebase, prompt, and business record.",
                       },
                     ].map((item, idx) => {
                       const Icon = item.icon;
@@ -125,15 +126,29 @@ export function AboutSection() {
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-[rgba(246,240,235,0.06)] flex items-center gap-4">
+                <div className="pt-6 border-t border-[rgba(246,240,235,0.06)] flex flex-wrap items-center gap-4">
                   <MagneticButton
                     href="/about"
                     variant="primary"
                     className="text-xs py-2.5 px-5"
                   >
-                    <span>Why Partner With ZNX Labs</span>
+                    <span>About ZNX Labs</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </MagneticButton>
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#d6acc1]">
+                    <Link
+                      href="/ai-automation-agency-gujarat"
+                      className="hover:underline"
+                    >
+                      Serving Gujarat →
+                    </Link>
+                    <Link
+                      href="/ai-automation-agency-ahmedabad"
+                      className="hover:underline"
+                    >
+                      Ahmedabad Team →
+                    </Link>
+                  </div>
                 </div>
               </div>
             </MotionReveal>
@@ -148,7 +163,7 @@ export function AboutSection() {
               <div className="relative w-full h-[420px] sm:h-[500px] lg:h-full min-h-[460px] lg:min-h-[580px] rounded-3xl overflow-hidden flex items-center justify-center group shadow-2xl shadow-[#492332]/20">
                 <Image
                   src="/mockups/about.png"
-                  alt="ZNX Labs — Your D2C Growth Partner Studio"
+                  alt="ZNX Labs — AI Automation Agency in India"
                   fill
                   className="object-cover object-center scale-100 lg:scale-[1.03] transition-transform duration-700 ease-out"
                   sizes="(max-width: 1024px) 100vw, 50vw"

@@ -1,209 +1,353 @@
-import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
-import { SITE_URL } from "@/lib/site";
+import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { MagneticButton } from "@/components/ui/MagneticButton";
+import { TrackedWhatsAppLink } from "@/components/ui/TrackedLinks";
 import {
-  CheckCircle2,
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  SITE_OG_IMAGE,
+  SITE_URL,
+} from "@/lib/site";
+import {
+  ArrowRight,
   ChevronRight,
-  Lock,
-  Palette,
-  TrendingUp,
+  Layers,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Target,
+  Workflow,
 } from "lucide-react";
 
+const PAGE_URL = `${SITE_URL}/about`;
+
 export const metadata: Metadata = {
-  title: "About ZNX Labs — Your D2C Growth Partner.",
+  title: "About ZNX Labs | Practical AI Automation Agency in India",
   description:
-    "Learn about ZNX Labs—your D2C growth partner unifying packaging & brand design, Custom & Shopify stores, AI customer care chatbots, AI UGC creatives, and Meta & Google ads.",
+    "Meet ZNX Labs, an AI automation and implementation agency helping Indian businesses replace repeated manual work with reliable WhatsApp bots, voice agents, and workflows.",
   alternates: {
-    canonical: `${SITE_URL}/about`,
+    canonical: PAGE_URL,
   },
   openGraph: {
-    title: "About ZNX Labs — Your D2C Growth Partner.",
+    title: "About ZNX Labs | Practical AI Automation Agency in India",
     description:
-      "A focused partner built exclusively for D2C brands, connecting design, storefronts, AI customer care, UGC creatives, and paid acquisition.",
-    url: `${SITE_URL}/about`,
+      "We help business owners and managers across India connect their everyday tools and automate repeated daily work without disrupting staff.",
+    url: PAGE_URL,
+    siteName: "ZNX Labs",
+    type: "website",
+    locale: "en_IN",
+    images: [
+      {
+        url: SITE_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "About ZNX Labs AI Automation Agency",
+      },
+    ],
   },
 };
 
+const values = [
+  {
+    icon: Target,
+    title: "Business Results First",
+    description:
+      "We start with the daily work slowing your staff down—missed enquiries, slow follow-ups, or manual Excel entry—not with unnecessary software.",
+  },
+  {
+    icon: Layers,
+    title: "Works With Current Tools",
+    description:
+      "You do not need to replace WhatsApp, Tally, Zoho, Google Sheets, or your existing CRM. We connect them so data flows cleanly.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Human Control Built In",
+    description:
+      "Price approvals, sensitive customer replies, and billing steps stay under manager review. Automation flags exceptions instead of guessing.",
+  },
+  {
+    icon: Workflow,
+    title: "Full Ownership & Training",
+    description:
+      "Everything runs under your company accounts. We train your team with plain-language guides so you are never locked into a vendor.",
+  },
+];
+
 export default function AboutPage() {
-  const values = [
-    {
-      title: "100% D2C Focused",
-      desc: "We don't dilute our team across enterprise ERPs or unrelated SaaS niches. Every process is tailored to consumer shopping psychology.",
-      icon: CheckCircle2,
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About Us",
+        item: PAGE_URL,
+      },
+    ],
+  };
+
+  const aboutPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "About ZNX Labs",
+    url: PAGE_URL,
+    description:
+      "Practical AI automation and workflow implementation for Indian businesses across manufacturing, real estate, healthcare, education, professional services, retail, and logistics.",
+    mainEntity: {
+      "@type": "Organization",
+      name: "ZNX Labs",
+      url: SITE_URL,
+      email: CONTACT_EMAIL,
+      telephone: CONTACT_PHONE,
+      areaServed: ["India", "Gujarat", "Ahmedabad"],
     },
-    {
-      title: "Brand + Performance Sync",
-      desc: "Elevated packaging and crisp visual design shouldn't compromise conversion speed—and performance creatives shouldn't cheapen your brand.",
-      icon: Palette,
-    },
-    {
-      title: "Full Asset Ownership",
-      desc: "You keep 100% of your packaging dielines, brand kits, storefront codebases, ad creatives, and Meta/Google historical data.",
-      icon: Lock,
-    },
-    {
-      title: "Revenue-First Accountability",
-      desc: "We optimize around real unit economics: storefront conversion rate, AOV, support deflection, CPA, and blended store MER.",
-      icon: TrendingUp,
-    },
-  ];
+  };
 
   return (
-    <div className="relative flex flex-col min-h-screen bg-[#090708] text-[#F6F0EB]">
-      <Navbar />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageJsonLd) }}
+      />
 
-      <main className="flex-1 pb-24 lg:pb-32">
-        {/* Hero */}
-        <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
-          <BrandHeroBackground />
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav
-              aria-label="Breadcrumb"
-              className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]"
-            >
-              <Link href="/" className="hover:text-[#F6F0EB] transition-colors">
-                Home
-              </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-              <span className="text-[#F6F0EB] font-medium" aria-current="page">
-                About ZNX Labs
-              </span>
-            </nav>
+      <div className="relative flex flex-col min-h-screen bg-[#090708] text-[#F6F0EB]">
+        <Navbar />
 
-            <div className="max-w-4xl space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
-                <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-                  Your D2C Growth Partner
-                </span>
+        <main className="flex-1 pb-24 lg:pb-32">
+          {/* Hero Section */}
+          <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
+            <BrandHeroBackground />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <nav
+                aria-label="Breadcrumb"
+                className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]"
+              >
+                <Link href="/" className="hover:text-[#F6F0EB] transition-colors">
+                  Home
+                </Link>
+                <ChevronRight className="w-3.5 h-3.5 text-[#7D7478]" />
+                <span className="text-[#F6F0EB]">About Us</span>
+              </nav>
+
+              <div className="max-w-4xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#110D0F] border border-[#492332]/40 text-xs font-mono text-[#d6acc1] mb-6">
+                  <span>About ZNX Labs</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#71334B]" />
+                  <span>AI Automation &amp; Implementation</span>
+                </div>
+
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.1]">
+                  Practical{" "}
+                  <span className="font-serif-accent italic font-normal text-[#d6acc1]">
+                    AI Automation
+                  </span>{" "}
+                  Built for Everyday Indian Businesses.
+                </h1>
+
+                <p className="text-lg sm:text-xl text-[#B8ADB2] leading-relaxed max-w-3xl mb-10">
+                  Most businesses do not need another complicated dashboard. They need enquiry messages answered on time, quotes followed up automatically, bills entered without typing errors, and clean daily updates for managers.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4">
+                  <MagneticButton href="/contact" variant="primary" className="gap-2">
+                    Book a Free Automation Audit
+                    <ArrowRight className="w-4 h-4" />
+                  </MagneticButton>
+                  <TrackedWhatsAppLink
+                    placement="about_hero"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-semibold text-[#F6F0EB] bg-[#110D0F] border border-[rgba(246,240,235,0.16)] hover:border-[#71334B] transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#d6acc1]" />
+                    <span>Chat on WhatsApp</span>
+                  </TrackedWhatsAppLink>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Company Story & Local Context */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-6 space-y-6">
+                <h2 className="text-3xl font-bold text-white tracking-tight">
+                  Why we focus on execution over hype
+                </h2>
+                <p className="text-[#B8ADB2] text-base sm:text-lg leading-relaxed">
+                  Skilled staff across Indian factories, clinics, real estate offices, coaching institutes, and trading firms spend hours copying messages from WhatsApp into Excel, chasing leads over phone calls, and typing purchase invoices into accounting software.
+                </p>
+                <p className="text-[#B8ADB2] text-base sm:text-lg leading-relaxed">
+                  We built ZNX Labs to automate that repeated work step by step. Whether you run a single-city operation or teams across several branches, we inspect how work moves today, build reliable connections between your existing apps, and stay accountable until your staff uses the system comfortably.
+                </p>
+                <div className="pt-2 flex flex-wrap gap-3">
+                  <Link
+                    href="/services"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#d6acc1] hover:underline"
+                  >
+                    <span>Explore all 8 automation services</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <span className="text-[#7D7478]">•</span>
+                  <Link
+                    href="/how-we-work"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#d6acc1] hover:underline"
+                  >
+                    <span>See how our 4-step process works</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F6F0EB] leading-[1.08]">
-                Built exclusively to launch and scale{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F6F0EB] to-[#d6acc1]">
-                  ambitious D2C brands.
-                </span>
-              </h1>
-
-              <p className="text-lg sm:text-xl text-[#B8ADB2] font-normal leading-relaxed">
-                ZNX Labs unites Branding &amp; Packaging Design, Custom &amp; Shopify E-Commerce Storefronts, AI Customer Care Chatbots, AI Image &amp; Video UGC Ad Creatives, and Meta &amp; Google Performance Marketing under one accountable roof.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Narrative Section */}
-        <section className="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-7 space-y-6 text-sm text-[#B8ADB2] leading-relaxed">
-              <h2 className="text-2xl font-bold text-[#F6F0EB] tracking-tight">
-                Why D2C founders get stuck managing four disconnected vendors.
-              </h2>
-              <p>
-                Most consumer brands hire one agency for packaging and branding, a separate freelancer for their Shopify theme, another contractor for UGC video ads, and a standalone media buyer for Meta and Google campaigns.
-              </p>
-              <p>
-                When ROAS drops, the media buyer blames the product page, the web developer blames low-converting ad angles, and the packaging fails to photograph well on social feeds. The founder ends up spending half their week coordinating handoffs between vendors who don&apos;t share ownership of the outcome.
-              </p>
-              <p>
-                We built ZNX Labs as a cohesive D2C Growth Partner. Our design, storefront, AI automation, creative production, and paid acquisition teams collaborate directly—meaning winning ad hooks show up cleanly on your product pages, your AI chatbot lowers checkout drop-off, and your packaging stands out both in scroll and at unboxing.
-              </p>
-            </div>
-
-            {/* Brand Positioning Box */}
-            <div className="lg:col-span-5 rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.1)] p-8 space-y-5">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#71334B] font-bold block">
-                Five Focused Pillars
-              </span>
-              <h3 className="text-xl font-bold text-[#F6F0EB]">
-                What We Execute In-House
-              </h3>
-
-              <ul className="space-y-3 text-xs text-[#B8ADB2]">
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span>
-                    <strong>Branding &amp; Graphic Design:</strong> Packaging dielines, product renders, brand identity &amp; PDP graphics.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span>
-                    <strong>Custom &amp; Shopify Storefronts:</strong> Mobile-fast e-commerce builds engineered for bundles and AOV.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span>
-                    <strong>AI Customer Care Chatbot:</strong> 24/7 product Q&amp;A and live order status lookup integrated with your store.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span>
-                    <strong>AI Image &amp; Video UGC Creatives:</strong> Scroll-stopping visual scenes, UGC ads, and direct-response video editing.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#71334B] mt-1.5 shrink-0" />
-                  <span>
-                    <strong>Performance Marketing:</strong> Meta Ads &amp; Google Ads managed around net contribution margin.
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Core Values */}
-        <section className="mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-              Operating Principles
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#F6F0EB] mt-2">
-              The standards we bring to every consumer brand.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((v, i) => {
-              const Icon = v.icon;
-              return (
-                <div
-                  key={i}
-                  className="p-7 rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] space-y-3"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(246,240,235,0.04)] border border-[rgba(246,240,235,0.08)] flex items-center justify-center text-[#F6F0EB]">
-                    <Icon className="w-5 h-5 text-[#71334B]" />
-                  </div>
-                  <h3 className="text-base font-bold text-[#F6F0EB] pt-1">
-                    {v.title}
+              <div className="lg:col-span-6 space-y-6">
+                <div className="p-8 sm:p-10 rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-40 h-40 bg-[#492332]/20 rounded-full blur-3xl pointer-events-none" />
+                  <h3 className="text-xl font-bold text-white mb-4">
+                    What Changes When Repeated Work Runs Automatically
                   </h3>
-                  <p className="text-xs text-[#B8ADB2] leading-relaxed">
-                    {v.desc}
-                  </p>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3 text-sm sm:text-base text-[#B8ADB2]">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#d6acc1] shrink-0" />
+                      <span>
+                        <strong className="text-white">Faster customer replies:</strong>{" "}
+                        WhatsApp messages and missed calls get answered politely in English, Hindi, or regional languages within seconds.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm sm:text-base text-[#B8ADB2]">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#d6acc1] shrink-0" />
+                      <span>
+                        <strong className="text-white">Consistent follow-up:</strong>{" "}
+                        Sales reminders, quotations, and payment alerts happen on schedule even during busy peak weeks.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm sm:text-base text-[#B8ADB2]">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#d6acc1] shrink-0" />
+                      <span>
+                        <strong className="text-white">Cleaner records:</strong>{" "}
+                        Bills, leads, and shipment updates reach Google Sheets, Tally, or your ERP without copy-paste mistakes.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm sm:text-base text-[#B8ADB2]">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#d6acc1] shrink-0" />
+                      <span>
+                        <strong className="text-white">Calm manager visibility:</strong>{" "}
+                        See daily enquiry counts, pending follow-ups, and team queues in one summary instead of chasing status updates.
+                      </span>
+                    </li>
+                  </ul>
                 </div>
-              );
-            })}
-          </div>
-        </section>
 
-        {/* Interactive Conversion CTA */}
-        <FinalCTA
-          title="Ready to partner with a team focused on"
-          highlightedText="D2C growth bottlenecks?"
-          subtitle="Tell us what stage your brand is in and what you need built or scaled first."
-          defaultService="Full D2C Growth Partnership"
-        />
-      </main>
+                {/* Regional Presence Card */}
+                <div className="p-6 rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.1)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-[#d6acc1] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-sm font-semibold text-white">
+                        Serving India remotely &amp; on-site across Gujarat
+                      </p>
+                      <p className="text-xs text-[#B8ADB2] mt-1">
+                        Dedicated regional guides for teams in Ahmedabad and Gujarat industrial hubs.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 shrink-0">
+                    <Link
+                      href="/ai-automation-agency-ahmedabad"
+                      className="px-3 py-1.5 rounded-full text-xs font-mono text-[#F6F0EB] bg-[#191316] border border-[rgba(246,240,235,0.14)] hover:border-[#71334B] transition-colors"
+                    >
+                      Ahmedabad
+                    </Link>
+                    <Link
+                      href="/ai-automation-agency-gujarat"
+                      className="px-3 py-1.5 rounded-full text-xs font-mono text-[#F6F0EB] bg-[#191316] border border-[rgba(246,240,235,0.14)] hover:border-[#71334B] transition-colors"
+                    >
+                      Gujarat
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
 
-      <Footer />
-    </div>
+          {/* How We Think */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div className="max-w-2xl mb-12">
+              <h2 className="text-3xl font-bold text-white tracking-tight mb-4">
+                How We Work With Business Owners
+              </h2>
+              <p className="text-[#B8ADB2]">
+                Four simple rules keep every automation project practical, safe, and easy for your team to trust.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {values.map((v) => {
+                const Icon = v.icon;
+                return (
+                  <SpotlightCard key={v.title} className="p-8 h-full">
+                    <div className="w-10 h-10 rounded-xl bg-[#492332]/30 border border-[#71334B]/40 flex items-center justify-center text-[#d6acc1] mb-6">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-lg font-bold text-white mb-3">
+                      {v.title}
+                    </h3>
+                    <p className="text-sm text-[#B8ADB2] leading-relaxed">
+                      {v.description}
+                    </p>
+                  </SpotlightCard>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Internal Navigation Strip */}
+          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+            <div className="rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.12)] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-2xl">
+                <h2 className="text-xl sm:text-2xl font-bold text-white">
+                  Not sure where automation can save the most hours first?
+                </h2>
+                <p className="text-sm text-[#B8ADB2] leading-relaxed">
+                  Book a 15-minute Free Automation Audit. We will review your current WhatsApp, calling, lead follow-up, and document entry tasks and give you an honest priority plan.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <Link
+                  href="/services/ai-consulting-automation-audit"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-[#492332] border border-[#71334B] hover:bg-[#5c2c3f] transition-colors"
+                >
+                  <span>About the Free Audit</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  href="/#industries"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider text-[#F6F0EB] bg-[#191316] border border-[rgba(246,240,235,0.15)] hover:border-[#71334B] transition-colors"
+                >
+                  <span>Industries We Help</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <FinalCTA />
+        <Footer />
+      </div>
+    </>
   );
 }

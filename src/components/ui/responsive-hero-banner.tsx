@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, MessageCircle, CheckCircle2 } from "lucide-react";
 import { motion } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -39,6 +39,8 @@ export interface ResponsiveHeroBannerProps {
   primaryButtonHref?: string;
   secondaryButtonText?: string;
   secondaryButtonHref?: string;
+  secondaryButtonExternal?: boolean;
+  onSecondaryClick?: () => void;
   trustPoints?: string[];
   partnersTitle?: string;
   partners?: Partner[];
@@ -126,32 +128,31 @@ export function ResponsiveHeroBanner({
   logoUrl = "/brand/logo.svg",
   navLinks = [
     { label: "Services", href: "/services" },
-    { label: "D2C Niches", href: "/#niches" },
-    { label: "How We Work", href: "/how-we-work" },
+    { label: "Industries", href: "/#industries" },
+    { label: "Gujarat", href: "/ai-automation-agency-gujarat" },
+    { label: "Ahmedabad", href: "/ai-automation-agency-ahmedabad" },
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
   ],
-  ctaButtonText = "Grow Your Brand",
+  ctaButtonText = "Book Free Audit",
   ctaButtonHref = "/contact",
   badgeLabel = "",
-  badgeText = "Your D2C Growth Partner.",
-  title = "We design, build & scale high-converting D2C",
-  titleHighlight = "brands.",
+  badgeText = "AI Automation Agency in India",
+  title = "We automate the repeated work in your business, so your team can focus on customers and",
+  titleHighlight = "growth.",
   titleLine2,
-  styledWord = "brands",
+  styledWord = "growth",
   styledWordFont = "lobster",
   styledWordColor = "#d6acc1",
-  description = "From product & packaging design and custom or Shopify storefronts to 24/7 AI customer care chatbots, AI UGC ad creatives, and profitable Meta & Google ads — engineered under one roof for consumer brands.",
-  primaryButtonText = "Scale Your Brand",
+  description = "We help Indian businesses automate WhatsApp inquiries, phone follow-ups, data entry, and internal workflows—connecting cleanly with the tools you already use.",
+  primaryButtonText = "Book a Free Automation Audit",
   primaryButtonHref = "/contact",
-  secondaryButtonText = "Explore Our Services",
-  secondaryButtonHref = "#services",
-  trustPoints = [
-    "Branding, Packaging & Storefronts",
-    "AI Customer Care & UGC Video",
-    "Meta Ads & Google Ads Scaling",
-  ],
-  partnersTitle = "Trusted by ambitious consumer & D2C brands",
+  secondaryButtonText = "Chat on WhatsApp",
+  secondaryButtonHref = "/contact",
+  secondaryButtonExternal = false,
+  onSecondaryClick,
+  trustPoints = [],
+  partnersTitle = "",
   partners = [],
   showHeader = false,
 }: ResponsiveHeroBannerProps) {
@@ -161,18 +162,17 @@ export function ResponsiveHeroBanner({
     <section className="w-full isolate min-h-[92vh] lg:min-h-screen overflow-hidden relative flex flex-col justify-between pt-28 pb-16 lg:pt-36 lg:pb-20 bg-[#090708]">
       {/* Background Pattern: Exact 21st.dev Radial Gradient with ZNX Brand Color */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div 
-          className="absolute inset-0 -z-10 h-full w-full [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#71334B_100%)]" 
+        <div
+          className="absolute inset-0 -z-10 h-full w-full [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#71334B_100%)]"
           aria-hidden="true"
         />
-        {/* Subtle background grid lines (opacity boosted +20% more) */}
-        <div 
-          className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,rgba(246,240,235,0.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(246,240,235,0.055)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_80%_65%_at_50%_35%,#000_40%,transparent_100%)]" 
-          aria-hidden="true" 
+        <div
+          className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_right,rgba(246,240,235,0.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(246,240,235,0.055)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_80%_65%_at_50%_35%,#000_40%,transparent_100%)]"
+          aria-hidden="true"
         />
       </div>
 
-      {/* Optional Top Floating Header (if rendered standalone) */}
+      {/* Optional Top Floating Header */}
       {showHeader && (
         <header className="z-20 relative w-full mb-8">
           <div className="max-w-7xl mx-auto px-6">
@@ -243,7 +243,6 @@ export function ResponsiveHeroBanner({
       <div className="z-10 relative flex-1 flex flex-col justify-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="mx-auto max-w-4xl text-center">
-            
             {/* 1. Staggered Animated Badge */}
             {(badgeLabel || badgeText) && (
               <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-[rgba(246,240,235,0.04)] px-3.5 py-1.5 ring-1 ring-[rgba(246,240,235,0.12)] backdrop-blur-md animate-fade-slide-in-1">
@@ -266,24 +265,37 @@ export function ResponsiveHeroBanner({
               </div>
             )}
 
-            {/* 2. Main Title (H1 for SEO & AEO) with Animated Reveal */}
-            <h1 className="sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] text-4xl font-extrabold text-[#F6F0EB] tracking-tight font-display animate-fade-slide-in-2">
+            {/* 2. Main Title (H1 for SEO) */}
+            <h1 className="sm:text-5xl md:text-6xl lg:text-6xl leading-[1.1] text-3xl sm:text-4xl font-extrabold text-[#F6F0EB] tracking-tight font-display animate-fade-slide-in-2">
               {renderTextWithStyledWord(title, styledWord, styledWordFont, styledWordColor)}{" "}
-              {titleHighlight && renderTextWithStyledWord(titleHighlight, styledWord, styledWordFont, styledWordColor)}
+              {titleHighlight &&
+                renderTextWithStyledWord(
+                  titleHighlight,
+                  styledWord,
+                  styledWordFont,
+                  styledWordColor
+                )}
               {titleLine2 && (
                 <>
                   <br className="hidden sm:block" />
-                  <span>{renderTextWithStyledWord(titleLine2, styledWord, styledWordFont, styledWordColor)}</span>
+                  <span>
+                    {renderTextWithStyledWord(
+                      titleLine2,
+                      styledWord,
+                      styledWordFont,
+                      styledWordColor
+                    )}
+                  </span>
                 </>
               )}
             </h1>
 
-            {/* 3. Description (Semantic AEO Text) with Animated Reveal */}
+            {/* 3. Plain-Language Description */}
             <p className="sm:text-lg md:text-xl animate-fade-slide-in-3 text-base text-[#B8ADB2] max-w-2xl mt-6 mx-auto leading-relaxed font-normal">
               {description}
             </p>
 
-            {/* 4. Action Buttons with Animated Reveal and Shiny Sweep Effect */}
+            {/* 4. Action Buttons */}
             <div className="flex flex-col sm:flex-row sm:gap-4 mt-8 sm:mt-10 gap-3.5 items-center justify-center animate-fade-slide-in-4 w-full sm:w-auto">
               <MagneticButton
                 href={primaryButtonHref}
@@ -296,15 +308,17 @@ export function ResponsiveHeroBanner({
 
               <MagneticButton
                 href={secondaryButtonHref}
+                external={secondaryButtonExternal}
+                onClick={onSecondaryClick}
                 variant="secondary"
                 className="w-full sm:w-auto py-3.5 px-7 text-sm font-medium rounded-full"
               >
+                <MessageCircle className="w-4 h-4 text-[#d6acc1]" />
                 <span>{secondaryButtonText}</span>
-                <ChevronRight className="w-4 h-4 ml-1 text-[#B8ADB2]" />
               </MagneticButton>
             </div>
 
-            {/* 5. Trust Signals & Guardrails (Crucial for Client Confidence & AEO) */}
+            {/* 5. Trust Signals */}
             {trustPoints && trustPoints.length > 0 && (
               <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-5 sm:gap-8 text-xs text-[#B8ADB2] animate-fade-slide-in-4">
                 {trustPoints.map((point, index) => (
@@ -313,21 +327,15 @@ export function ResponsiveHeroBanner({
                       <CheckCircle2 className="w-4 h-4 text-[#d6acc1] shrink-0" />
                       <span>{point}</span>
                     </div>
-                    {index < trustPoints.length - 1 && (
-                      <span className="hidden sm:inline text-neutral-700 " aria-hidden="true">
-                        
-                      </span>
-                    )}
                   </React.Fragment>
                 ))}
               </div>
             )}
-
           </div>
         </div>
       </div>
 
-      {/* 6. Bottom Client Partners / Social Proof Strip (Integrated from 21st.dev) */}
+      {/* Optional Bottom Client Partners */}
       {partners && partners.length > 0 && (
         <div className="z-10 relative mx-auto mt-14 sm:mt-18 max-w-6xl w-full px-4 sm:px-6">
           <div className="pt-6 border-t border-[rgba(246,240,235,0.07)]">

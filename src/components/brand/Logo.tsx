@@ -1,4 +1,5 @@
 import React from "react";
+import { SITE_TAGLINE } from "@/lib/site";
 
 interface LogoProps extends React.SVGProps<SVGSVGElement> {
   className?: string;
@@ -50,7 +51,7 @@ export function Logo({
       </svg>
       {includeTagline && (
         <span className="text-[10px] tracking-[0.25em] font-medium uppercase text-[#B8ADB2] pl-1 font-mono">
-          Your D2C Growth Partner
+          {SITE_TAGLINE}
         </span>
       )}
     </div>

@@ -4,15 +4,18 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { BrandHeroBackground } from "@/components/ui/BrandHeroBackground";
+import { TrackedWhatsAppLink } from "@/components/ui/TrackedLinks";
 import { ServiceItem } from "@/data/site-content";
-import { SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE, SITE_URL } from "@/lib/site";
 import {
   ArrowRight,
   CheckCircle2,
   ChevronRight,
-  Lock,
-  ShieldCheck,
-  TrendingUp,
+  Clock,
+  HelpCircle,
+  MapPin,
+  MessageCircle,
+  Wrench,
 } from "lucide-react";
 
 interface ServiceDetailProps {
@@ -26,38 +29,68 @@ export function ServiceDetailTemplate({
   categoryLabel,
   categoryHref,
 }: ServiceDetailProps) {
-  const jsonLd = {
+  const serviceUrl = `${SITE_URL}/services/${service.slug}`;
+
+  const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.title,
+    url: serviceUrl,
+    description: service.heroDescription,
+    areaServed: ["India", "Gujarat", "Ahmedabad"],
     provider: {
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       name: "ZNX Labs",
       url: SITE_URL,
+      email: CONTACT_EMAIL,
+      telephone: CONTACT_PHONE,
     },
-    description: service.heroDescription,
-    offers: {
-      "@type": "Offer",
-      description: service.ordinaryLanguageExplanation,
-    },
+  };
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: categoryLabel,
+        item: `${SITE_URL}${categoryHref}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: service.title,
+        item: serviceUrl,
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className="relative flex flex-col min-h-screen bg-[#090708] text-[#F6F0EB]">
         <Navbar />
 
         <main className="flex-1 pb-24 lg:pb-32">
-          {/* Section 1: Hero & Breadcrumb */}
+          {/* Hero & Breadcrumb */}
           <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-[rgba(246,240,235,0.08)] overflow-hidden">
             <BrandHeroBackground />
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              {/* Breadcrumb Navigation */}
               <nav
                 aria-label="Breadcrumb"
                 className="mb-6 flex items-center gap-2 text-xs text-[#B8ADB2]"
@@ -100,91 +133,97 @@ export function ServiceDetailTemplate({
 
                 <div className="pt-2 flex flex-col sm:flex-row items-center gap-4">
                   <Link
-                    href="/contact"
+                    href={`/contact?service=${encodeURIComponent(service.title)}`}
                     className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-semibold text-[#F6F0EB] bg-[#492332] hover:bg-[#5f2d40] active:bg-[#381a26] border border-[#71334B]/60 rounded-xl shadow-lg transition-all"
                   >
-                    <span>Discuss Your D2C Brand</span>
+                    <span>Book a Free Automation Audit</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
 
-                  <a
-                    href="#how-it-works"
+                  <TrackedWhatsAppLink
+                    placement={`service_${service.slug}`}
                     className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-medium text-[#F6F0EB] hover:text-white bg-[rgba(246,240,235,0.04)] hover:bg-[rgba(246,240,235,0.08)] border border-[rgba(246,240,235,0.1)] rounded-xl transition-all"
                   >
-                    <span>See How We Deliver</span>
-                  </a>
+                    <MessageCircle className="w-4 h-4 text-[#d6acc1]" />
+                    <span>Chat on WhatsApp</span>
+                  </TrackedWhatsAppLink>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Section 2: Brand Challenge & Plain-Language Approach */}
+          {/* 1. Problem & 2. What We Build */}
           <section className="mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               <div className="lg:col-span-6 rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.1)] p-8 sm:p-10 flex flex-col justify-between">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#B8ADB2] font-semibold block mb-2">
-                    Where Brands Lose Momentum
+                    The Problem
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight mb-4">
-                    The Growth Friction We Solve
+                    Where Your Team Loses Time Today
                   </h2>
-                  <p className="text-sm text-[#B8ADB2] leading-relaxed">
-                    {service.businessProblem}
+                  <p className="text-sm sm:text-base text-[#B8ADB2] leading-relaxed">
+                    {service.problem}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[rgba(246,240,235,0.06)] text-[11px] font-mono text-[#71334B]">
-                  Solved through unified D2C execution
+                <div className="mt-6 pt-4 border-t border-[rgba(246,240,235,0.06)] text-[11px] font-mono text-[#d6acc1]">
+                  Plain business problem, solved cleanly
                 </div>
               </div>
 
               <div className="lg:col-span-6 rounded-3xl bg-[#191316] border border-[#71334B]/40 p-8 sm:p-10 flex flex-col justify-between shadow-xl">
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#d6acc1] font-semibold block mb-2">
-                    In Plain Language
+                    What We Build
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight mb-4">
-                    How This Service Scales Your Brand
+                    How We Automate It Around Your Team
                   </h2>
-                  <p className="text-sm text-[#F6F0EB] leading-relaxed">
-                    {service.ordinaryLanguageExplanation}
+                  <p className="text-sm sm:text-base text-[#F6F0EB] leading-relaxed">
+                    {service.whatWeBuild}
                   </p>
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-[rgba(246,240,235,0.06)] flex items-center gap-2 text-xs text-[#d6acc1] font-medium">
                   <CheckCircle2 className="w-4 h-4 text-[#71334B] shrink-0" />
-                  <span>Tied directly to conversion rate, AOV, and blended ROAS</span>
+                  <span>Built around the tools and staff processes you already use</span>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Section 3: What We Deliver */}
+          {/* 3. Three Example Use Cases */}
           <section className="mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
               <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-                Deliverables &amp; Capabilities
+                Real Business Scenarios
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#F6F0EB] tracking-tight mt-2">
-                Core scope included for D2C brands.
+                Three example use cases.
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {service.useCases.map((uc, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] hover:border-[rgba(246,240,235,0.2)] hover:bg-[#191316] transition-all flex flex-col justify-between"
+                  className="p-7 rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] hover:border-[rgba(246,240,235,0.2)] hover:bg-[#191316] transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <span className="font-mono text-xs text-[#71334B] font-semibold block mb-3">
-                      Focus 0{idx + 1}
-                    </span>
-                    <h3 className="text-base font-bold text-[#F6F0EB] mb-2 leading-snug">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="font-mono text-xs text-[#d6acc1] font-semibold">
+                        Use Case 0{idx + 1}
+                      </span>
+                      <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#492332]/40 border border-[#71334B]/40 text-[#d6acc1]">
+                        {uc.industry}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-bold text-[#F6F0EB] mb-2.5 leading-snug">
                       {uc.title}
                     </h3>
-                    <p className="text-xs text-[#B8ADB2] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#B8ADB2] leading-relaxed">
                       {uc.description}
                     </p>
                   </div>
@@ -193,23 +232,23 @@ export function ServiceDetailTemplate({
             </div>
           </section>
 
-          {/* Section 4: How It Works Flow */}
+          {/* 4. Tools Connected + 5. Steps + 6. Expected Timeline */}
           <section
             id="how-it-works"
             className="mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
           >
-            <div className="rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.1)] p-8 sm:p-12">
-              <div className="max-w-2xl mb-10">
+            <div className="rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.1)] p-8 sm:p-12 space-y-10">
+              <div className="max-w-2xl">
                 <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
-                  Execution Workflow
+                  How We Implement It
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#F6F0EB] tracking-tight mt-2">
-                  How we take this from brief to live growth.
+                  Simple rollout steps from audit to daily use.
                 </h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {service.howItWorks.map((st) => (
+                {service.steps.map((st) => (
                   <div
                     key={st.step}
                     className="p-5 rounded-2xl bg-[#090708] border border-[rgba(246,240,235,0.06)] space-y-2"
@@ -227,125 +266,84 @@ export function ServiceDetailTemplate({
                 ))}
               </div>
 
-              <div className="mt-8 pt-8 border-t border-[rgba(246,240,235,0.08)]">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#B8ADB2] block mb-3 font-semibold">
-                  Platforms, Tools &amp; Formats Supported:
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {service.integrationsAndCapabilities.map((cap, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 rounded-lg text-xs font-mono text-[#F6F0EB] bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)]"
-                    >
-                      {cap}
-                    </span>
-                  ))}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-8 border-t border-[rgba(246,240,235,0.08)]">
+                {/* Tools It Connects With */}
+                <div className="lg:col-span-7 space-y-3">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#B8ADB2] flex items-center gap-2 font-semibold">
+                    <Wrench className="w-3.5 h-3.5 text-[#d6acc1]" />
+                    <span>Tools It Connects With:</span>
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {service.toolsConnected.map((tool, i) => (
+                      <span
+                        key={i}
+                        className="px-3 py-1.5 rounded-lg text-xs font-mono text-[#F6F0EB] bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.1)]"
+                      >
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Expected Timeline */}
+                <div className="lg:col-span-5 rounded-2xl bg-[#191316] border border-[#71334B]/40 p-5 space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#d6acc1] font-semibold">
+                    <Clock className="w-3.5 h-3.5 text-[#d6acc1]" />
+                    <span>Expected Timeline</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#B8ADB2] leading-relaxed">
+                    {service.expectedTimeline}
+                  </p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Section 5: D2C Standards & Engagement Lifecycle */}
+          {/* 7. FAQ Section */}
           <section className="mt-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-6 rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.1)] p-8 sm:p-10 space-y-6">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#d6acc1] font-semibold block mb-2">
-                    Partner Standards
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight">
-                    Why D2C Brands Work With ZNX Labs
+            <div className="max-w-2xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(246,240,235,0.1)] bg-[rgba(246,240,235,0.02)] mb-3">
+                <HelpCircle className="w-3.5 h-3.5 text-[#d6acc1]" />
+                <span className="text-[11px] font-mono tracking-widest text-[#B8ADB2] uppercase">
+                  Common Questions
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#F6F0EB] tracking-tight">
+                Frequently asked questions about {service.shortTitle}.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {service.faqs.map((faq, idx) => (
+                <div
+                  key={idx}
+                  className="p-6 sm:p-7 rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] space-y-2.5"
+                >
+                  <h3 className="text-base font-bold text-[#F6F0EB] leading-snug">
+                    {faq.question}
                   </h3>
-                  <p className="mt-3 text-xs sm:text-sm text-[#B8ADB2] leading-relaxed">
-                    Every deliverable is designed alongside your store conversion funnel, creative testing cadence, and acquisition economics.
+                  <p className="text-xs sm:text-sm text-[#B8ADB2] leading-relaxed">
+                    {faq.answer}
                   </p>
                 </div>
-
-                <div className="space-y-4 pt-2">
-                  <div className="p-4 rounded-xl bg-[rgba(246,240,235,0.02)] border border-[rgba(246,240,235,0.06)] flex items-start gap-3">
-                    <Lock className="w-4 h-4 text-[#71334B] shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="text-sm font-bold text-[#F6F0EB]">
-                        100% Ownership of Code, Files &amp; Ad Accounts
-                      </h4>
-                      <p className="text-xs text-[#B8ADB2] mt-0.5 leading-relaxed">
-                        You retain complete ownership of design source files, packaging dielines, store repositories, and Meta/Google ad history.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[rgba(246,240,235,0.02)] border border-[rgba(246,240,235,0.06)] flex items-start gap-3">
-                    <TrendingUp className="w-4 h-4 text-[#71334B] shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="text-sm font-bold text-[#F6F0EB]">
-                        Built Around Conversion &amp; MER
-                      </h4>
-                      <p className="text-xs text-[#B8ADB2] mt-0.5 leading-relaxed">
-                        Decisions are anchored to page speed, cart AOV, ticket deflection, and contribution margin—not vanity metrics.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[rgba(246,240,235,0.02)] border border-[rgba(246,240,235,0.06)] flex items-start gap-3">
-                    <ShieldCheck className="w-4 h-4 text-[#71334B] shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="text-sm font-bold text-[#F6F0EB]">
-                        Cross-Channel Alignment
-                      </h4>
-                      <p className="text-xs text-[#B8ADB2] mt-0.5 leading-relaxed">
-                        Your brand identity, Shopify/custom site, UGC ads, and AI support all reinforce the same winning angle.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 rounded-3xl bg-[#191316] border border-[#71334B]/40 p-8 sm:p-10 space-y-6 shadow-xl">
-                <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#d6acc1] font-semibold block mb-2">
-                    Structured Rollout
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight">
-                    What Working Together Looks Like
-                  </h3>
-                  <p className="mt-3 text-xs sm:text-sm text-[#B8ADB2] leading-relaxed">
-                    A clear, milestone-driven sprint path from onboarding to measurable D2C execution.
-                  </p>
-                </div>
-
-                <ul className="space-y-4 pt-2">
-                  {service.engagementProcess.map((step, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 p-3.5 rounded-xl bg-[#110D0F] border border-[rgba(246,240,235,0.06)]"
-                    >
-                      <span className="w-6 h-6 rounded-lg bg-[#492332] text-[#F6F0EB] flex items-center justify-center font-mono text-xs shrink-0 font-bold border border-[#71334B]">
-                        {idx + 1}
-                      </span>
-                      <span className="text-xs sm:text-sm text-[#F6F0EB] leading-relaxed pt-0.5">
-                        {step}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              ))}
             </div>
           </section>
 
-          {/* Section 6: Final Conversion CTA */}
+          {/* 8. Main CTA Form */}
           <FinalCTA
-            title="Ready to scale your brand with"
-            highlightedText="fewer bottlenecks?"
-            subtitle={`Tell us about your D2C goals for ${service.shortTitle.toLowerCase()}. Our specialists will review your current brand presence and map out clear next steps.`}
-            defaultService={service.shortTitle}
+            title="Ready to automate"
+            highlightedText="repeated work?"
+            subtitle={`Book a free automation audit for ${service.title}. We will review your current process and give you honest recommendations.`}
+            defaultService={service.title}
           />
 
-          {/* Related Services */}
-          {service.relatedServices && service.relatedServices.length > 0 && (
-            <section className="mt-8 max-w-5xl mx-auto px-4 text-center">
-              <div className="rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] p-6 sm:p-8">
+          {/* Related Services, Industries & Locations Internal Links */}
+          <section className="mt-8 max-w-6xl mx-auto px-4 space-y-4">
+            {service.relatedServices && service.relatedServices.length > 0 && (
+              <div className="rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] p-6 sm:p-8 text-center">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#B8ADB2] block mb-4 font-semibold">
-                  Pair With Complementary D2C Services:
+                  Related Automation Services:
                 </span>
                 <div className="flex flex-wrap justify-center gap-3">
                   {service.relatedServices.map((rel, i) => (
@@ -357,10 +355,40 @@ export function ServiceDetailTemplate({
                       {rel.title} →
                     </Link>
                   ))}
+                  <Link
+                    href="/#industries"
+                    className="px-4 py-2 rounded-xl text-xs font-medium text-[#d6acc1] bg-[rgba(246,240,235,0.03)] hover:bg-[#191316] border border-[rgba(246,240,235,0.1)] transition-colors"
+                  >
+                    See All Industries We Serve →
+                  </Link>
                 </div>
               </div>
-            </section>
-          )}
+            )}
+
+            <div className="rounded-2xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+              <div className="flex items-center gap-2 text-[#B8ADB2]">
+                <MapPin className="w-4 h-4 text-[#d6acc1] shrink-0" />
+                <span>
+                  Looking for local implementation support in Gujarat or Ahmedabad?
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-3 font-mono">
+                <Link
+                  href="/ai-automation-agency-gujarat"
+                  className="text-[#d6acc1] hover:underline"
+                >
+                  AI Automation Agency in Gujarat →
+                </Link>
+                <span className="text-neutral-600">•</span>
+                <Link
+                  href="/ai-automation-agency-ahmedabad"
+                  className="text-[#d6acc1] hover:underline"
+                >
+                  AI Automation Agency in Ahmedabad →
+                </Link>
+              </div>
+            </div>
+          </section>
         </main>
 
         <Footer />

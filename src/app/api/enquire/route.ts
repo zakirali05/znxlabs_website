@@ -101,7 +101,7 @@ function buildEnquiryHtml(record: EnquiryRecord): string {
       <div style="max-width: 620px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e7e0dc; border-radius: 14px; overflow: hidden;">
         <div style="background-color: #492332; padding: 22px 24px; color: #f6f0eb;">
           <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; margin-bottom: 6px;">
-            ZNX Labs &bull; New Website Enquiry
+            ZNX Labs &bull; New Automation Audit Request
           </div>
           <h1 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 700;">
             ${escapeHtml(record.fullName)} &mdash; ${escapeHtml(record.projectType)}
@@ -237,7 +237,7 @@ export async function POST(request: NextRequest) {
       from: fromEmail,
       to: toEmail,
       replyTo: record.email,
-      subject: `New D2C Enquiry: ${record.fullName} (${record.company}) [${referenceId}]`,
+      subject: `New Automation Audit Enquiry: ${record.fullName} (${record.company}) [${referenceId}]`,
       html: buildEnquiryHtml(record),
       text: buildEnquiryText(record),
     });
@@ -301,7 +301,7 @@ export async function POST(request: NextRequest) {
         success: true,
         referenceId,
         message:
-          "Thank you for contacting ZNX Labs. Your D2C brand enquiry has been received, and a growth specialist will review your details within 1 business day.",
+          "Thank you for contacting ZNX Labs. Your automation audit inquiry has been received, and our team will reach out within 1 business day.",
         data: {
           referenceId,
           timestamp,
