@@ -8,7 +8,7 @@ import { trackWhatsAppClick } from "@/lib/analytics";
 export function Hero() {
   return (
     <ResponsiveHeroBanner
-      badgeText="Your AI Partner"
+      badgeText="Your AI Growth Partner"
       title="We automate the repeated work in your business, so your team can focus on customers and"
       titleHighlight="growth."
       styledWord="growth"
