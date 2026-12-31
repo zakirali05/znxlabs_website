@@ -2,11 +2,13 @@ import React from "react";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { ClientLogos } from "@/components/sections/ClientLogos";
 import { CorePillars } from "@/components/sections/CorePillars";
 import { DataImpact } from "@/components/sections/DataImpact";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
 import { Approach } from "@/components/sections/Approach";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { Footer } from "@/components/layout/Footer";
 import {
@@ -112,22 +114,28 @@ export default function HomePage() {
           {/* 1. Hero */}
           <Hero />
 
-          {/* 2. Services: 9 Core AI Automation Capabilities */}
+          {/* 2. Client Logos */}
+          <ClientLogos />
+
+          {/* 3. Services: 9 Core AI Automation Capabilities */}
           <CorePillars />
 
-          {/* 3. Business Outcomes: Scroll-Pinned 4-Card Flow */}
+          {/* 4. Business Outcomes: Scroll-Pinned 4-Card Flow */}
           <DataImpact />
 
-          {/* 4. About Us */}
+          {/* 5. About Us */}
           <AboutSection />
 
-          {/* 5. Industries We Help */}
+          {/* 6. Industries We Help */}
           <IndustriesSection />
 
-          {/* 6. Our Process: 4 Simple Implementation Steps */}
+          {/* 7. Our Process: 4 Simple Implementation Steps */}
           <Approach />
 
-          {/* 7. Free Automation Audit CTA */}
+          {/* 8. Testimonials */}
+          <TestimonialsSection />
+
+          {/* 9. Free Automation Audit CTA */}
           <FinalCTA />
         </main>
 
