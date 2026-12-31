@@ -13,3 +13,4 @@ export const WHATSAPP_HREF =
 
 export const CAL_BOOKING_URL = "https://cal.com/znx-labs-qupdl5/15min";
 export const LINKEDIN_URL = "https://linkedin.com/company/znxlabs";
+export const WEB3FORMS_ACCESS_KEY = "09ba40d5-1079-4524-b73f-041676a84e30";

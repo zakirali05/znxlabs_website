@@ -69,7 +69,7 @@ export default function TermsPage() {
                 2. Automation Scope &amp; Human Review
               </h2>
               <p>
-                ZNX Labs builds custom AI chatbots, voice agents, workflow bridges, lead follow-up automations, document extraction pipelines, knowledge assistants, and bespoke software integrations. Final business decisions—such as pricing approvals, tax filings, medical or legal advice, and payment posting—always remain subject to review by your appointed staff.
+                ZNX Labs builds custom AI chatbots, voice agents, workflow bridges, lead follow-up automations, document extraction pipelines, knowledge assistants, and bespoke software integrations. Final business decisions, such as pricing approvals, tax filings, medical or legal advice, and payment posting, always remain subject to review by your appointed staff.
               </p>
             </section>
 

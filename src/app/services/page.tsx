@@ -20,20 +20,21 @@ import {
   MessageCircle,
   PhoneCall,
   TrendingUp,
+  Video,
   Workflow,
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "AI Automation Services for Indian Businesses | ZNX Labs",
+  title: "AI Automation Services for Growing Businesses | ZNX Labs",
   description:
-    "Explore our eight AI automation services: WhatsApp & web chatbots, AI voice agents, workflow automation, lead follow-ups, document entry, company knowledge bots, and audits.",
+    "Explore our nine AI automation services: WhatsApp chatbots, AI voice agents, workflow automation, lead follow-ups, document entry, company knowledge bots, AI UGC ads, and audits.",
   alternates: {
     canonical: `${SITE_URL}/services`,
   },
   openGraph: {
-    title: "AI Automation Services — ZNX Labs India",
+    title: "AI Automation Services | ZNX Labs",
     description:
-      "Practical AI chatbots, voice agents, workflow automation, and custom software built for Indian businesses.",
+      "Practical AI chatbots, voice agents, workflow automation, AI UGC ad creatives, and custom software built for businesses.",
     url: `${SITE_URL}/services`,
     images: [SITE_OG_IMAGE],
   },
@@ -47,6 +48,7 @@ const SERVICE_ICONS: Record<string, React.ElementType> = {
   "document-data-entry-automation": FileText,
   "ai-assistants-company-knowledge": BookOpen,
   "custom-ai-software-integrations": Code2,
+  "ai-ugc-video-photo-ads": Video,
   "ai-consulting-automation-audit": Compass,
 };
 
@@ -81,7 +83,15 @@ export default function ServicesPage() {
       email: CONTACT_EMAIL,
       telephone: CONTACT_PHONE,
     },
-    areaServed: ["India", "Gujarat", "Ahmedabad"],
+    areaServed: [
+      "India",
+      "Gujarat",
+      "Ahmedabad",
+      "United Arab Emirates",
+      "Oman",
+      "United States",
+      "United Kingdom",
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "AI Automation Services",
@@ -124,14 +134,14 @@ export default function ServicesPage() {
               </div>
 
               <h1 className="max-w-4xl mx-auto text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F6F0EB] leading-[1.1]">
-                Eight practical ways we automate{" "}
+                Nine practical ways we automate{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F6F0EB] via-neutral-100 to-[#d6acc1]">
-                  repeated business work.
+                  repeated work and drive growth.
                 </span>
               </h1>
 
               <p className="mt-6 max-w-2xl mx-auto text-base sm:text-lg text-[#B8ADB2] font-normal leading-relaxed">
-                Start with one busy bottleneck—WhatsApp replies, missed calls, follow-up delays, or data entry—connected cleanly with the software your team already knows.
+                Start with one busy bottleneck like WhatsApp replies, missed calls, follow-up delays, data entry, or AI UGC ad creatives connected cleanly with the tools your team already knows.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
@@ -154,7 +164,7 @@ export default function ServicesPage() {
             </div>
           </section>
 
-          {/* 8 Detailed Service Blocks */}
+          {/* 9 Detailed Service Blocks */}
           <div className="mt-20 space-y-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {SERVICES_DATA.map((svc, idx) => {
               const Icon = SERVICE_ICONS[svc.slug] || Bot;
@@ -248,7 +258,7 @@ export default function ServicesPage() {
               <div className="flex items-center gap-2.5 text-[#B8ADB2]">
                 <MapPin className="w-4 h-4 text-[#d6acc1] shrink-0" />
                 <span>
-                  Explore industry applications or local team coverage across Gujarat and Ahmedabad:
+                  Explore industry applications or regional coverage across India, UAE, Oman, USA, and UK:
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-4 font-mono">
@@ -256,10 +266,22 @@ export default function ServicesPage() {
                   7 Industries Served
                 </Link>
                 <Link href="/ai-automation-agency-gujarat" className="text-[#d6acc1] hover:underline">
-                  Gujarat Coverage →
+                  Gujarat
                 </Link>
                 <Link href="/ai-automation-agency-ahmedabad" className="text-[#d6acc1] hover:underline">
-                  Ahmedabad Coverage →
+                  Ahmedabad
+                </Link>
+                <Link href="/ai-automation-agency-uae" className="text-[#d6acc1] hover:underline">
+                  UAE &amp; Dubai
+                </Link>
+                <Link href="/ai-automation-agency-oman" className="text-[#d6acc1] hover:underline">
+                  Oman
+                </Link>
+                <Link href="/ai-automation-agency-usa" className="text-[#d6acc1] hover:underline">
+                  USA
+                </Link>
+                <Link href="/ai-automation-agency-uk" className="text-[#d6acc1] hover:underline">
+                  UK
                 </Link>
               </div>
             </div>

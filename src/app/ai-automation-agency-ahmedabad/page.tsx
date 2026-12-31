@@ -48,7 +48,7 @@ export const metadata: Metadata = {
         url: SITE_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "AI Automation Agency in Ahmedabad — ZNX Labs",
+        alt: "AI Automation Agency in Ahmedabad: ZNX Labs",
       },
     ],
   },
@@ -125,7 +125,7 @@ const ahmedabadFaqs = [
   {
     question: "We are a small 5 to 25-person office in Ahmedabad. Is AI automation too big for us?",
     answer:
-      "Not at all. Smaller teams feel the biggest immediate relief from automation because fewer staff members wear multiple hats. Most city offices start with just one focused workflow—such as WhatsApp enquiry handling or missed-call lead follow-up—before adding anything else.",
+      "Not at all. Smaller teams feel the biggest immediate relief from automation because fewer staff members wear multiple hats. Most city offices start with just one focused workflow, such as WhatsApp enquiry handling or missed-call lead follow-up, before adding anything else.",
   },
   {
     question: "Will automation replace our existing receptionists or telecallers?",
@@ -440,7 +440,31 @@ export default function AhmedabadLocationPage() {
                 href="/ai-automation-agency-gujarat"
                 className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
               >
-                AI Automation Agency in Gujarat
+                Gujarat
+              </Link>
+              <Link
+                href="/ai-automation-agency-uae"
+                className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
+              >
+                UAE &amp; Dubai
+              </Link>
+              <Link
+                href="/ai-automation-agency-oman"
+                className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
+              >
+                Oman
+              </Link>
+              <Link
+                href="/ai-automation-agency-usa"
+                className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
+              >
+                USA
+              </Link>
+              <Link
+                href="/ai-automation-agency-uk"
+                className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
+              >
+                UK
               </Link>
               <Link
                 href="/services"

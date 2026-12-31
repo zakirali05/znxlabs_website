@@ -181,7 +181,7 @@ export default function HowWeWorkPage() {
                   <span className="font-serif-accent italic font-normal text-[#d6acc1]">
                     First Audit
                   </span>{" "}
-                  to Trained Team — Without Slowing Operations Down.
+                  to Trained Team, Without Slowing Operations Down.
                 </h1>
 
                 <p className="text-lg sm:text-xl text-[#B8ADB2] leading-relaxed max-w-3xl mb-10">

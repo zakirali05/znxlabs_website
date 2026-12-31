@@ -49,7 +49,7 @@ export default function BlogPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "ZNX Labs Blog — Business AI Automation Guides",
+    name: "ZNX Labs Blog: Business AI Automation Guides",
     description:
       "Practical guides on WhatsApp automation, AI voice agents, lead follow-up, and document workflow automation for Indian businesses.",
     url: PAGE_URL,
@@ -145,7 +145,7 @@ export default function BlogPage() {
                 </h1>
 
                 <p className="text-lg text-[#B8ADB2] leading-relaxed">
-                  Real breakdowns on WhatsApp bots, voice calling agents, lead follow-up systems, and document automation—written for Indian business owners and operations managers.
+                  Real breakdowns on WhatsApp bots, voice calling agents, lead follow-up systems, and document automation, written for Indian business owners and operations managers.
                 </p>
               </div>
             </div>

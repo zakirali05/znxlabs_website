@@ -11,6 +11,7 @@ import {
   FileText,
   PhoneCall,
   TrendingUp,
+  Video,
   Workflow,
 } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
@@ -26,6 +27,7 @@ const SERVICE_ICONS: Record<string, React.ElementType> = {
   "document-data-entry-automation": FileText,
   "ai-assistants-company-knowledge": BookOpen,
   "custom-ai-software-integrations": Code2,
+  "ai-ugc-video-photo-ads": Video,
   "ai-consulting-automation-audit": Compass,
 };
 
@@ -170,15 +172,15 @@ export function CorePillars() {
                 variant="secondary"
                 className="text-xs py-2.5 px-4"
               >
-                <span>View All 8 Services</span>
+                <span>View All 9 Services</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </MagneticButton>
             </div>
           </div>
         </MotionReveal>
 
-        {/* 8 AI Automation Services Grid (4 cols on desktop, 2 rows) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 9 AI Automation Services Grid (3 cols on desktop, 3 rows) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SERVICES_DATA.map((svc, idx) => {
             const Icon = SERVICE_ICONS[svc.slug] || Bot;
             const num = `0${idx + 1}`;

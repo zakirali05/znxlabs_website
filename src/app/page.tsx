@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: SITE_OG_IMAGE,
         width: 1536,
         height: 1024,
-        alt: "ZNX Labs — AI Automation Agency in India",
+        alt: "ZNX Labs: AI Automation Agency in India",
       },
     ],
   },
@@ -48,7 +48,7 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "ZNX Labs",
-    alternateName: `ZNX Labs — ${SITE_TAGLINE}`,
+    alternateName: `ZNX Labs (${SITE_TAGLINE})`,
     url: SITE_URL,
     logo: `${SITE_URL}/brand/logo.svg`,
     image: `${SITE_URL}${SITE_OG_IMAGE}`,
@@ -60,6 +60,10 @@ export default function HomePage() {
       { "@type": "Country", name: "India" },
       { "@type": "State", name: "Gujarat" },
       { "@type": "City", name: "Ahmedabad" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Country", name: "Oman" },
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
     ],
     sameAs: [LINKEDIN_URL],
     hasOfferCatalog: {
@@ -108,7 +112,7 @@ export default function HomePage() {
           {/* 1. Hero */}
           <Hero />
 
-          {/* 2. Services: 8 Core AI Automation Capabilities */}
+          {/* 2. Services: 9 Core AI Automation Capabilities */}
           <CorePillars />
 
           {/* 3. Business Outcomes: Scroll-Pinned 4-Card Flow */}

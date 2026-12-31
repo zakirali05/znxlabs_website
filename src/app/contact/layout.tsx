@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: SITE_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Contact ZNX Labs — Book a Free Automation Audit",
+        alt: "Contact ZNX Labs: Book a Free Automation Audit",
       },
     ],
   },

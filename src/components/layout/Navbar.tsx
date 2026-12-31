@@ -17,6 +17,7 @@ import {
   PhoneCall,
   Sparkles,
   TrendingUp,
+  Video,
   Workflow,
   X,
 } from "lucide-react";
@@ -73,6 +74,12 @@ const SERVICE_ITEMS: DropdownItem[] = [
     icon: Code2,
   },
   {
+    name: "AI UGC Video & Photo Ads",
+    href: "/services/ai-ugc-video-photo-ads",
+    description: "AI made UGC videos & product photos that help brands win more sales",
+    icon: Video,
+  },
+  {
     name: "AI Consulting & Automation Audit",
     href: "/services/ai-consulting-automation-audit",
     description: "Find which repeated tasks save the most time first",
@@ -82,8 +89,6 @@ const SERVICE_ITEMS: DropdownItem[] = [
 
 const DIRECT_LINKS = [
   { title: "Industries", href: "/#industries" },
-  { title: "Gujarat", href: "/ai-automation-agency-gujarat" },
-  { title: "Ahmedabad", href: "/ai-automation-agency-ahmedabad" },
   { title: "How We Work", href: "/how-we-work" },
   { title: "Blog", href: "/blog" },
   { title: "About", href: "/about" },
@@ -191,7 +196,7 @@ export function Navbar() {
                     className="text-xs font-semibold text-[#F6F0EB] hover:text-[#B8ADB2] transition-colors flex items-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[#71334B]" />
-                    <span>All 8 AI Automation Services</span>
+                    <span>All 9 AI Automation Services</span>
                   </Link>
                   <Link
                     href="/services"

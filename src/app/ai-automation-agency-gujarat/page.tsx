@@ -49,7 +49,7 @@ export const metadata: Metadata = {
         url: SITE_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "AI Automation Agency in Gujarat — ZNX Labs",
+        alt: "AI Automation Agency in Gujarat: ZNX Labs",
       },
     ],
   },
@@ -342,7 +342,7 @@ export default function GujaratLocationPage() {
                     How We Work With Teams Across Gujarat
                   </h2>
                   <p className="text-sm sm:text-base text-[#B8ADB2] leading-relaxed">
-                    Whether your plant sits in an industrial estate or your sales desk works from a city hub, you get direct access to our implementation team—no middlemen or outsourced support tickets.
+                    Whether your plant sits in an industrial estate or your sales desk works from a city hub, you get direct access to our implementation team with no middlemen or outsourced support tickets.
                   </p>
                   <div className="pt-2 flex flex-wrap gap-3 text-xs">
                     <TrackedPhoneLink
@@ -441,7 +441,31 @@ export default function GujaratLocationPage() {
                 href="/ai-automation-agency-ahmedabad"
                 className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
               >
-                AI Automation Agency in Ahmedabad
+                Ahmedabad
+              </Link>
+              <Link
+                href="/ai-automation-agency-uae"
+                className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
+              >
+                UAE &amp; Dubai
+              </Link>
+              <Link
+                href="/ai-automation-agency-oman"
+                className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
+              >
+                Oman
+              </Link>
+              <Link
+                href="/ai-automation-agency-usa"
+                className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
+              >
+                USA
+              </Link>
+              <Link
+                href="/ai-automation-agency-uk"
+                className="px-3.5 py-1.5 rounded-full bg-[#110D0F] border border-[rgba(246,240,235,0.12)] text-[#F6F0EB] hover:border-[#71334B] transition-colors"
+              >
+                UK
               </Link>
               <Link
                 href="/services"

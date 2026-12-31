@@ -11,6 +11,7 @@ import {
   trackPhoneClick,
   trackWhatsAppClick,
 } from "@/lib/analytics";
+import { submitLeadToWeb3Forms } from "@/lib/submitLead";
 import {
   CAL_BOOKING_URL,
   CONTACT_EMAIL,
@@ -33,7 +34,8 @@ import {
 
 const PROJECT_TYPES = [
   ...SERVICES_DATA.map((service) => service.title),
-  "Not Sure Yet — Need a Free Automation Audit",
+  "Not Sure Yet (Need a Free Automation Audit)",
+  "Other",
 ];
 
 export default function ContactPage() {
@@ -59,26 +61,23 @@ export default function ContactPage() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/enquire", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          source: "Contact Page (/contact)",
-        }),
+      const result = await submitLeadToWeb3Forms({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        company: formData.company,
+        whatToAutomate: formData.projectType,
+        message: formData.message,
+        source: "Contact Page (/contact)",
       });
 
-      const data = await response.json();
-
-      if (!response.ok || !data.success) {
-        setSubmissionError(
-          data.error || "Something went wrong. Please try again or reach us on WhatsApp."
-        );
+      if (!result.success) {
+        setSubmissionError(result.message);
       } else {
         trackFormSubmission("Contact Page (/contact)", formData.projectType);
         setSubmissionSuccess({
-          referenceId: data.referenceId,
-          message: data.message,
+          referenceId: result.referenceId,
+          message: result.message,
         });
       }
     } catch {
@@ -126,7 +125,7 @@ export default function ContactPage() {
               </h1>
 
               <p className="text-lg text-[#B8ADB2] leading-relaxed">
-                Tell us which manual tasks take up your team&apos;s day—WhatsApp replies, phone calls, sales follow-ups, or bill entry—and we will map a clear plan to automate them safely.
+                Tell us which manual tasks take up your team&apos;s day (WhatsApp replies, phone calls, sales follow-ups, or bill entry) and we will map a clear plan to automate them safely.
               </p>
             </div>
           </div>
@@ -219,7 +218,7 @@ export default function ContactPage() {
                   <li className="flex items-start gap-2.5">
                     <ShieldCheck className="w-4 h-4 text-[#d6acc1] shrink-0 mt-0.5" />
                     <span>
-                      We listen to your current process and tell you honestly what should be automated first—with no pushy sales pitch.
+                      We listen to your current process and tell you honestly what should be automated first, with no pushy sales pitch.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -383,7 +382,7 @@ export default function ContactPage() {
                         htmlFor="contact-service"
                         className="block text-xs font-medium text-[#B8ADB2] mb-1.5"
                       >
-                        What Do You Want to Automate? *
+                        What To Automate *
                       </label>
                       <select
                         id="contact-service"

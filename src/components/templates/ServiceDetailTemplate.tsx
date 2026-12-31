@@ -37,7 +37,15 @@ export function ServiceDetailTemplate({
     name: service.title,
     url: serviceUrl,
     description: service.heroDescription,
-    areaServed: ["India", "Gujarat", "Ahmedabad"],
+    areaServed: [
+      "India",
+      "Gujarat",
+      "Ahmedabad",
+      "United Arab Emirates",
+      "Oman",
+      "United States",
+      "United Kingdom",
+    ],
     provider: {
       "@type": "Organization",
       name: "ZNX Labs",
@@ -369,7 +377,7 @@ export function ServiceDetailTemplate({
               <div className="flex items-center gap-2 text-[#B8ADB2]">
                 <MapPin className="w-4 h-4 text-[#d6acc1] shrink-0" />
                 <span>
-                  Looking for local implementation support in Gujarat or Ahmedabad?
+                  Regional implementation support:
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-3 font-mono">
@@ -377,14 +385,42 @@ export function ServiceDetailTemplate({
                   href="/ai-automation-agency-gujarat"
                   className="text-[#d6acc1] hover:underline"
                 >
-                  AI Automation Agency in Gujarat →
+                  Gujarat
                 </Link>
                 <span className="text-neutral-600">•</span>
                 <Link
                   href="/ai-automation-agency-ahmedabad"
                   className="text-[#d6acc1] hover:underline"
                 >
-                  AI Automation Agency in Ahmedabad →
+                  Ahmedabad
+                </Link>
+                <span className="text-neutral-600">•</span>
+                <Link
+                  href="/ai-automation-agency-uae"
+                  className="text-[#d6acc1] hover:underline"
+                >
+                  UAE &amp; Dubai
+                </Link>
+                <span className="text-neutral-600">•</span>
+                <Link
+                  href="/ai-automation-agency-oman"
+                  className="text-[#d6acc1] hover:underline"
+                >
+                  Oman
+                </Link>
+                <span className="text-neutral-600">•</span>
+                <Link
+                  href="/ai-automation-agency-usa"
+                  className="text-[#d6acc1] hover:underline"
+                >
+                  USA
+                </Link>
+                <span className="text-neutral-600">•</span>
+                <Link
+                  href="/ai-automation-agency-uk"
+                  className="text-[#d6acc1] hover:underline"
+                >
+                  UK
                 </Link>
               </div>
             </div>

@@ -46,12 +46,12 @@ export function Footer() {
 
             <p className="text-xs text-[#B8ADB2] leading-relaxed max-w-sm">
               We automate the repeated work in your business, so your team can
-              focus on customers and growth. Serving businesses across
-              Ahmedabad, Gujarat, and India.
+              focus on customers and growth. Serving businesses across India,
+              UAE, Oman, USA, and the UK.
             </p>
 
             <div className="pt-2 text-xs text-[#B8ADB2] font-mono">
-              Chatbots • Voice AI • Workflows • Document Entry
+              Chatbots • Voice AI • Workflows • Document Entry • AI UGC Ads
             </div>
 
             {/* Direct Contact */}
@@ -183,6 +183,38 @@ export function Footer() {
                   className="hover:text-[#F6F0EB] transition-colors"
                 >
                   AI Automation Agency in Ahmedabad
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/ai-automation-agency-uae"
+                  className="hover:text-[#F6F0EB] transition-colors"
+                >
+                  AI Automation Agency in UAE &amp; Dubai
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/ai-automation-agency-oman"
+                  className="hover:text-[#F6F0EB] transition-colors"
+                >
+                  AI Automation Agency in Oman
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/ai-automation-agency-usa"
+                  className="hover:text-[#F6F0EB] transition-colors"
+                >
+                  AI Automation Agency in USA
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/ai-automation-agency-uk"
+                  className="hover:text-[#F6F0EB] transition-colors"
+                >
+                  AI Automation Agency in UK
                 </Link>
               </li>
             </ul>

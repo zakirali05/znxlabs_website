@@ -144,7 +144,7 @@ export function ResponsiveHeroBanner({
   styledWord = "growth",
   styledWordFont = "lobster",
   styledWordColor = "#d6acc1",
-  description = "We help Indian businesses automate WhatsApp inquiries, phone follow-ups, data entry, and internal workflows—connecting cleanly with the tools you already use.",
+  description = "We help Indian businesses automate WhatsApp inquiries, phone follow-ups, data entry, and internal workflows while connecting cleanly with the tools you already use.",
   primaryButtonText = "Book a Free Automation Audit",
   primaryButtonHref = "/contact",
   secondaryButtonText = "Chat on WhatsApp",

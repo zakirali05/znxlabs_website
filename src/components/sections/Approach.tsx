@@ -32,7 +32,7 @@ const MILESTONES: Milestone[] = [
     tagline:
       "Spot where your team spends the most hours on manual replies, follow-ups, and typing.",
     description:
-      "We speak with you and 1–2 team leads in plain business English. No technical jargon—just reviewing real WhatsApp inquiries, spreadsheets, calls, and paperwork to identify quick wins.",
+      "We speak with you and 1 to 2 team leads in plain business English with zero technical jargon, reviewing real WhatsApp inquiries, spreadsheets, calls, and paperwork to identify quick wins.",
     concreteDeliverables: [
       "Clear List of Repeated Tasks Worth Automating",
       "Honest Check of What Stays Human",

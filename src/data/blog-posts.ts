@@ -156,7 +156,7 @@ export const BLOG_POSTS: BlogPost[] = [
         h2: "2. Scripted Menu Bots vs. Grounded AI Assistants",
         paragraphs: [
           "Older chatbots forced users to press numbers like 'Press 1 for Sales, Press 2 for Support.' If a buyer asked two simple questions in one message, the menu failed immediately.",
-          "A grounded AI assistant connected to the official WhatsApp Business API reads natural messages, checks your approved company files, and replies clearly—while following strict rules about what it may or may not confirm.",
+          "A grounded AI assistant connected to the official WhatsApp Business API reads natural messages, checks your approved company files, and replies clearly while following strict rules about what it may or may not confirm.",
         ],
         table: {
           caption: "Comparing Basic Menu Bots and Grounded AI Assistants",
@@ -354,7 +354,7 @@ export const BLOG_POSTS: BlogPost[] = [
         id: "cost-of-slow-callbacks",
         h2: "1. The Real Cost of Missed Calls & Slow Follow-Ups",
         leadParagraph:
-          "Most owners track how many leads came in this month, but very few track how quickly those inquiries received a first reply—or whether they received a polite follow-up a few days later.",
+          "Most owners track how many leads came in this month, but very few track how quickly those inquiries received a first reply or whether they received a polite follow-up a few days later.",
         paragraphs: [
           "During busy hours, sales executives are already on another call or visiting clients. Calls ring out, web inquiries sit in an inbox until evening, and quotations sent on Monday are never followed up on Thursday.",
           "An automated follow-up system fixes speed and consistency without forcing managers to micromanage daily call logs.",
@@ -369,7 +369,7 @@ export const BLOG_POSTS: BlogPost[] = [
         bullets: [
           "Overflow & After-Hours Inbound Answering: Greets callers politely, notes what they need, checks basic slot availability, and logs a clear summary.",
           "Instant First-Response Lead Callback: Reaches out shortly after an online inquiry to confirm details and schedule a human advisor.",
-          "Routine Appointment & Visit Reminders: Confirms next-day clinic visits, property viewings, or service appointments—reducing no-shows.",
+          "Routine Appointment & Visit Reminders: Confirms next-day clinic visits, property viewings, or service appointments to reduce no-shows.",
         ],
       },
       {
@@ -396,13 +396,13 @@ export const BLOG_POSTS: BlogPost[] = [
             step: "Stage 03",
             label: "Structured CRM Logging",
             detail:
-              "Call transcript, interest tag, and preferred timing save automatically—no manual typing required.",
+              "Call transcript, interest tag, and preferred timing save automatically with no manual typing required.",
           },
           {
             step: "Stage 04",
             label: "Automatic Follow-Up Stops on Reply",
             detail:
-              "If no one picks up, polite reminders go out over 3–7 days and stop automatically as soon as the prospect responds.",
+              "If no one picks up, polite reminders go out over 3 to 7 days and stop automatically as soon as the prospect responds.",
           },
         ],
       },
@@ -529,7 +529,7 @@ export const BLOG_POSTS: BlogPost[] = [
         id: "hidden-drag-of-manual-entry",
         h2: "1. The Hidden Cost of Copy-Paste Paperwork",
         leadParagraph:
-          "In many manufacturing plants, logistics depots, and CA or service offices, work slows down not in production—but in back-office data entry.",
+          "In many manufacturing plants, logistics depots, and CA or service offices, work slows down not in production, but in back-office data entry.",
         paragraphs: [
           "Every day brings dozens of vendor bills, purchase orders, LR dispatch slips, KYC forms, and payment receipts over email and WhatsApp. Accounts and operations staff read each PDF or mobile photo and type line items manually into Excel, Tally, or an ERP.",
           "One mistyped quantity, tax percentage, or GSTIN causes hours of follow-up later during billing reconciliation.",

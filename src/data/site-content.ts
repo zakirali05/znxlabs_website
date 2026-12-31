@@ -58,7 +58,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     metaDescription:
       "Reply to customer queries on WhatsApp and your website 24/7. Automate lead qualification, appointment booking, and order updates without changing how your team works.",
     tagline:
-      "Reply to customer inquiries on WhatsApp and your website in seconds—day or night.",
+      "Reply to customer inquiries on WhatsApp and your website in seconds, day or night.",
     heroDescription:
       "When prospects message your business on WhatsApp or your website after office hours, slow replies cost you orders. We build practical AI chatbots connected to your business data, booking calendar, and CRM so customers get clear answers and your staff handles only real escalations.",
     problem:
@@ -244,7 +244,7 @@ export const SERVICES_DATA: ServiceItem[] = [
       {
         question: "Should AI voice replace our full sales team?",
         answer:
-          "No. AI voice works best for first-response callbacks, appointment reminders, and basic qualification—freeing your experienced staff to close warm buyers.",
+          "No. AI voice works best for first-response callbacks, appointment reminders, and basic qualification, freeing your experienced staff to close warm buyers.",
       },
       {
         question: "Can we listen to recordings and transcripts?",
@@ -283,7 +283,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     problem:
       "Important updates sit trapped in individual WhatsApp chats, emails, and Excel files. Managers lose visibility into pending orders, approvals stall, and teams spend hours doing copy-paste reporting.",
     whatWeBuild:
-      "We connect the tools your office already uses—CRM, Google Workspace, Microsoft 365, Tally, Shopify, email, and WhatsApp—into reliable automated workflows with error alerts and human approval checkpoints where money or compliance is involved.",
+      "We connect the tools your office already uses (CRM, Google Workspace, Microsoft 365, Tally, Shopify, email, and WhatsApp) into reliable automated workflows with error alerts and human approval checkpoints where money or compliance is involved.",
     useCases: [
       {
         title: "Order Approval, Dispatch & Billing Notifications",
@@ -536,7 +536,7 @@ export const SERVICES_DATA: ServiceItem[] = [
         step: "01",
         title: "Collect Sample Documents",
         description:
-          "You share 10 to 20 sample real invoices, forms, or slips—including messy scans or mobile photos.",
+          "You share 10 to 20 sample real invoices, forms, or slips, including messy scans or mobile photos.",
       },
       {
         step: "02",
@@ -610,7 +610,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     heroDescription:
       "When product specs, technical datasheets, policy PDFs, and past project notes live across hundreds of Drive folders, junior staff waste hours interrupting senior managers with routine questions. We build private internal AI search assistants with source citations.",
     problem:
-      "Experienced managers become daily human helpdesks—constantly answering repeated questions about specs, discount rules, compliance steps, and internal processes because staff cannot locate the right document quickly.",
+      "Experienced managers become daily human helpdesks, constantly answering repeated questions about specs, discount rules, compliance steps, and internal processes because staff cannot locate the right document quickly.",
     whatWeBuild:
       "We organize and index your company's approved PDFs, Google Docs, sheets, and catalogs into a secure internal assistant with strict role permissions and clickable citations pointing back to the exact source document.",
     useCases: [
@@ -815,6 +815,114 @@ export const SERVICES_DATA: ServiceItem[] = [
     ],
   },
   {
+    slug: "ai-ugc-video-photo-ads",
+    badgeLabel: "Creative Ads & Sales Growth",
+    shortTitle: "AI UGC Video & Photo Ads",
+    title: "AI UGC Video and Photo Ads",
+    seoTitle: "AI UGC Video and Photo Ads for Brands | ZNX Labs",
+    metaDescription:
+      "Turn product photos into high-converting AI made UGC video and photo ads for your brand. Launch ad creative variations faster to win more sales across Meta, Google, and Shorts.",
+    tagline:
+      "Produce realistic AI made UGC video ads and studio-style product photos for your brand so ad campaigns bring in more sales.",
+    heroDescription:
+      "Paid ad campaigns slow down when every new offer or product requires weeks of creator coordination, studio booking, and editing. We produce realistic AI made UGC video ads and lifestyle product photography around your real packaging so brands test winning hooks faster and drive more sales.",
+    problem:
+      "Brands lose ad momentum because shooting fresh creator videos and clean product scenes for every product variation is slow and costly. Running the same tired ads drives up cost per click and stalls sales.",
+    whatWeBuild:
+      "We set up a complete AI UGC and product ad creative workflow for your brand: writing sales-focused opening hooks, generating realistic spokesperson and demonstration video clips around your product visuals, crafting clean lifestyle and studio photo scenes, adding sharp editing with subtitles, and delivering launch-ready variations for paid social and search campaigns.",
+    useCases: [
+      {
+        title: "Product Demo & Spokesperson Video Ads",
+        industry: "Consumer & Retail Brands",
+        description:
+          "Transform simple product photos and benefit notes into natural-looking UGC style video reels testing multiple hooks, voiceovers, and offers.",
+      },
+      {
+        title: "Lifestyle & Studio Product Photo Sets",
+        industry: "Beauty, Wellness, Home & Food Brands",
+        description:
+          "Generate crisp product-in-use photos across clean studios, kitchens, and seasonal backdrops without hiring sets for every single SKU.",
+      },
+      {
+        title: "Multi-Market Offer & Language Variations",
+        industry: "India, UAE, UK & US Campaigns",
+        description:
+          "Quickly localize ad scripts, on-screen text, and festival offers for buyers across different regions using consistent brand colors and tone.",
+      },
+    ],
+    toolsConnected: [
+      "Meta Ads (Reels, Stories & Feed)",
+      "Google Ads, YouTube Shorts & Demand Gen",
+      "Shopify & WooCommerce Product Feeds",
+      "Google Drive Creative Review Folders",
+      "Ad Hook & Variant Tracking Sheets",
+    ],
+    steps: [
+      {
+        step: "01",
+        title: "Product Photos & Brand Brief",
+        description:
+          "You share clear product images, packaging labels, target audience details, and top customer selling points.",
+      },
+      {
+        step: "02",
+        title: "Write Ad Hooks & Visual Concepts",
+        description:
+          "We draft simple, direct sales angles and visual scenes focused on showing product benefits clearly.",
+      },
+      {
+        step: "03",
+        title: "Generate, Edit & Quality Check",
+        description:
+          "We produce AI UGC video clips and lifestyle photos, tighten pacing and captions, and verify packaging accuracy manually.",
+      },
+      {
+        step: "04",
+        title: "Deliver Ready-to-Run Ad Packs",
+        description:
+          "You receive organized vertical and square files ready to upload straight into Meta Ads Manager, Google Ads, or your website.",
+      },
+    ],
+    expectedTimeline:
+      "Confirmed during your Free Automation Audit based on how many product SKUs, video ad concepts, and photo sets you need for your launch.",
+    faqs: [
+      {
+        question: "Will our product packaging, logo, and label look accurate?",
+        answer:
+          "Yes. Every video scene and product photo is checked carefully against your real packaging files before delivery so distorted labels never go live.",
+      },
+      {
+        question: "Can you produce creatives suited for India, UAE, UK, and US audiences?",
+        answer:
+          "Yes. We match visual style, spoken accents, text styling, and cultural context to the exact country and platform where your ads run.",
+      },
+      {
+        question: "Do we get vertical Reels formats as well as feed sizes?",
+        answer:
+          "Yes. Ads are exported cleanly in 9:16 vertical format for Reels, Shorts, and Stories as well as 4:5 or 1:1 sizes for feeds.",
+      },
+      {
+        question: "Who reviews and approves the ad creatives before we publish them?",
+        answer:
+          "Your team reviews every finished video and image inside a shared folder with full revision clarity before any ad spend goes behind it.",
+      },
+    ],
+    relatedServices: [
+      {
+        title: "Sales and Lead Follow-up Automation",
+        href: "/services/sales-lead-follow-up-automation",
+      },
+      {
+        title: "AI Chatbots and WhatsApp Automation",
+        href: "/services/ai-chatbots-whatsapp-automation",
+      },
+      {
+        title: "AI Consulting and Automation Audit",
+        href: "/services/ai-consulting-automation-audit",
+      },
+    ],
+  },
+  {
     slug: "ai-consulting-automation-audit",
     badgeLabel: "Strategy & Roadmap First",
     shortTitle: "AI Consulting & Automation Audit",
@@ -824,7 +932,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     metaDescription:
       "Not sure where AI and automation actually save money in your business? Book a practical automation audit with clear priorities and zero tech jargon.",
     tagline:
-      "Find out exactly which repeated tasks in your company are worth automating—before spending a rupee on software.",
+      "Find out exactly which repeated tasks in your company are worth automating before spending budget on software.",
     heroDescription:
       "Most business owners know their teams waste hours on repetitive follow-ups, data entry, and manual coordination, but don't want to buy random AI tools that nobody uses. We audit your actual daily operations and hand you a clear, prioritized plan.",
     problem:
@@ -863,7 +971,7 @@ export const SERVICES_DATA: ServiceItem[] = [
         step: "01",
         title: "Department Discovery Calls",
         description:
-          "We speak briefly with the owner and 1–2 team leads to understand where hours are lost daily.",
+          "We speak briefly with the owner and 1 to 2 team leads to understand where hours are lost daily.",
       },
       {
         step: "02",

@@ -28,7 +28,7 @@ const principles: PrincipleItem[] = [
     step: "01",
     title: "Fast Replies 24/7",
     description:
-      "Answer WhatsApp inquiries, website messages, and missed calls in seconds—even outside office hours.",
+      "Answer WhatsApp inquiries, website messages, and missed calls in seconds, even outside office hours.",
     icon: MessageCircle,
   },
   {

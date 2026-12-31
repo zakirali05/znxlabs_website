@@ -69,7 +69,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/services/ai-ugc-ad-creatives",
-        destination: "/services/business-workflow-automation",
+        destination: "/services/ai-ugc-video-photo-ads",
         statusCode: 301,
       },
 
@@ -181,6 +181,36 @@ const nextConfig: NextConfig = {
       {
         source: "/locations/india",
         destination: "/",
+        statusCode: 301,
+      },
+      {
+        source: "/locations/uae",
+        destination: "/ai-automation-agency-uae",
+        statusCode: 301,
+      },
+      {
+        source: "/locations/dubai",
+        destination: "/ai-automation-agency-uae",
+        statusCode: 301,
+      },
+      {
+        source: "/ai-automation-agency-dubai",
+        destination: "/ai-automation-agency-uae",
+        statusCode: 301,
+      },
+      {
+        source: "/locations/oman",
+        destination: "/ai-automation-agency-oman",
+        statusCode: 301,
+      },
+      {
+        source: "/locations/usa",
+        destination: "/ai-automation-agency-usa",
+        statusCode: 301,
+      },
+      {
+        source: "/locations/uk",
+        destination: "/ai-automation-agency-uk",
         statusCode: 301,
       },
       {

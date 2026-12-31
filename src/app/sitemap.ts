@@ -3,7 +3,7 @@ import { SERVICES_DATA } from "@/data/site-content";
 import { BLOG_POSTS } from "@/data/blog-posts";
 import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 
-const SITE_LAST_MODIFIED = "2026-12-28T00:00:00.000Z";
+const SITE_LAST_MODIFIED = "2026-12-31T00:00:00.000Z";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
@@ -28,6 +28,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_URL}/ai-automation-agency-ahmedabad`,
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/ai-automation-agency-uae`,
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/ai-automation-agency-oman`,
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/ai-automation-agency-usa`,
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/ai-automation-agency-uk`,
       lastModified: SITE_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.9,

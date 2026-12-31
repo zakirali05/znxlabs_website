@@ -19,6 +19,7 @@ import {
   WHATSAPP_HREF,
 } from "@/lib/site";
 import { trackFormSubmission, trackWhatsAppClick } from "@/lib/analytics";
+import { submitLeadToWeb3Forms } from "@/lib/submitLead";
 import { SERVICES_DATA } from "@/data/site-content";
 
 interface FinalCTAProps {
@@ -31,7 +32,7 @@ interface FinalCTAProps {
 export function FinalCTA({
   title = "Ready to remove daily manual",
   highlightedText = "bottlenecks?",
-  subtitle = "Book a free automation audit. Tell us which repeated tasks slow your team down—WhatsApp replies, missed calls, follow-ups, or data entry—and we will map practical next steps.",
+  subtitle = "Book a free automation audit. Tell us which repeated tasks slow your team down, such as WhatsApp replies, missed calls, follow-ups, or data entry, and we will map practical next steps.",
   defaultService = "AI Consulting and Automation Audit",
 }: FinalCTAProps = {}) {
   const [formData, setFormData] = useState({
@@ -63,30 +64,20 @@ export function FinalCTA({
     setIsSubmitting(true);
 
     try {
-      const res = await fetch("/api/enquire", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: formData.fullName,
-          email: formData.email,
-          phone: formData.phone,
-          projectType: formData.projectType,
-          source: "Page Bottom CTA Form",
-          description:
-            formData.description ||
-            `Free Automation Audit request for ${formData.projectType}. Phone: ${formData.phone}`,
-        }),
+      const result = await submitLeadToWeb3Forms({
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        whatToAutomate: formData.projectType,
+        message: formData.description,
+        source: "Page Bottom CTA Form",
       });
 
-      const data = await res.json();
-
-      if (res.ok && data.success) {
+      if (result.success) {
         trackFormSubmission("Bottom CTA Form", formData.projectType);
         setIsSuccess(true);
       } else {
-        setErrorMessage(
-          data.error || "Unable to submit enquiry. Please try again."
-        );
+        setErrorMessage(result.message);
       }
     } catch {
       setErrorMessage(
@@ -363,6 +354,7 @@ export function FinalCTA({
                               {service.title}
                             </option>
                           ))}
+                          <option value="Other">Other</option>
                         </select>
                       </div>
                     </div>

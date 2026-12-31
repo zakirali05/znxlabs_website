@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "ZNX Labs" }],
   openGraph: {
-    title: `ZNX Labs — ${SITE_TAGLINE}`,
+    title: `ZNX Labs | ${SITE_TAGLINE}`,
     description:
       "We automate the repeated work in your business, so your team can focus on customers and growth. Serving manufacturing, real estate, healthcare, education, and service businesses across India.",
     url: SITE_URL,
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
         url: SITE_OG_IMAGE,
         width: 1536,
         height: 1024,
-        alt: "ZNX Labs — AI Automation Agency in India",
+        alt: "ZNX Labs: AI Automation Agency in India",
       },
     ],
     locale: "en_IN",

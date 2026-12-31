@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, CheckCircle2, Clock, Phone, Mail, User, Loader2, Send } from "lucide-react";
 import { trackFormSubmission } from "@/lib/analytics";
+import { submitLeadToWeb3Forms } from "@/lib/submitLead";
+import { SERVICES_DATA } from "@/data/site-content";
 
 export function TimedLeadModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,6 +13,7 @@ export function TimedLeadModal() {
     fullName: "",
     email: "",
     phone: "",
+    whatToAutomate: SERVICES_DATA[0]?.title || "AI Chatbots and WhatsApp Automation",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -75,30 +78,24 @@ export function TimedLeadModal() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch("/api/enquire", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: formData.fullName,
-          email: formData.email,
-          phone: formData.phone,
-          company: "Business Automation Audit Request",
-          projectType: "Free Automation Audit",
-          source: "Consultation Callback Popup",
-          description: `Callback requested via browsing popup. Phone: ${formData.phone}`,
-        }),
+      const result = await submitLeadToWeb3Forms({
+        name: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        company: "Business Automation Audit Request",
+        whatToAutomate: formData.whatToAutomate,
+        message: `Callback requested via browsing popup for ${formData.whatToAutomate}. Phone: ${formData.phone}`,
+        source: "Consultation Callback Popup",
       });
 
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        trackFormSubmission("Timed Consultation Popup", "Free Automation Audit");
+      if (result.success) {
+        trackFormSubmission("Timed Consultation Popup", formData.whatToAutomate);
         setIsSuccess(true);
         try {
           localStorage.setItem("znx_timed_lead_submitted", "true");
         } catch {}
       } else {
-        setErrorMessage(data.error || "Unable to submit. Please try again.");
+        setErrorMessage(result.message);
       }
     } catch {
       setErrorMessage("Connection error. Please try again.");
@@ -254,6 +251,26 @@ export function TimedLeadModal() {
                         className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[rgba(246,240,235,0.03)] border border-[rgba(246,240,235,0.12)] text-xs text-[#F6F0EB] placeholder:text-neutral-600 focus:outline-none focus:border-[#71334B]"
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-[#B8ADB2] mb-1">
+                      What To Automate *
+                    </label>
+                    <select
+                      value={formData.whatToAutomate}
+                      onChange={(e) =>
+                        setFormData({ ...formData, whatToAutomate: e.target.value })
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#191316] border border-[rgba(246,240,235,0.12)] text-xs text-[#F6F0EB] focus:outline-none focus:border-[#71334B]"
+                    >
+                      {SERVICES_DATA.map((service) => (
+                        <option key={service.slug} value={service.title}>
+                          {service.title}
+                        </option>
+                      ))}
+                      <option value="Other">Other</option>
+                    </select>
                   </div>
                 </div>
 

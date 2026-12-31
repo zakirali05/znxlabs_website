@@ -77,7 +77,7 @@ export function AboutSection() {
               <div className="p-8 sm:p-10 rounded-3xl bg-[#110D0F] border border-[rgba(246,240,235,0.08)] space-y-6 h-full flex flex-col justify-between">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-bold text-[#F6F0EB] tracking-tight">
-                    Built for Indian business operations—from Ahmedabad and Gujarat to teams across India.
+                    Built for growing business operations from Ahmedabad and Gujarat to UAE, UK, and US teams.
                   </h3>
 
                   <p className="mt-4 text-sm text-[#B8ADB2] leading-relaxed">
@@ -163,7 +163,7 @@ export function AboutSection() {
               <div className="relative w-full h-[420px] sm:h-[500px] lg:h-full min-h-[460px] lg:min-h-[580px] rounded-3xl overflow-hidden flex items-center justify-center group shadow-2xl shadow-[#492332]/20">
                 <Image
                   src="/mockups/about.png"
-                  alt="ZNX Labs — AI Automation Agency in India"
+                  alt="ZNX Labs: AI Automation Agency"
                   fill
                   className="object-cover object-center scale-100 lg:scale-[1.03] transition-transform duration-700 ease-out"
                   sizes="(max-width: 1024px) 100vw, 50vw"

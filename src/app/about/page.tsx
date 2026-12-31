@@ -57,7 +57,7 @@ const values = [
     icon: Target,
     title: "Business Results First",
     description:
-      "We start with the daily work slowing your staff down—missed enquiries, slow follow-ups, or manual Excel entry—not with unnecessary software.",
+      "We start with the daily work slowing your staff down, like missed enquiries, slow follow-ups, or manual Excel entry, not with unnecessary software.",
   },
   {
     icon: Layers,

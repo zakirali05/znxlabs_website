@@ -562,7 +562,7 @@ async function BlogPostContent({ params }: BlogPostPageProps) {
                       href="/about"
                       className="inline-flex items-center gap-1 text-xs font-mono text-[#d6acc1] hover:underline"
                     >
-                      <span>Learn about ZNX Labs — AI Automation Agency</span>
+                      <span>Learn about ZNX Labs, AI Automation Agency</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

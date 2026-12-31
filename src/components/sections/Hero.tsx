@@ -8,11 +8,11 @@ import { trackWhatsAppClick } from "@/lib/analytics";
 export function Hero() {
   return (
     <ResponsiveHeroBanner
-      badgeText="AI Automation Agency in India"
+      badgeText="Your AI Partner"
       title="We automate the repeated work in your business, so your team can focus on customers and"
       titleHighlight="growth."
       styledWord="growth"
-      description="We help Indian businesses save staff hours, reply to leads on WhatsApp and phone in seconds, and stop manual data entry—without forcing you to learn complex software."
+      description="We help businesses save staff hours, reply to leads on WhatsApp and phone in seconds stop manual data entry and much more without forcing you to learn complex software."
       primaryButtonText="Book a Free Automation Audit"
       primaryButtonHref="/contact"
       secondaryButtonText="Chat on WhatsApp"
