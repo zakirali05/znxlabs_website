@@ -6,6 +6,7 @@ import "./globals.css";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { TimedLeadModal } from "@/components/ui/TimedLeadModal";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { BotpressWebchat } from "@/components/integrations/BotpressWebchat";
 import { SITE_OG_IMAGE, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
@@ -103,6 +104,7 @@ export default function RootLayout({
           <CookieConsent />
           <TimedLeadModal />
         </SmoothScrollProvider>
+        <BotpressWebchat />
         <Script
           src="https://www.googletagmanager.com/gtm.js?id=GTM-W6RSVTX2"
           strategy="afterInteractive"
